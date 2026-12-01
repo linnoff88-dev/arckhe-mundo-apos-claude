@@ -1,31 +1,20 @@
-ï»¿# ê°Å¸Å½Â¼ O Mundo ApêÂ³s o Claude
+[![arckhe-mundo-apos-claude — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-mundo-apos-claude/)
 
-<div align="center">
-  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="48" />
-  <p><strong>ARCKHÉ AI</strong></p>
-</div>
+# 🎼 O Mundo Após o Claude
 
+Curso gratuito **ARCKHÉ AI** — de usuário a maestro: pare de só conversar com a IA e comece a comandá-la para construir qualquer coisa, até montar o seu próprio Jarvis.
 
-Curso gratuito **ARCKHÉ AI** ê¢â¬â de usuêÂ¡rio a maestro: pare de sêÂ³ conversar com a IA e comece a comandêÂ¡-la para construir qualquer coisa, atêÂ© montar o seu prêÂ³prio Jarvis.
-
-**Acesse:** https://linnoff88-dev.github.io/arckhe-/
+**Acesse:** https://linnoff88-dev.github.io/arckhe-mundo-apos-claude/
 
 ## Trilhas
 
-1. **ê°Å¸Â§Â­ Fundamentos** ê¢â¬â a virada mental e o vocabulêÂ¡rio, em portuguêÂªs de gente.
-2. **ê°Å¸âºÂ ê¯Â¸Â PrêÂ¡tica** ê¢â¬â mêÂ£o na massa: dirigir a IA para construir coisas reais.
-3. **ê°Å¸Â¤â Jarvis & Arsenal** ê¢â¬â montar seu assistente pessoal + recursos prontos.
+1. **🧭 Fundamentos** — a virada mental e o vocabulário, em português de gente.
+2. **🛠️ Prática** — mão na massa: dirigir a IA para construir coisas reais.
+3. **🤖 Jarvis & Arsenal** — montar seu assistente pessoal + recursos prontos.
 
 ## Como funciona
 
-PêÂ¡ginas HTML self-contained (Tailwind via CDN + camada de aprendizagem `assets/learn.*`).
-Seu progresso, dêÂºvidas e anotaêÂ§êÂµes ficam salvos no prêÂ³prio navegador. Abre direto, sem build.
+Páginas HTML self-contained (Tailwind via CDN + camada de aprendizagem `assets/learn.*`).
+Seu progresso, dúvidas e anotações ficam salvos no próprio navegador. Abre direto, sem build.
 
-PêÂºblico leigo ê¢â¬â nêÂ£o precisa ser programador.
-
----
-
-<div align="center">
-  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="32" />
-  <p><strong>ARCKHÉ AI</strong></p>
-</div>
+Público leigo — não precisa ser programador.
