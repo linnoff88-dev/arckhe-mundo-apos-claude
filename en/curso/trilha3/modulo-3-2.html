@@ -1,14 +1,35 @@
-<!DOCTYPE html>
-
-<html class="dark" lang="en">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="mundo-apos-claude" name="ARCKHÉ-course"/>
-<title>3.2 OpenClaw, Hermes, and agentic systems | The World After Claude</title>
-<script>
-  (function () {
+<!DOCTYPE html> <html class="dark" lang="en"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta content="width=device-width,initial-scale=1" name="viewport"> <meta content="mundo-apos-claude" name="ARCKHÉ-course"> <title>3.2 OpenClaw, Hermes, and agentic systems | The World After Claude</title> <script> (function () {
     try {
       var html = document.documentElement;
       var DEF = { theme: 'ARCKHÉ-dark', font: 'inter', fontScale: 100, lineWidth: 68, leading: 1.7, accent: 'purple' };
@@ -33,94 +54,7 @@
       var ACC={emerald:[152,76,45],blue:[217,91,60],purple:[258,90,66],amber:[38,92,50],teal:[174,72,41],rose:[350,89,60]};
       var a=ACC[p.accent]||ACC.purple; s.setProperty('--accent-h',a[0]+''); s.setProperty('--accent-s',a[1]+'%'); s.setProperty('--accent-l',a[2]+'%'); s.setProperty('--accent','hsl('+a[0]+' '+a[1]+'% '+a[2]+'%)');
     } catch (err) { try { document.documentElement.classList.add('dark'); document.documentElement.style.colorScheme='dark'; } catch(e){} }
-  })();
-  </script>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-    tailwind.config = { darkMode:'class', theme:{ extend:{ colors:{ primary:'#6C67BD', dark:{900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563'} } } } }
-  </script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<style>
-    body { font-family: 'Inter', sans-serif; }
-    .dark body { background-color: #111827; }
-    .topic-explanation { display: none; }
-    .topic-explanation.active { display: block; }
-    [id] { scroll-margin-top: 5rem; }
-
-    html:not(.dark) body { background-color: #f8fafc; }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
-    html:not(.dark) .text-neutral-100 { color: #111827; }
-    html:not(.dark) .text-neutral-300 { color: #4b5563; }
-    html:not(.dark) .text-neutral-400 { color: #6b7280; }
-    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-
-    html:not(.dark) .text-purple-400 { color: #7c3aed; }
-    html:not(.dark) .bg-purple-500\/20 { background-color: rgba(124,58,237,0.12); }
-    html:not(.dark) .bg-purple-500\/10 { background-color: rgba(124,58,237,0.08); }
-    html:not(.dark) .border-purple-500\/30 { border-color: rgba(124,58,237,0.25); }
-    html:not(.dark) .hover\:bg-purple-500\/30:hover { background-color: rgba(124,58,237,0.18); }
-    html:not(.dark) .hover\:text-purple-400:hover { color: #7c3aed; }
-    html:not(.dark) .text-blue-400 { color: #2563eb; }
-    html:not(.dark) .bg-blue-500\/10 { background-color: rgba(37,99,235,0.08); }
-    html:not(.dark) .border-blue-500\/30 { border-color: rgba(37,99,235,0.25); }
-    html:not(.dark) .hover\:text-blue-400:hover { color: #2563eb; }
-    html:not(.dark) .text-emerald-400 { color: #059669; }
-    html:not(.dark) .hover\:text-emerald-400:hover { color: #059669; }
-    html:not(.dark) .bg-emerald-500\/10 { background-color: rgba(5,150,105,0.08); }
-    html:not(.dark) .text-red-400 { color: #b91c1c; }
-    html:not(.dark) .bg-red-900\/20 { background-color: rgba(185,28,28,0.08); }
-    html:not(.dark) .border-red-500\/30 { border-color: rgba(185,28,28,0.25); }
-
-    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-    html:not(.dark) .text-primary { color: #6C67BD; }
-    html:not(.dark) .bg-primary\/10 { background-color: rgba(161,98,7,0.08); }
-    html:not(.dark) .border-primary\/30 { border-color: rgba(161,98,7,0.25); }
-    html:not(.dark) .text-sky-400 { color: #697B93; }
-    html:not(.dark) .text-yellow-400 { color: #6C67BD; }
-    html:not(.dark) .hover\:text-sky-300:hover { color: #697B93; }
-    html:not(.dark) .hover\:text-yellow-300:hover { color: #6C67BD; }
-    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255,255,255,0.95); }
-
-    .dark .border-dark-600 { border-color: #374151; }
-    .dark .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #374151; }
-    html:not(.dark) svg[role="img"] { filter: saturate(0.82) brightness(0.96); }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-<link href="../../../assets/learn.css" rel="stylesheet"/>
-<script data-ARCKHÉ-manifest="" type="application/json">
-  {
+  })(); </script> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = { darkMode:'class', theme:{ extend:{ colors:{ primary:'#6C67BD', dark:{900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563'} } } } } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Atkinson+Hyperlegible&amp;display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}.topic-explanation{display:none}.topic-explanation.active{display:block}[id]{scroll-margin-top:5rem}html:not(.dark) body{background-color:#f8fafc}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .bg-dark-600{background-color:#e5e7eb}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}html:not(.dark) .text-purple-400{color:#7c3aed}html:not(.dark) .bg-purple-500\/20{background-color:rgba(124,58,237,.12)}html:not(.dark) .bg-purple-500\/10{background-color:rgba(124,58,237,.08)}html:not(.dark) .border-purple-500\/30{border-color:rgba(124,58,237,.25)}html:not(.dark) .hover\:bg-purple-500\/30:hover{background-color:rgba(124,58,237,.18)}html:not(.dark) .hover\:text-purple-400:hover{color:#7c3aed}html:not(.dark) .text-blue-400{color:#2563eb}html:not(.dark) .bg-blue-500\/10{background-color:rgba(37,99,235,.08)}html:not(.dark) .border-blue-500\/30{border-color:rgba(37,99,235,.25)}html:not(.dark) .hover\:text-blue-400:hover{color:#2563eb}html:not(.dark) .text-emerald-400{color:#059669}html:not(.dark) .hover\:text-emerald-400:hover{color:#059669}html:not(.dark) .bg-emerald-500\/10{background-color:rgba(5,150,105,.08)}html:not(.dark) .text-red-400{color:#b91c1c}html:not(.dark) .bg-red-900\/20{background-color:rgba(185,28,28,.08)}html:not(.dark) .border-red-500\/30{border-color:rgba(185,28,28,.25)}html:not(.dark) [class*=bg-gradient-to]{background-image:none!important}html:not(.dark) .text-primary{color:#6c67bd}html:not(.dark) .bg-primary\/10{background-color:rgba(161,98,7,.08)}html:not(.dark) .border-primary\/30{border-color:rgba(161,98,7,.25)}html:not(.dark) .text-sky-400{color:#697b93}html:not(.dark) .text-yellow-400{color:#6c67bd}html:not(.dark) .hover\:text-sky-300:hover{color:#697b93}html:not(.dark) .hover\:text-yellow-300:hover{color:#6c67bd}html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}.dark .border-dark-600{border-color:#374151}.dark .divide-dark-600>:not([hidden])~:not([hidden]){border-color:#374151}html:not(.dark) svg[role=img]{filter:saturate(.82) brightness(.96)}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <link href="../../../assets/learn.css" rel="stylesheet"> <script data-arckhé-manifest="" type="application/json"> {
     "course": "mundo-apos-claude",
     "tracks": [
       { "n": "1", "title": "Fundamentos", "modules": [
@@ -146,436 +80,7 @@
         { "id": "3-6", "title": "Seu Jarvis ao vivo", "topics": 6, "href": "curso/trilha3/modulo-3-6.html" }
       ]}
     ]
-  }
-  </script>
-<link href="https://linnoff88-dev.github.io/arckhe-mundo-apos-claude/arckhe-/curso/trilha3/modulo-3-2.html" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-mundo-apos-claude/arckhe-/en/curso/trilha3/modulo-3-2.html" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-mundo-apos-claude/arckhe-/es/curso/trilha3/modulo-3-2.html" hreflang="es" rel="alternate"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha3/modulo-3-2.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">PT</a><a href="modulo-3-2.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">EN</a><a href="../../../es/curso/trilha3/modulo-3-2.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div>
-<a class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:top-2 focus:left-2 focus:px-4 focus:py-2 focus:bg-purple-600 focus:text-white focus:rounded-lg" href="#conteudo">Skip to content</a>
-<!-- NAV -->
-<nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex justify-between items-center h-14">
-<div class="flex items-center space-x-4">
-<a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html">
-<span class="text-2xl">🎼</span><span class="font-bold text-lg hidden sm:inline">The World After Claude</span>
-</a>
-<span class="text-neutral-600">|</span>
-<a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">ARCKHÉ AI</a>
-</div>
-<div class="flex items-center space-x-1 sm:space-x-2">
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1/index.html"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentals</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2/index.html"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Practice</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-purple-400 bg-purple-500/10" href="index.html"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Jarvis</span></a>
-<button class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors text-sm ml-1" data-ARCKHÉ-journey-open="" type="button"><span aria-hidden="true">◷</span><span>My journey</span><span class="hidden" data-ARCKHÉ-journey-badge=""></span></button>
-<button aria-label="Toggle light/dark theme" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-1" id="theme-toggle">
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg>
-</button>
-</div>
-</div>
-</div>
-</nav>
-<!-- BREADCRUMB -->
-<nav aria-label="Navigation trail" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-<div class="flex items-center space-x-2 text-sm text-neutral-400">
-<a class="hover:text-purple-400" href="../../index.html">Start</a><span>/</span>
-<a class="hover:text-purple-400" href="index.html">Track 3</a><span>/</span>
-<span class="text-purple-400">Module 3.2</span>
-</div>
-</nav>
-<!-- HEADER -->
-<header class="bg-gradient-to-br from-purple-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<span class="inline-block px-3 py-1 bg-purple-500/20 text-purple-400 text-xs font-semibold rounded-full mb-4">MODULE 3.2</span>
-<h1 class="text-3xl sm:text-4xl font-bold mb-4">🔭 OpenClaw, Hermes, and agentic systems</h1>
-<p class="text-lg text-neutral-400 max-w-3xl">You don’t need to build your Jarvis from scratch. There are already <strong class="text-purple-400">ready-made systems</strong> — and ARCKHÉ has courses dedicated to several of them. This module is a <strong class="text-primary">overview</strong>: what each one is, how they differ, and how to choose yours without getting lost.</p>
-<div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl">
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">6</div><div class="text-xs text-neutral-400">Topics</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">~50</div><div class="text-xs text-neutral-400">Minutes</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">Advanced</div><div class="text-xs text-neutral-400">Level</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">Theory</div><div class="text-xs text-neutral-400">Type</div></div>
-</div>
-<div class="mt-6 max-w-md">
-<div class="flex items-center justify-between mb-1.5"><span class="text-sm text-neutral-400">Progress in this module</span><span class="text-sm font-bold text-purple-400"><span class="ARCKHÉ-meter-pct">0%</span></span></div>
-<div aria-label="Module 3.2 progress" aria-valuemax="100" aria-valuemin="0" class="ARCKHÉ-meter h-2 rounded-full bg-dark-600 overflow-hidden" data-ARCKHÉ-meter="modulo:3-2" role="progressbar"><div class="h-full bg-purple-500 rounded-full transition-all" data-ARCKHÉ-meter-fill="" style="width:0%"></div></div>
-<p class="text-xs text-neutral-500 mt-1.5"><span class="ARCKHÉ-meter-count">0 of 6</span> sections read</p>
-</div>
-</div>
-</header>
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-<div class="grid lg:grid-cols-[220px_1fr] gap-10">
-<!-- TOC -->
-<nav aria-label="Module index" class="hidden lg:block sticky top-24 self-start" data-ARCKHÉ-toc="">
-<p class="text-sm text-neutral-400 mb-3">Section <span class="ARCKHÉ-toc-pos">1</span> of <span class="ARCKHÉ-toc-total">6</span></p>
-<ul class="space-y-1.5 text-sm">
-<li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-1">1. Ready-made systems</a></li>
-<li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-2">2. Hermes</a></li>
-<li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-3">3. OpenClaw</a></li>
-<li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-4">4. Other paths</a></li>
-<li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-5">5. How to choose</a></li>
-<li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-6">6. Where to start</a></li>
-</ul>
-</nav>
-<main class="min-w-0 ARCKHÉ-prose" id="conteudo">
-<!-- "Novo aqui?" -->
-<div class="bg-primary/10 border border-primary/30 rounded-2xl p-6 mb-12">
-<h2 class="text-lg font-semibold text-primary mb-2 flex items-center"><span class="mr-2">💡</span> New here? Three words before you start</h2>
-<ul class="space-y-2 text-neutral-300 text-sm">
-<li><strong class="text-primary">Agentic system</strong> — a ready-made “Jarvis” package: brain + memory + skills already set up, which you just configure.</li>
-<li><strong class="text-primary">Self-hosted</strong> — “hosted by you”: it runs on your machine or server instead of on a third-party website.</li>
-<li><strong class="text-primary">Docker</strong> — a way to “package” a program so it runs the same on any computer without installation headaches.</li>
-</ul>
-</div>
-<!-- TOPICO 1 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-2#topico-1" id="topico-1">
-<div class="flex items-start justify-between gap-4 mb-6">
-<div class="flex items-center space-x-4">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">1</span>
-<h2 class="text-2xl font-bold">🧱 Ready-made agentic systems: what they are</h2>
-</div>
-<button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Flag a question on this topic" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">I have a question</span></button>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-2-t1-p1">In module 3.1, you saw that a Jarvis has four pieces: a brain, memory, skills, and triggers. Setting all of that up by hand takes work. The good news: <strong class="text-purple-400">other people have already put together</strong> and made them ready for you to use. These kits are the <strong>ready-made agentic systems</strong>.</p>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-2-t1-p2">Imagine an apartment: you can buy the land and build it brick by brick, or get a <strong>furnished apartment</strong> and just adjust the decor. A ready-made agentic system is like a furnished apartment—the walls are already up; you just configure what’s yours.</p>
-<div class="bg-gradient-to-br from-purple-900/30 to-dark-800 rounded-xl border border-purple-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-purple-400 mb-4 flex items-center"><span class="mr-2">🔑</span> The central idea</h3>
-<p class="text-neutral-300 mb-3">The difference between <strong>build</strong> e <strong>set up</strong>:</p>
-<ul class="space-y-2 text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">•</span><span><strong>From scratch:</strong> more control, more time, more things that can break.</span></li>
-<li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">•</span><span><strong>Ready:</strong> gets started quickly, trading a little control for speed.</span></li>
-</ul>
-</div>
-<!-- SVG 1: orbe de peças prontas -->
-<figure class="rounded-2xl border border-purple-500/30 bg-dark-900/40 p-4 mb-6">
-<svg aria-label="An AI core already comes with four pieces assembled around it: brain, memory, skills, and triggers. You just configure it." class="w-full h-auto" font-family="Inter, sans-serif" role="img" viewbox="0 0 480 200">
-<defs>
-<radialgradient cx="50%" cy="50%" id="m32g1" r="50%"><stop offset="0%" stop-color="#c084fc" stop-opacity="0.55"></stop><stop offset="100%" stop-color="#c084fc" stop-opacity="0"></stop></radialgradient>
-<filter height="160%" id="m32soft1" width="160%" x="-30%" y="-30%"><fegaussianblur stddeviation="1.8"></fegaussianblur></filter>
-<pattern height="20" id="m32dots1" patternunits="userSpaceOnUse" width="20"><circle cx="2" cy="2" fill="#c084fc" opacity="0.10" r="1"></circle></pattern>
-</defs>
-<rect fill="url(#m32dots1)" height="200" width="480"></rect>
-<line opacity="0.55" stroke="#697B93" stroke-width="2" x1="240" x2="110" y1="100" y2="50"></line>
-<line opacity="0.55" stroke="#697B93" stroke-width="2" x1="240" x2="370" y1="100" y2="50"></line>
-<line opacity="0.55" stroke="#697B93" stroke-width="2" x1="240" x2="110" y1="100" y2="150"></line>
-<line opacity="0.55" stroke="#697B93" stroke-width="2" x1="240" x2="370" y1="100" y2="150"></line>
-<g filter="url(#m32soft1)"><circle cx="240" cy="100" fill="url(#m32g1)" r="40"></circle></g>
-<circle cx="240" cy="100" fill="#2e1065" r="26" stroke="#c084fc" stroke-width="2"></circle><text font-size="18" text-anchor="middle" x="240" y="106">📦</text>
-<rect fill="#1f1240" height="36" rx="9" stroke="#c084fc" stroke-width="2" width="68" x="76" y="32"></rect><text fill="#e9d5ff" font-size="10" text-anchor="middle" x="110" y="55">🧠 brain</text>
-<rect fill="#1f1240" height="36" rx="9" stroke="#c084fc" stroke-width="2" width="68" x="336" y="32"></rect><text fill="#e9d5ff" font-size="10" text-anchor="middle" x="370" y="55">💾 memory</text>
-<rect fill="#1f1240" height="36" rx="9" stroke="#c084fc" stroke-width="2" width="68" x="76" y="132"></rect><text fill="#e9d5ff" font-size="10" text-anchor="middle" x="110" y="155">🧰 skills</text>
-<rect fill="#1f1240" height="36" rx="9" stroke="#c084fc" stroke-width="2" width="68" x="336" y="132"></rect><text fill="#e9d5ff" font-size="10" text-anchor="middle" x="370" y="155">⚡ triggers</text>
-</svg>
-<figcaption class="text-xs text-neutral-500 mt-2 px-1">A ready-made system arrives with all four pieces in place. Your job is no longer to <em>build</em> and becomes <em>set up</em>.</figcaption>
-</figure>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6">
-<h4 class="font-bold text-purple-400 mb-4">✓ When to use a ready-made one</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>You want quick results, not a project</span></li>
-<li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Your needs are common (reply, remember, schedule)</span></li>
-<li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>There’s an ARCKHÉ course teaching that system</span></li>
-</ul>
-</div>
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">✗ When to build from scratch</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>You need something very specific or unusual</span></li>
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Total control matters more than speed</span></li>
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>You want to learn how each piece works inside</span></li>
-</ul>
-</div>
-</div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-4 mb-6">
-<h4 class="font-semibold text-purple-400 mb-3 text-sm">Key concepts</h4>
-<div class="grid sm:grid-cols-2 gap-3 text-sm text-neutral-300">
-<div class="bg-dark-700/50 rounded-lg p-3">📌 Ready-made kit = <strong>furnished apartment</strong></div>
-<div class="bg-dark-700/50 rounded-lg p-3">📌 You <strong>sets up</strong>, don't build</div>
-<div class="bg-dark-700/50 rounded-lg p-3">📌 Speed vs. control</div>
-<div class="bg-dark-700/50 rounded-lg p-3">📌 It can save months</div>
-</div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Mark as read</span>
-</button>
-</div>
-</section>
-<!-- TOPICO 2 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-2#topico-2" id="topico-2">
-<div class="flex items-start justify-between gap-4 mb-6">
-<div class="flex items-center space-x-4">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">2</span>
-<h2 class="text-2xl font-bold">🪶 Hermes (Nous Research): open AI for building assistants</h2>
-</div>
-<button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Flag a question on this topic" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">I have a question</span></button>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-2-t2-p1">O <strong class="text-purple-400">Hermes</strong> is a family of AI models <strong>open</strong>, created by <strong>Nous Research</strong>. "Open" means it's public and you can run your own copy — including on your own server (self-hosted). It's one of the most widely used foundations for anyone who wants a Jarvis that doesn't depend on just one company.</p>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-2-t2-p2">Think of Hermes as the <strong>engine</strong> of the car. It isn’t the whole car — it’s the part that thinks and responds. Around it, you build the memory, skills, and triggers. It’s a great path for anyone who values privacy and control.</p>
-<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">🎓</span> Explore these ARCKHÉ courses in more depth</h3>
-<p class="text-neutral-300 mb-3">This module is just an overview. To actually build an assistant with Hermes, ARCKHÉ has two dedicated courses:</p>
-<ul class="space-y-2 text-neutral-300">
-<li class="flex items-start gap-2"><span class="text-blue-400">•</span><span><a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-mundo-apos-claude/arckhe-/" target="_blank">Hermes 21C</a> — the introductory course on the Hermes model and how to get started.</span></li>
-<li class="flex items-start gap-2"><span class="text-blue-400">•</span><span><a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-mundo-apos-claude/arckhe-agentehermes" target="_blank">Hermes Agent</a> — how to turn Hermes into an agent that executes tasks.</span></li>
-</ul>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Practical tip</h3>
-<p class="text-neutral-300">If “privacy” and “running on my machine” matter to you, Hermes is usually the place to start. Start with the <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-mundo-apos-claude/arckhe-/" target="_blank">Hermes 21C</a> before the Hermes Agent—one is the foundation for the other.</p>
-</div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-4 mb-6">
-<h4 class="font-semibold text-purple-400 mb-3 text-sm">Key concepts</h4>
-<div class="grid sm:grid-cols-2 gap-3 text-sm text-neutral-300">
-<div class="bg-dark-700/50 rounded-lg p-3">📌 AI <strong>open</strong> (Nous Research)</div>
-<div class="bg-dark-700/50 rounded-lg p-3">📌 Runs <strong>self-hosted</strong></div>
-<div class="bg-dark-700/50 rounded-lg p-3">📌 It’s the "engine," not the whole car</div>
-<div class="bg-dark-700/50 rounded-lg p-3">📌 Strong on privacy/control</div>
-</div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Mark as read</span></button>
-</div>
-</section>
-<!-- TOPICO 3 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-2#topico-3" id="topico-3">
-<div class="flex items-start justify-between gap-4 mb-6">
-<div class="flex items-center space-x-4">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">3</span>
-<h2 class="text-2xl font-bold">🐾 OpenClaw: autonomous multi-channel assistant</h2>
-</div>
-<button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Flag a question on this topic" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">I have a question</span></button>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-2-t3-p1">O <strong class="text-purple-400">OpenClaw</strong> it’s an AI assistant <strong>autonomous</strong> e <strong>multi-channel</strong>. Autonomous: it doesn’t just wait for instructions — it takes initiative to complete a task. Multichannel: you can talk to it in several places (messages, email, etc.), not just in one little window. It usually runs via <strong>Docker</strong>, that way of packaging everything so it's easy to install.</p>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-2-t3-p2">If Hermes is the engine, OpenClaw is closer to the <strong>assembled car</strong>: already comes with the “serve multiple channels” part handled. It’s a good option when you want a Jarvis that talks to you wherever you already are.</p>
-<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">🎓</span> Explore this ARCKHÉ course in more depth</h3>
-<p class="text-neutral-300 mb-3">Here, this is just an overview. To get OpenClaw running in practice, with Docker and everything, follow:</p>
-<ul class="space-y-2 text-neutral-300">
-<li class="flex items-start gap-2"><span class="text-blue-400">•</span><span><a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-mundo-apos-claude/arckhe-/" target="_blank">Docker OpenClaw</a> — the ARCKHÉ course that teaches you how to deploy OpenClaw via Docker, step by step.</span></li>
-</ul>
-</div>
-<!-- SVG 2: comparacao de 3 sistemas/orbs lado a lado -->
-<figure class="rounded-2xl border border-purple-500/30 bg-dark-900/40 p-4 mb-6">
-<svg aria-label="Three systems side by side: Hermes as a self-hosted engine, OpenClaw as a multi-channel assistant via Docker, and a third orb representing other paths." class="w-full h-auto" font-family="Inter, sans-serif" role="img" viewbox="0 0 480 220">
-<defs>
-<radialgradient cx="50%" cy="50%" id="m32g2" r="50%"><stop offset="0%" stop-color="#c084fc" stop-opacity="0.5"></stop><stop offset="100%" stop-color="#c084fc" stop-opacity="0"></stop></radialgradient>
-<filter height="160%" id="m32soft2" width="160%" x="-30%" y="-30%"><fegaussianblur stddeviation="2"></fegaussianblur></filter>
-<pattern height="20" id="m32dots2" patternunits="userSpaceOnUse" width="20"><circle cx="2" cy="2" fill="#c084fc" opacity="0.10" r="1"></circle></pattern>
-</defs>
-<rect fill="url(#m32dots2)" height="220" width="480"></rect>
-<!-- Hermes -->
-<g filter="url(#m32soft2)"><circle cx="90" cy="100" fill="url(#m32g2)" r="40"></circle></g>
-<circle cx="90" cy="100" fill="#2e1065" r="30" stroke="#c084fc" stroke-width="2"></circle><text font-size="20" text-anchor="middle" x="90" y="106">🪶</text>
-<text fill="#c084fc" font-size="13" font-weight="600" text-anchor="middle" x="90" y="158">Hermes</text>
-<text fill="#9ca3af" font-size="10" text-anchor="middle" x="90" y="176">open · self-hosted</text>
-<text fill="#697B93" font-size="10" text-anchor="middle" x="90" y="190">thinking engine</text>
-<!-- OpenClaw -->
-<g filter="url(#m32soft2)"><circle cx="240" cy="100" fill="url(#m32g2)" r="40"></circle></g>
-<circle cx="240" cy="100" fill="#2e1065" r="30" stroke="#c084fc" stroke-width="2"></circle><text font-size="20" text-anchor="middle" x="240" y="106">🐾</text>
-<text fill="#c084fc" font-size="13" font-weight="600" text-anchor="middle" x="240" y="158">OpenClaw</text>
-<text fill="#9ca3af" font-size="10" text-anchor="middle" x="240" y="176">autonomous · multi-channel</text>
-<text fill="#697B93" font-size="10" text-anchor="middle" x="240" y="190">via Docker</text>
-<!-- Outros -->
-<g filter="url(#m32soft2)"><circle cx="390" cy="100" fill="url(#m32g2)" r="40"></circle></g>
-<circle cx="390" cy="100" fill="#1f1240" r="30" stroke="#c084fc" stroke-dasharray="4 4" stroke-width="2"></circle><text font-size="20" text-anchor="middle" x="390" y="106">🗺️</text>
-<text fill="#c084fc" font-size="13" font-weight="600" text-anchor="middle" x="390" y="158">Others</text>
-<text fill="#9ca3af" font-size="10" text-anchor="middle" x="390" y="176">several projects</text>
-<text fill="#9ca3af" font-size="10" text-anchor="middle" x="390" y="190">broad overview</text>
-<line opacity="0.45" stroke="#697B93" stroke-dasharray="3 4" stroke-width="2" x1="130" x2="200" y1="100" y2="100"></line>
-<line opacity="0.45" stroke="#697B93" stroke-dasharray="3 4" stroke-width="2" x1="280" x2="350" y1="100" y2="100"></line>
-</svg>
-<figcaption class="text-xs text-neutral-500 mt-2 px-1">Three useful families side by side: Hermes (the engine), OpenClaw (the ready-made multi-channel assistant), and the rest of the landscape. None is “the best” — it depends on what you need.</figcaption>
-</figure>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Practical tip</h3>
-<p class="text-neutral-300">"Docker" seems intimidating from a distance, but the course <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-mundo-apos-claude/arckhe-/" target="_blank">Docker OpenClaw</a> treats you as a beginner: it’s more “copy, paste, and run” than programming. If your goal is to talk to Jarvis on your phone, this is the way to go.</p>
-</div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-4 mb-6">
-<h4 class="font-semibold text-purple-400 mb-3 text-sm">Key concepts</h4>
-<div class="grid sm:grid-cols-2 gap-3 text-sm text-neutral-300">
-<div class="bg-dark-700/50 rounded-lg p-3">📌 <strong>Autonomous</strong> (takes initiative)</div>
-<div class="bg-dark-700/50 rounded-lg p-3">📌 <strong>Multi-channel</strong> (says where you are)</div>
-<div class="bg-dark-700/50 rounded-lg p-3">📌 Runs via <strong>Docker</strong></div>
-<div class="bg-dark-700/50 rounded-lg p-3">📌 More "assembled car" than engine</div>
-</div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Mark as read</span></button>
-</div>
-</section>
-<!-- TOPICO 4 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-2#topico-4" id="topico-4">
-<div class="flex items-start justify-between gap-4 mb-6">
-<div class="flex items-center space-x-4">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">4</span>
-<h2 class="text-2xl font-bold">🗺️ Other paths: the landscape</h2>
-</div>
-<button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Flag a question on this topic" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">I have a question</span></button>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-2-t4-p1">Hermes and OpenClaw are two paths with an ARCKHÉ course, but the landscape is broader. There are other ways to have a Jarvis—and the goal here <strong>isn’t about memorizing names</strong>, but for you to recognize the <strong class="text-purple-400">families</strong> and not be intimidated when you hear about them.</p>
-<figure class="rounded-2xl overflow-hidden border border-purple-500/30 mb-6">
-<img alt="Several connected AI cores, representing the ecosystem of ready-to-use agentic systems for building a Jarvis." class="w-full h-auto" loading="lazy" src="../../../curso/trilha3/assets/img/agentic-systems.png"/>
-<figcaption class="text-xs text-neutral-500 px-4 py-3 bg-dark-800">The agentic systems ecosystem: many paths lead to a Jarvis. The fun is choosing one, not collecting them all.</figcaption>
-</figure>
-<div class="space-y-5 mb-6">
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">A</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1">🪶 Open models (like Hermes)</h4><p class="text-neutral-300 text-sm">Public AI that you run yourself. More control and privacy, but it takes a little more hands-on work.</p></div>
-</div>
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">B</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1">🐾 Ready-made assistants (like OpenClaw)</h4><p class="text-neutral-300 text-sm">Kits that already handle channels and automation. They get you started quickly, trading some control for convenience.</p></div>
-</div>
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">C</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1">☁️ Cloud platforms</h4><p class="text-neutral-300 text-sm">Services that host Jarvis for you. Easiest to get started with; less privacy, recurring cost.</p></div>
-</div>
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">D</span></div>
-<div class="flex-1 bg-gradient-to-br from-purple-900/30 to-dark-800 rounded-xl p-5 border border-purple-500/30"><h4 class="font-semibold mb-1 text-purple-400">🧩 Build from scratch <span class="text-xs bg-purple-500/20 px-2 py-0.5 rounded-full ml-1">SEEN IN 3.1</span></h4><p class="text-neutral-300 text-sm">All four pieces at your fingertips. Maximum control, more work — good for those who want to learn how it works under the hood.</p></div>
-</div>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">🎯</span> The pattern to watch for</h3>
-<p class="text-neutral-300">All these paths are the same <strong>four pieces</strong> put together in different ways. Anyone who understood module 3.1 can understand any new system: just ask, “where are the brain, memory, skills, and triggers?”</p>
-</div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-4 mb-6">
-<h4 class="font-semibold text-purple-400 mb-3 text-sm">Key concepts</h4>
-<div class="grid sm:grid-cols-2 gap-3 text-sm text-neutral-300">
-<div class="bg-dark-700/50 rounded-lg p-3">📌 Recognize <strong>families</strong>, not names</div>
-<div class="bg-dark-700/50 rounded-lg p-3">📌 Open · ready-made · cloud · from scratch</div>
-<div class="bg-dark-700/50 rounded-lg p-3">📌 They’re the same 4 building blocks</div>
-<div class="bg-dark-700/50 rounded-lg p-3">📌 Map before choosing</div>
-</div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Mark as read</span></button>
-</div>
-</section>
-<!-- TOPICO 5 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-2#topico-5" id="topico-5">
-<div class="flex items-start justify-between gap-4 mb-6">
-<div class="flex items-center space-x-4">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">5</span>
-<h2 class="text-2xl font-bold">⚖️ How to choose yours</h2>
-</div>
-<button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Flag a question on this topic" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">I have a question</span></button>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-2-t5-p1">There’s no “best system”—there’s the best <strong class="text-purple-400">for you</strong>. The choice comes down to four simple questions about what you need: privacy, channels, ease of use, and cost. Answer those four, and the path practically chooses itself.</p>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-2-t5-p2">Watch out for a trap: the temptation to want “the most powerful.” The most powerful is usually the most work. To get started, <strong>ease beats power</strong> almost always.</p>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6">
-<h4 class="font-bold text-purple-400 mb-4">✓ Good selection criteria</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>"Do my data need to stay with me?" → Hermes/self-hosted weighs more heavily</span></li>
-<li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>"Do I want to talk through multiple channels?" → OpenClaw weighs more heavily</span></li>
-<li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>"Is there an ARCKHÉ course that teaches this?" → you can go further on your own</span></li>
-<li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>"How much can I spend per month?" → rules out expensive options</span></li>
-</ul>
-</div>
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">✗ Misleading criteria</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>"Which one is the most powerful?" — power ≠ useful to you</span></li>
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>"Which one is most trendy?" — trends pass; your needs remain</span></li>
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>"Which one has the most features?" — a feature you don’t use is dead weight</span></li>
-</ul>
-</div>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Practical tip</h3>
-<p class="text-neutral-300">Write it in one line: <em>"I want a Jarvis that [does what], where [privacy or convenience] matters more, talking to me through [channel], spending up to [amount]."</em> This single sentence already points to the right system.</p>
-</div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-4 mb-6">
-<h4 class="font-semibold text-purple-400 mb-3 text-sm">Key concepts</h4>
-<div class="grid sm:grid-cols-2 gap-3 text-sm text-neutral-300">
-<div class="bg-dark-700/50 rounded-lg p-3">📌 There is no "best"; there is "yours"</div>
-<div class="bg-dark-700/50 rounded-lg p-3">📌 4 questions: privacy, channels, ease of use, cost</div>
-<div class="bg-dark-700/50 rounded-lg p-3">📌 Ease &gt; power (at first)</div>
-<div class="bg-dark-700/50 rounded-lg p-3">📌 ARCKHÉ course = go further</div>
-</div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Mark as read</span></button>
-</div>
-</section>
-<!-- TOPICO 6 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-2#topico-6" id="topico-6">
-<div class="flex items-start justify-between gap-4 mb-6">
-<div class="flex items-center space-x-4">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">6</span>
-<h2 class="text-2xl font-bold">🚪 Where to start without getting lost</h2>
-</div>
-<button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Flag a question on this topic" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">I have a question</span></button>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-2-t6-p1">The biggest trap at this stage isn't technical: it's the <strong class="text-purple-400">option paralysis</strong>. There are so many ways that you feel like trying them all—and then you finish none. The antidote is simple: <strong>choose ONE</strong> and complete the corresponding ARCKHÉ course.</p>
-<div class="space-y-3 mb-6">
-<div class="flex items-start gap-3 bg-dark-800 border border-dark-600 rounded-lg p-4"><span class="text-purple-400 text-xl">1️⃣</span><div><strong class="text-purple-400">Define your statement of need</strong> <span class="text-neutral-300 text-sm">(the one from topic 5). It points to the system.</span></div></div>
-<div class="flex items-start gap-3 bg-dark-800 border border-dark-600 rounded-lg p-4"><span class="text-purple-400 text-xl">2️⃣</span><div><strong class="text-purple-400">Choose ONE path</strong> <span class="text-neutral-300 text-sm">— privacy/control → Hermes; ready-made multi-channel setup → OpenClaw.</span></div></div>
-<div class="flex items-start gap-3 bg-dark-800 border border-dark-600 rounded-lg p-4"><span class="text-purple-400 text-xl">3️⃣</span><div><strong class="text-purple-400">Follow the ARCKHÉ course for that path</strong> <span class="text-neutral-300 text-sm">from start to finish, without skipping to another one.</span></div></div>
-<div class="flex items-start gap-3 bg-dark-800 border border-dark-600 rounded-lg p-4"><span class="text-purple-400 text-xl">4️⃣</span><div><strong class="text-purple-400">Only afterward</strong> <span class="text-neutral-300 text-sm">once you have something running, consider trying another.</span></div></div>
-</div>
-<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">🎓</span> Your next steps (ARCKHÉ courses)</h3>
-<ul class="space-y-2 text-neutral-300">
-<li class="flex items-start gap-2"><span class="text-blue-400">•</span><span>Hermes path: <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-mundo-apos-claude/arckhe-/" target="_blank">Hermes 21C</a> → <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-mundo-apos-claude/arckhe-agentehermes" target="_blank">Hermes Agent</a>.</span></li>
-<li class="flex items-start gap-2"><span class="text-blue-400">•</span><span>OpenClaw path: <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-mundo-apos-claude/arckhe-/" target="_blank">Docker OpenClaw</a>.</span></li>
-</ul>
-</div>
-<!-- CHECAGEM LEVE -->
-<div class="ARCKHÉ-check mt-8 bg-dark-800 border border-dark-600 rounded-xl p-6" data-ARCKHÉ-check="modulo-3-2#q1">
-<p class="font-medium mb-4">✋ Before you continue — what's the best way to get started with agentic systems?</p>
-<div class="ARCKHÉ-check-options space-y-2">
-<button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-check-option="0" type="button">A) Test all the systems at once so you don’t miss anything.</button>
-<button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-check-option="1" type="button">B) Always choose the most powerful option, no matter the cost.</button>
-<button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-check-option="2" type="button">C) Define your need, choose ONE path, and follow its ARCKHÉ course to the end.</button>
-</div>
-<div aria-live="polite" class="mt-4 text-sm" data-ARCKHÉ-check-feedback="" role="status"></div>
-</div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-4 mb-6 mt-6">
-<h4 class="font-semibold text-purple-400 mb-3 text-sm">Key concepts</h4>
-<div class="grid sm:grid-cols-2 gap-3 text-sm text-neutral-300">
-<div class="bg-dark-700/50 rounded-lg p-3">📌 Enemy = option paralysis</div>
-<div class="bg-dark-700/50 rounded-lg p-3">📌 Choosing <strong>one</strong> and follow</div>
-<div class="bg-dark-700/50 rounded-lg p-3">📌 ARCKHÉ course from start to finish</div>
-<div class="bg-dark-700/50 rounded-lg p-3">📌 Focus beats collecting tools</div>
-</div>
-</div>
-<div class="flex justify-start mt-8">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Mark as read</span></button>
-</div>
-</section>
-<!-- RESUMO -->
-<section class="mb-12">
-<div class="bg-gradient-to-br from-purple-900/40 via-dark-800 to-dark-800 rounded-xl border border-purple-500/30 p-8">
-<h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">🎓</span> Module summary</h2>
-<div class="space-y-4 mb-8">
-<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Ready-made Jarvis assistants exist</strong><span class="text-neutral-400"> — you configure it instead of building it from scratch.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Hermes</strong><span class="text-neutral-400"> — open AI (Nous Research), self-hosted; Hermes 21C and Agente Hermes courses.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">OpenClaw</strong><span class="text-neutral-400"> — a multi-channel autonomous assistant via Docker; Docker OpenClaw course.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Choose based on your needs</strong><span class="text-neutral-400"> — and start with ONE path, without getting lost.</span></div></div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-4 mb-8">
-<h3 class="font-semibold text-purple-400 mb-2">Next module:</h3>
-<p class="text-neutral-300">3.3 — 🧰 Ready-made skills: a library to copy, paste, and adapt for your Jarvis.</p>
-</div>
-<div class="flex flex-col sm:flex-row gap-4">
-<a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="index.html">← Back to the Track</a>
-<a class="flex-1 text-center px-6 py-3 bg-purple-600 text-white rounded-lg font-semibold hover:bg-purple-500 transition-colors" href="modulo-3-3.html">Next: 3.3 Ready-made skills →</a>
-</div>
-</div>
-</section>
-</main>
-</div>
-</div>
-<footer class="border-t border-dark-600 py-8 mt-8">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-<p>🎼 The World After Claude · Module 3.2 — <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">ARCKHÉ AI</a> · 2026</p>
-</div>
-</footer>
-<script>
-    function toggleTopic(button){
+  } </script> <link href="https://linnoff88-dev.github.io/arckhe-mundo-apos-claude/curso/trilha3/modulo-3-2.html" hreflang="pt-BR" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-mundo-apos-claude/en/curso/trilha3/modulo-3-2.html" hreflang="en" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-mundo-apos-claude/es/curso/trilha3/modulo-3-2.html" hreflang="es" rel="alternate"> <meta name="viewport" content="width=device-width,initial-scale=1"> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha3/modulo-3-2.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">PT</a><a href="modulo-3-2.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6c67bd">EN</a><a href="../../../es/curso/trilha3/modulo-3-2.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div> <a class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:top-2 focus:left-2 focus:px-4 focus:py-2 focus:bg-purple-600 focus:text-white focus:rounded-lg" href="#conteudo">Skip to content</a> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14"> <div class="flex items-center space-x-4"> <a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html"> <span class="text-2xl">🎼</span><span class="font-bold text-lg hidden sm:inline">The World After Claude</span> </a> <span class="text-neutral-600">|</span> <a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">Arckhé</a> </div> <div class="flex items-center space-x-1 sm:space-x-2"> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1/index.html"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentals</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2/index.html"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Practice</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-purple-400 bg-purple-500/10" href="index.html"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Jarvis</span></a> <button class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors text-sm ml-1" data-arckhé-journey-open="" type="button"><span aria-hidden="true">◷</span><span>My journey</span><span class="hidden" data-arckhé-journey-badge=""></span></button> <button aria-label="Toggle light/dark theme" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-1" id="theme-toggle"> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg> </button> </div> </div> </div> </nav> <nav aria-label="Navigation trail" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <div class="flex items-center space-x-2 text-sm text-neutral-400"> <a class="hover:text-purple-400" href="../../index.html">Start</a><span>/</span> <a class="hover:text-purple-400" href="index.html">Track 3</a><span>/</span> <span class="text-purple-400">Module 3.2</span> </div> </nav> <header class="bg-gradient-to-br from-purple-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <span class="inline-block px-3 py-1 bg-purple-500/20 text-purple-400 text-xs font-semibold rounded-full mb-4">MODULE 3.2</span> <h1 class="text-3xl sm:text-4xl font-bold mb-4">🔭 OpenClaw, Hermes, and agentic systems</h1> <p class="text-lg text-neutral-400 max-w-3xl">You don’t need to build your Jarvis from scratch. There are already <strong class="text-purple-400">ready-made systems</strong> — and ARCKHÉ has courses dedicated to several of them. This module is a <strong class="text-primary">overview</strong>: what each one is, how they differ, and how to choose yours without getting lost.</p> <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl"> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">6</div><div class="text-xs text-neutral-400">Topics</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">~50</div><div class="text-xs text-neutral-400">Minutes</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">Advanced</div><div class="text-xs text-neutral-400">Level</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">Theory</div><div class="text-xs text-neutral-400">Type</div></div> </div> <div class="mt-6 max-w-md"> <div class="flex items-center justify-between mb-1.5"><span class="text-sm text-neutral-400">Progress in this module</span><span class="text-sm font-bold text-purple-400"><span class="ARCKHÉ-meter-pct">0%</span></span></div> <div aria-label="Module 3.2 progress" aria-valuemax="100" aria-valuemin="0" class="ARCKHÉ-meter h-2 rounded-full bg-dark-600 overflow-hidden" data-arckhé-meter="modulo:3-2" role="progressbar"><div class="h-full bg-purple-500 rounded-full transition-all" data-arckhé-meter-fill="" style="width:0%"></div></div> <p class="text-xs text-neutral-500 mt-1.5"><span class="ARCKHÉ-meter-count">0 of 6</span> sections read</p> </div> </div> </header> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <div class="grid lg:grid-cols-[220px_1fr] gap-10"> <nav aria-label="Module index" class="hidden lg:block sticky top-24 self-start" data-arckhé-toc=""> <p class="text-sm text-neutral-400 mb-3">Section <span class="ARCKHÉ-toc-pos">1</span> of <span class="ARCKHÉ-toc-total">6</span></p> <ul class="space-y-1.5 text-sm"> <li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-1">1. Ready-made systems</a></li> <li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-2">2. Hermes</a></li> <li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-3">3. OpenClaw</a></li> <li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-4">4. Other paths</a></li> <li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-5">5. How to choose</a></li> <li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-6">6. Where to start</a></li> </ul> </nav> <main class="min-w-0 ARCKHÉ-prose" id="conteudo"> <div class="bg-primary/10 border border-primary/30 rounded-2xl p-6 mb-12"> <h2 class="text-lg font-semibold text-primary mb-2 flex items-center"><span class="mr-2">💡</span> New here? Three words before you start</h2> <ul class="space-y-2 text-neutral-300 text-sm"> <li><strong class="text-primary">Agentic system</strong> — a ready-made “Jarvis” package: brain + memory + skills already set up, which you just configure.</li> <li><strong class="text-primary">Self-hosted</strong> — “hosted by you”: it runs on your machine or server instead of on a third-party website.</li> <li><strong class="text-primary">Docker</strong> — a way to “package” a program so it runs the same on any computer without installation headaches.</li> </ul> </div> <section class="mb-16" data-arckhé-topic="modulo-3-2#topico-1" id="topico-1"> <div class="flex items-start justify-between gap-4 mb-6"> <div class="flex items-center space-x-4"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">1</span> <h2 class="text-2xl font-bold">🧱 Ready-made agentic systems: what they are</h2> </div> <button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-arckhé-doubt-toggle="" title="Flag a question on this topic" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">I have a question</span></button> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m3-2-t1-p1">In module 3.1, you saw that a Jarvis has four pieces: a brain, memory, skills, and triggers. Setting all of that up by hand takes work. The good news: <strong class="text-purple-400">other people have already put together</strong> and made them ready for you to use. These kits are the <strong>ready-made agentic systems</strong>.</p> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m3-2-t1-p2">Imagine an apartment: you can buy the land and build it brick by brick, or get a <strong>furnished apartment</strong> and just adjust the decor. A ready-made agentic system is like a furnished apartment—the walls are already up; you just configure what’s yours.</p> <div class="bg-gradient-to-br from-purple-900/30 to-dark-800 rounded-xl border border-purple-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-purple-400 mb-4 flex items-center"><span class="mr-2">🔑</span> The central idea</h3> <p class="text-neutral-300 mb-3">The difference between <strong>build</strong> e <strong>set up</strong>:</p> <ul class="space-y-2 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">•</span><span><strong>From scratch:</strong> more control, more time, more things that can break.</span></li> <li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">•</span><span><strong>Ready:</strong> gets started quickly, trading a little control for speed.</span></li> </ul> </div> <figure class="rounded-2xl border border-purple-500/30 bg-dark-900/40 p-4 mb-6"> <svg aria-label="An AI core already comes with four pieces assembled around it: brain, memory, skills, and triggers. You just configure it." class="w-full h-auto" font-family="Inter, sans-serif" role="img" viewbox="0 0 480 200"> <defs> <radialgradient cx="50%" cy="50%" id="m32g1" r="50%"><stop offset="0%" stop-color="#c084fc" stop-opacity="0.55"></stop><stop offset="100%" stop-color="#c084fc" stop-opacity="0"></stop></radialgradient> <filter height="160%" id="m32soft1" width="160%" x="-30%" y="-30%"><fegaussianblur stddeviation="1.8"></fegaussianblur></filter> <pattern height="20" id="m32dots1" patternunits="userSpaceOnUse" width="20"><circle cx="2" cy="2" fill="#c084fc" opacity="0.10" r="1"></circle></pattern> </defs> <rect fill="url(#m32dots1)" height="200" width="480"></rect> <line opacity="0.55" stroke="#697B93" stroke-width="2" x1="240" x2="110" y1="100" y2="50"></line> <line opacity="0.55" stroke="#697B93" stroke-width="2" x1="240" x2="370" y1="100" y2="50"></line> <line opacity="0.55" stroke="#697B93" stroke-width="2" x1="240" x2="110" y1="100" y2="150"></line> <line opacity="0.55" stroke="#697B93" stroke-width="2" x1="240" x2="370" y1="100" y2="150"></line> <g filter="url(#m32soft1)"><circle cx="240" cy="100" fill="url(#m32g1)" r="40"></circle></g> <circle cx="240" cy="100" fill="#2e1065" r="26" stroke="#c084fc" stroke-width="2"></circle><text font-size="18" text-anchor="middle" x="240" y="106">📦</text> <rect fill="#1f1240" height="36" rx="9" stroke="#c084fc" stroke-width="2" width="68" x="76" y="32"></rect><text fill="#e9d5ff" font-size="10" text-anchor="middle" x="110" y="55">🧠 brain</text> <rect fill="#1f1240" height="36" rx="9" stroke="#c084fc" stroke-width="2" width="68" x="336" y="32"></rect><text fill="#e9d5ff" font-size="10" text-anchor="middle" x="370" y="55">💾 memory</text> <rect fill="#1f1240" height="36" rx="9" stroke="#c084fc" stroke-width="2" width="68" x="76" y="132"></rect><text fill="#e9d5ff" font-size="10" text-anchor="middle" x="110" y="155">🧰 skills</text> <rect fill="#1f1240" height="36" rx="9" stroke="#c084fc" stroke-width="2" width="68" x="336" y="132"></rect><text fill="#e9d5ff" font-size="10" text-anchor="middle" x="370" y="155">⚡ triggers</text> </svg> <figcaption class="text-xs text-neutral-500 mt-2 px-1">A ready-made system arrives with all four pieces in place. Your job is no longer to <em>build</em> and becomes <em>set up</em>.</figcaption> </figure> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6"> <h4 class="font-bold text-purple-400 mb-4">✓ When to use a ready-made one</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>You want quick results, not a project</span></li> <li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Your needs are common (reply, remember, schedule)</span></li> <li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>There’s an ARCKHÉ course teaching that system</span></li> </ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ When to build from scratch</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>You need something very specific or unusual</span></li> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Total control matters more than speed</span></li> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>You want to learn how each piece works inside</span></li> </ul> </div> </div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-4 mb-6"> <h4 class="font-semibold text-purple-400 mb-3 text-sm">Key concepts</h4> <div class="grid sm:grid-cols-2 gap-3 text-sm text-neutral-300"> <div class="bg-dark-700/50 rounded-lg p-3">📌 Ready-made kit = <strong>furnished apartment</strong></div> <div class="bg-dark-700/50 rounded-lg p-3">📌 You <strong>sets up</strong>, don't build</div> <div class="bg-dark-700/50 rounded-lg p-3">📌 Speed vs. control</div> <div class="bg-dark-700/50 rounded-lg p-3">📌 It can save months</div> </div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Mark as read</span> </button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-3-2#topico-2" id="topico-2"> <div class="flex items-start justify-between gap-4 mb-6"> <div class="flex items-center space-x-4"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">2</span> <h2 class="text-2xl font-bold">🪶 Hermes (Nous Research): open AI for building assistants</h2> </div> <button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-arckhé-doubt-toggle="" title="Flag a question on this topic" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">I have a question</span></button> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m3-2-t2-p1">O <strong class="text-purple-400">Hermes</strong> is a family of AI models <strong>open</strong>, created by <strong>Nous Research</strong>. "Open" means it's public and you can run your own copy — including on your own server (self-hosted). It's one of the most widely used foundations for anyone who wants a Jarvis that doesn't depend on just one company.</p> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m3-2-t2-p2">Think of Hermes as the <strong>engine</strong> of the car. It isn’t the whole car — it’s the part that thinks and responds. Around it, you build the memory, skills, and triggers. It’s a great path for anyone who values privacy and control.</p> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">🎓</span> Explore these ARCKHÉ courses in more depth</h3> <p class="text-neutral-300 mb-3">This module is just an overview. To actually build an assistant with Hermes, ARCKHÉ has two dedicated courses:</p> <ul class="space-y-2 text-neutral-300"> <li class="flex items-start gap-2"><span class="text-blue-400">•</span><span><a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-mundo-apos-claude/" target="_blank">Hermes 21C</a> — the introductory course on the Hermes model and how to get started.</span></li> <li class="flex items-start gap-2"><span class="text-blue-400">•</span><span><a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-mundo-apos-claude/" target="_blank">Hermes Agent</a> — how to turn Hermes into an agent that executes tasks.</span></li> </ul> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Practical tip</h3> <p class="text-neutral-300">If “privacy” and “running on my machine” matter to you, Hermes is usually the place to start. Start with the <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-mundo-apos-claude/" target="_blank">Hermes 21C</a> before the Hermes Agent—one is the foundation for the other.</p> </div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-4 mb-6"> <h4 class="font-semibold text-purple-400 mb-3 text-sm">Key concepts</h4> <div class="grid sm:grid-cols-2 gap-3 text-sm text-neutral-300"> <div class="bg-dark-700/50 rounded-lg p-3">📌 AI <strong>open</strong> (Nous Research)</div> <div class="bg-dark-700/50 rounded-lg p-3">📌 Runs <strong>self-hosted</strong></div> <div class="bg-dark-700/50 rounded-lg p-3">📌 It’s the "engine," not the whole car</div> <div class="bg-dark-700/50 rounded-lg p-3">📌 Strong on privacy/control</div> </div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-arckhé-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Mark as read</span></button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-3-2#topico-3" id="topico-3"> <div class="flex items-start justify-between gap-4 mb-6"> <div class="flex items-center space-x-4"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">3</span> <h2 class="text-2xl font-bold">🐾 OpenClaw: autonomous multi-channel assistant</h2> </div> <button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-arckhé-doubt-toggle="" title="Flag a question on this topic" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">I have a question</span></button> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m3-2-t3-p1">O <strong class="text-purple-400">OpenClaw</strong> it’s an AI assistant <strong>autonomous</strong> e <strong>multi-channel</strong>. Autonomous: it doesn’t just wait for instructions — it takes initiative to complete a task. Multichannel: you can talk to it in several places (messages, email, etc.), not just in one little window. It usually runs via <strong>Docker</strong>, that way of packaging everything so it's easy to install.</p> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m3-2-t3-p2">If Hermes is the engine, OpenClaw is closer to the <strong>assembled car</strong>: already comes with the “serve multiple channels” part handled. It’s a good option when you want a Jarvis that talks to you wherever you already are.</p> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">🎓</span> Explore this ARCKHÉ course in more depth</h3> <p class="text-neutral-300 mb-3">Here, this is just an overview. To get OpenClaw running in practice, with Docker and everything, follow:</p> <ul class="space-y-2 text-neutral-300"> <li class="flex items-start gap-2"><span class="text-blue-400">•</span><span><a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-mundo-apos-claude/" target="_blank">Docker OpenClaw</a> — the ARCKHÉ course that teaches you how to deploy OpenClaw via Docker, step by step.</span></li> </ul> </div> <figure class="rounded-2xl border border-purple-500/30 bg-dark-900/40 p-4 mb-6"> <svg aria-label="Three systems side by side: Hermes as a self-hosted engine, OpenClaw as a multi-channel assistant via Docker, and a third orb representing other paths." class="w-full h-auto" font-family="Inter, sans-serif" role="img" viewbox="0 0 480 220"> <defs> <radialgradient cx="50%" cy="50%" id="m32g2" r="50%"><stop offset="0%" stop-color="#c084fc" stop-opacity="0.5"></stop><stop offset="100%" stop-color="#c084fc" stop-opacity="0"></stop></radialgradient> <filter height="160%" id="m32soft2" width="160%" x="-30%" y="-30%"><fegaussianblur stddeviation="2"></fegaussianblur></filter> <pattern height="20" id="m32dots2" patternunits="userSpaceOnUse" width="20"><circle cx="2" cy="2" fill="#c084fc" opacity="0.10" r="1"></circle></pattern> </defs> <rect fill="url(#m32dots2)" height="220" width="480"></rect> <g filter="url(#m32soft2)"><circle cx="90" cy="100" fill="url(#m32g2)" r="40"></circle></g> <circle cx="90" cy="100" fill="#2e1065" r="30" stroke="#c084fc" stroke-width="2"></circle><text font-size="20" text-anchor="middle" x="90" y="106">🪶</text> <text fill="#c084fc" font-size="13" font-weight="600" text-anchor="middle" x="90" y="158">Hermes</text> <text fill="#9ca3af" font-size="10" text-anchor="middle" x="90" y="176">open · self-hosted</text> <text fill="#697B93" font-size="10" text-anchor="middle" x="90" y="190">thinking engine</text> <g filter="url(#m32soft2)"><circle cx="240" cy="100" fill="url(#m32g2)" r="40"></circle></g> <circle cx="240" cy="100" fill="#2e1065" r="30" stroke="#c084fc" stroke-width="2"></circle><text font-size="20" text-anchor="middle" x="240" y="106">🐾</text> <text fill="#c084fc" font-size="13" font-weight="600" text-anchor="middle" x="240" y="158">OpenClaw</text> <text fill="#9ca3af" font-size="10" text-anchor="middle" x="240" y="176">autonomous · multi-channel</text> <text fill="#697B93" font-size="10" text-anchor="middle" x="240" y="190">via Docker</text> <g filter="url(#m32soft2)"><circle cx="390" cy="100" fill="url(#m32g2)" r="40"></circle></g> <circle cx="390" cy="100" fill="#1f1240" r="30" stroke="#c084fc" stroke-dasharray="4 4" stroke-width="2"></circle><text font-size="20" text-anchor="middle" x="390" y="106">🗺️</text> <text fill="#c084fc" font-size="13" font-weight="600" text-anchor="middle" x="390" y="158">Others</text> <text fill="#9ca3af" font-size="10" text-anchor="middle" x="390" y="176">several projects</text> <text fill="#9ca3af" font-size="10" text-anchor="middle" x="390" y="190">broad overview</text> <line opacity="0.45" stroke="#697B93" stroke-dasharray="3 4" stroke-width="2" x1="130" x2="200" y1="100" y2="100"></line> <line opacity="0.45" stroke="#697B93" stroke-dasharray="3 4" stroke-width="2" x1="280" x2="350" y1="100" y2="100"></line> </svg> <figcaption class="text-xs text-neutral-500 mt-2 px-1">Three useful families side by side: Hermes (the engine), OpenClaw (the ready-made multi-channel assistant), and the rest of the landscape. None is “the best” — it depends on what you need.</figcaption> </figure> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Practical tip</h3> <p class="text-neutral-300">"Docker" seems intimidating from a distance, but the course <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-mundo-apos-claude/" target="_blank">Docker OpenClaw</a> treats you as a beginner: it’s more “copy, paste, and run” than programming. If your goal is to talk to Jarvis on your phone, this is the way to go.</p> </div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-4 mb-6"> <h4 class="font-semibold text-purple-400 mb-3 text-sm">Key concepts</h4> <div class="grid sm:grid-cols-2 gap-3 text-sm text-neutral-300"> <div class="bg-dark-700/50 rounded-lg p-3">📌 <strong>Autonomous</strong> (takes initiative)</div> <div class="bg-dark-700/50 rounded-lg p-3">📌 <strong>Multi-channel</strong> (says where you are)</div> <div class="bg-dark-700/50 rounded-lg p-3">📌 Runs via <strong>Docker</strong></div> <div class="bg-dark-700/50 rounded-lg p-3">📌 More "assembled car" than engine</div> </div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-arckhé-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Mark as read</span></button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-3-2#topico-4" id="topico-4"> <div class="flex items-start justify-between gap-4 mb-6"> <div class="flex items-center space-x-4"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">4</span> <h2 class="text-2xl font-bold">🗺️ Other paths: the landscape</h2> </div> <button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-arckhé-doubt-toggle="" title="Flag a question on this topic" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">I have a question</span></button> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m3-2-t4-p1">Hermes and OpenClaw are two paths with an ARCKHÉ course, but the landscape is broader. There are other ways to have a Jarvis—and the goal here <strong>isn’t about memorizing names</strong>, but for you to recognize the <strong class="text-purple-400">families</strong> and not be intimidated when you hear about them.</p> <figure class="rounded-2xl overflow-hidden border border-purple-500/30 mb-6"> <img alt="Several connected AI cores, representing the ecosystem of ready-to-use agentic systems for building a Jarvis." class="w-full h-auto" loading="lazy" src="../../../curso/trilha3/assets/img/agentic-systems.png"> <figcaption class="text-xs text-neutral-500 px-4 py-3 bg-dark-800">The agentic systems ecosystem: many paths lead to a Jarvis. The fun is choosing one, not collecting them all.</figcaption> </figure> <div class="space-y-5 mb-6"> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">A</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1">🪶 Open models (like Hermes)</h4><p class="text-neutral-300 text-sm">Public AI that you run yourself. More control and privacy, but it takes a little more hands-on work.</p></div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">B</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1">🐾 Ready-made assistants (like OpenClaw)</h4><p class="text-neutral-300 text-sm">Kits that already handle channels and automation. They get you started quickly, trading some control for convenience.</p></div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">C</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1">☁️ Cloud platforms</h4><p class="text-neutral-300 text-sm">Services that host Jarvis for you. Easiest to get started with; less privacy, recurring cost.</p></div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">D</span></div> <div class="flex-1 bg-gradient-to-br from-purple-900/30 to-dark-800 rounded-xl p-5 border border-purple-500/30"><h4 class="font-semibold mb-1 text-purple-400">🧩 Build from scratch <span class="text-xs bg-purple-500/20 px-2 py-0.5 rounded-full ml-1">SEEN IN 3.1</span></h4><p class="text-neutral-300 text-sm">All four pieces at your fingertips. Maximum control, more work — good for those who want to learn how it works under the hood.</p></div> </div> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">🎯</span> The pattern to watch for</h3> <p class="text-neutral-300">All these paths are the same <strong>four pieces</strong> put together in different ways. Anyone who understood module 3.1 can understand any new system: just ask, “where are the brain, memory, skills, and triggers?”</p> </div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-4 mb-6"> <h4 class="font-semibold text-purple-400 mb-3 text-sm">Key concepts</h4> <div class="grid sm:grid-cols-2 gap-3 text-sm text-neutral-300"> <div class="bg-dark-700/50 rounded-lg p-3">📌 Recognize <strong>families</strong>, not names</div> <div class="bg-dark-700/50 rounded-lg p-3">📌 Open · ready-made · cloud · from scratch</div> <div class="bg-dark-700/50 rounded-lg p-3">📌 They’re the same 4 building blocks</div> <div class="bg-dark-700/50 rounded-lg p-3">📌 Map before choosing</div> </div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-arckhé-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Mark as read</span></button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-3-2#topico-5" id="topico-5"> <div class="flex items-start justify-between gap-4 mb-6"> <div class="flex items-center space-x-4"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">5</span> <h2 class="text-2xl font-bold">⚖️ How to choose yours</h2> </div> <button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-arckhé-doubt-toggle="" title="Flag a question on this topic" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">I have a question</span></button> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m3-2-t5-p1">There’s no “best system”—there’s the best <strong class="text-purple-400">for you</strong>. The choice comes down to four simple questions about what you need: privacy, channels, ease of use, and cost. Answer those four, and the path practically chooses itself.</p> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m3-2-t5-p2">Watch out for a trap: the temptation to want “the most powerful.” The most powerful is usually the most work. To get started, <strong>ease beats power</strong> almost always.</p> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6"> <h4 class="font-bold text-purple-400 mb-4">✓ Good selection criteria</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>"Do my data need to stay with me?" → Hermes/self-hosted weighs more heavily</span></li> <li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>"Do I want to talk through multiple channels?" → OpenClaw weighs more heavily</span></li> <li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>"Is there an ARCKHÉ course that teaches this?" → you can go further on your own</span></li> <li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>"How much can I spend per month?" → rules out expensive options</span></li> </ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ Misleading criteria</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>"Which one is the most powerful?" — power ≠ useful to you</span></li> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>"Which one is most trendy?" — trends pass; your needs remain</span></li> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>"Which one has the most features?" — a feature you don’t use is dead weight</span></li> </ul> </div> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Practical tip</h3> <p class="text-neutral-300">Write it in one line: <em>"I want a Jarvis that [does what], where [privacy or convenience] matters more, talking to me through [channel], spending up to [amount]."</em> This single sentence already points to the right system.</p> </div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-4 mb-6"> <h4 class="font-semibold text-purple-400 mb-3 text-sm">Key concepts</h4> <div class="grid sm:grid-cols-2 gap-3 text-sm text-neutral-300"> <div class="bg-dark-700/50 rounded-lg p-3">📌 There is no "best"; there is "yours"</div> <div class="bg-dark-700/50 rounded-lg p-3">📌 4 questions: privacy, channels, ease of use, cost</div> <div class="bg-dark-700/50 rounded-lg p-3">📌 Ease &gt; power (at first)</div> <div class="bg-dark-700/50 rounded-lg p-3">📌 ARCKHÉ course = go further</div> </div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-arckhé-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Mark as read</span></button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-3-2#topico-6" id="topico-6"> <div class="flex items-start justify-between gap-4 mb-6"> <div class="flex items-center space-x-4"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">6</span> <h2 class="text-2xl font-bold">🚪 Where to start without getting lost</h2> </div> <button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-arckhé-doubt-toggle="" title="Flag a question on this topic" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">I have a question</span></button> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m3-2-t6-p1">The biggest trap at this stage isn't technical: it's the <strong class="text-purple-400">option paralysis</strong>. There are so many ways that you feel like trying them all—and then you finish none. The antidote is simple: <strong>choose ONE</strong> and complete the corresponding ARCKHÉ course.</p> <div class="space-y-3 mb-6"> <div class="flex items-start gap-3 bg-dark-800 border border-dark-600 rounded-lg p-4"><span class="text-purple-400 text-xl">1️⃣</span><div><strong class="text-purple-400">Define your statement of need</strong> <span class="text-neutral-300 text-sm">(the one from topic 5). It points to the system.</span></div></div> <div class="flex items-start gap-3 bg-dark-800 border border-dark-600 rounded-lg p-4"><span class="text-purple-400 text-xl">2️⃣</span><div><strong class="text-purple-400">Choose ONE path</strong> <span class="text-neutral-300 text-sm">— privacy/control → Hermes; ready-made multi-channel setup → OpenClaw.</span></div></div> <div class="flex items-start gap-3 bg-dark-800 border border-dark-600 rounded-lg p-4"><span class="text-purple-400 text-xl">3️⃣</span><div><strong class="text-purple-400">Follow the ARCKHÉ course for that path</strong> <span class="text-neutral-300 text-sm">from start to finish, without skipping to another one.</span></div></div> <div class="flex items-start gap-3 bg-dark-800 border border-dark-600 rounded-lg p-4"><span class="text-purple-400 text-xl">4️⃣</span><div><strong class="text-purple-400">Only afterward</strong> <span class="text-neutral-300 text-sm">once you have something running, consider trying another.</span></div></div> </div> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">🎓</span> Your next steps (ARCKHÉ courses)</h3> <ul class="space-y-2 text-neutral-300"> <li class="flex items-start gap-2"><span class="text-blue-400">•</span><span>Hermes path: <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-mundo-apos-claude/" target="_blank">Hermes 21C</a> → <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-mundo-apos-claude/" target="_blank">Hermes Agent</a>.</span></li> <li class="flex items-start gap-2"><span class="text-blue-400">•</span><span>OpenClaw path: <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-mundo-apos-claude/" target="_blank">Docker OpenClaw</a>.</span></li> </ul> </div> <div class="ARCKHÉ-check mt-8 bg-dark-800 border border-dark-600 rounded-xl p-6" data-arckhé-check="modulo-3-2#q1"> <p class="font-medium mb-4">✋ Before you continue — what's the best way to get started with agentic systems?</p> <div class="ARCKHÉ-check-options space-y-2"> <button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-arckhé-check-option="0" type="button">A) Test all the systems at once so you don’t miss anything.</button> <button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-arckhé-check-option="1" type="button">B) Always choose the most powerful option, no matter the cost.</button> <button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-arckhé-check-option="2" type="button">C) Define your need, choose ONE path, and follow its ARCKHÉ course to the end.</button> </div> <div aria-live="polite" class="mt-4 text-sm" data-arckhé-check-feedback="" role="status"></div> </div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-4 mb-6 mt-6"> <h4 class="font-semibold text-purple-400 mb-3 text-sm">Key concepts</h4> <div class="grid sm:grid-cols-2 gap-3 text-sm text-neutral-300"> <div class="bg-dark-700/50 rounded-lg p-3">📌 Enemy = option paralysis</div> <div class="bg-dark-700/50 rounded-lg p-3">📌 Choosing <strong>one</strong> and follow</div> <div class="bg-dark-700/50 rounded-lg p-3">📌 ARCKHÉ course from start to finish</div> <div class="bg-dark-700/50 rounded-lg p-3">📌 Focus beats collecting tools</div> </div> </div> <div class="flex justify-start mt-8"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-arckhé-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Mark as read</span></button> </div> </section> <section class="mb-12"> <div class="bg-gradient-to-br from-purple-900/40 via-dark-800 to-dark-800 rounded-xl border border-purple-500/30 p-8"> <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">🎓</span> Module summary</h2> <div class="space-y-4 mb-8"> <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Ready-made Jarvis assistants exist</strong><span class="text-neutral-400"> — you configure it instead of building it from scratch.</span></div></div> <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Hermes</strong><span class="text-neutral-400"> — open AI (Nous Research), self-hosted; Hermes 21C and Agente Hermes courses.</span></div></div> <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">OpenClaw</strong><span class="text-neutral-400"> — a multi-channel autonomous assistant via Docker; Docker OpenClaw course.</span></div></div> <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Choose based on your needs</strong><span class="text-neutral-400"> — and start with ONE path, without getting lost.</span></div></div> </div> <div class="bg-dark-800/50 rounded-lg p-4 mb-8"> <h3 class="font-semibold text-purple-400 mb-2">Next module:</h3> <p class="text-neutral-300">3.3 — 🧰 Ready-made skills: a library to copy, paste, and adapt for your Jarvis.</p> </div> <div class="flex flex-col sm:flex-row gap-4"> <a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="index.html">← Back to the Track</a> <a class="flex-1 text-center px-6 py-3 bg-purple-600 text-white rounded-lg font-semibold hover:bg-purple-500 transition-colors" href="modulo-3-3.html">Next: 3.3 Ready-made skills →</a> </div> </div> </section> </main> </div> </div> <footer class="border-t border-dark-600 py-8 mt-8"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"> <p>🎼 The World After Claude · Module 3.2 — <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">Arckhé</a> · 2026</p> </div> </footer> <script> function toggleTopic(button){
       var topicItem=button.closest('.topic-item');
       var explanation=topicItem.querySelector('.topic-explanation');
       var moduleCard=button.closest('.bg-dark-800')||document;
@@ -602,23 +107,16 @@
     })();
     function openModal(id){ var m=document.getElementById(id); if(m){ m.classList.remove('hidden'); document.body.style.overflow='hidden'; } }
     function closeModal(){ document.querySelectorAll('.modal').forEach(function(m){ m.classList.add('hidden'); }); document.body.style.overflow='auto'; }
-    document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeModal(); });
-  </script>
-<script src="../../../assets/learn.js"></script>
-<script>
-    if(window.ARCKHÉ&&typeof window.ARCKHÉ.init==='function'){ window.ARCKHÉ.init(); }
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeModal(); }); </script> <script src="../../../assets/learn.js"></script> <script> if(window.ARCKHÉ&&typeof window.ARCKHÉ.init==='function'){ window.ARCKHÉ.init(); }
     window.addEventListener('DOMContentLoaded', function () {
       if (window.ARCKHÉ && ARCKHÉ.registerCheck) {
         ARCKHÉ.registerCheck('modulo-3-2#q1', {
           answer: 2,
           explain: {
-            0: 'Nêo — testar tudo ao mesmo tempo é a receita da paralisia de opções; você nêo termina nenhum.',
-            1: 'Nêo — o mais poderoso costuma ser o mais trabalhoso. Pra começar, facilidade vence potência.',
+            0: 'Não — testar tudo ao mesmo tempo é a receita da paralisia de opções; você não termina nenhum.',
+            1: 'Não — o mais poderoso costuma ser o mais trabalhoso. Pra começar, facilidade vence potência.',
             2: 'Isso! Defina sua necessidade, escolha UM caminho e siga o curso ARCKHÉ dele até o fim.'
           }
         });
       }
-    });
-  </script>
-</body>
-</html>
+    }); </script> </body> </html> 

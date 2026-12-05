@@ -1,14 +1,35 @@
-<!DOCTYPE html>
-
-<html class="dark" lang="en">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="mundo-apos-claude" name="ARCKHÉ-course"/>
-<title>2.5 Verify and prove | The World After Claude</title>
-<script>
-  (function () {
+<!DOCTYPE html> <html class="dark" lang="en"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta content="width=device-width,initial-scale=1" name="viewport"> <meta content="mundo-apos-claude" name="ARCKHÉ-course"> <title>2.5 Verify and prove | The World After Claude</title> <script> (function () {
     try {
       var html = document.documentElement;
       var DEF = { theme: 'ARCKHÉ-dark', font: 'inter', fontScale: 100, lineWidth: 68, leading: 1.7, accent: 'blue' };
@@ -33,96 +54,7 @@
       var ACC={emerald:[152,76,45],blue:[217,91,60],purple:[258,90,66],amber:[38,92,50],teal:[174,72,41],rose:[350,89,60]};
       var a=ACC[p.accent]||ACC.blue; s.setProperty('--accent-h',a[0]+''); s.setProperty('--accent-s',a[1]+'%'); s.setProperty('--accent-l',a[2]+'%'); s.setProperty('--accent','hsl('+a[0]+' '+a[1]+'% '+a[2]+'%)');
     } catch (err) { try { document.documentElement.classList.add('dark'); document.documentElement.style.colorScheme='dark'; } catch(e){} }
-  })();
-  </script>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-    tailwind.config = { darkMode:'class', theme:{ extend:{ colors:{ primary:'#6C67BD', dark:{900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563'} } } } }
-  </script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<style>
-    body { font-family: 'Inter', sans-serif; }
-    .dark body { background-color: #111827; }
-    .topic-explanation { display: none; }
-    .topic-explanation.active { display: block; }
-    [id] { scroll-margin-top: 5rem; }
-
-    html:not(.dark) body { background-color: #f8fafc; }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
-    html:not(.dark) .text-neutral-100 { color: #111827; }
-    html:not(.dark) .text-neutral-300 { color: #4b5563; }
-    html:not(.dark) .text-neutral-400 { color: #6b7280; }
-    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-
-    /* acento blue (T2) */
-    html:not(.dark) .text-blue-400 { color: #2563eb; }
-    html:not(.dark) .bg-blue-500\/20 { background-color: rgba(37,99,235,0.12); }
-    html:not(.dark) .bg-blue-500\/10 { background-color: rgba(37,99,235,0.08); }
-    html:not(.dark) .border-blue-500\/30 { border-color: rgba(37,99,235,0.25); }
-    html:not(.dark) .hover\:bg-blue-500\/30:hover { background-color: rgba(37,99,235,0.18); }
-    html:not(.dark) .hover\:text-blue-400:hover { color: #2563eb; }
-    html:not(.dark) .group:hover .group-hover\:text-blue-400 { color: #2563eb; }
-    /* nav: emerald/purple */
-    html:not(.dark) .text-emerald-400 { color: #059669; }
-    html:not(.dark) .hover\:text-emerald-400:hover { color: #059669; }
-    html:not(.dark) .bg-emerald-500\/10 { background-color: rgba(5,150,105,0.08); }
-    html:not(.dark) .text-purple-400 { color: #7c3aed; }
-    html:not(.dark) .hover\:text-purple-400:hover { color: #7c3aed; }
-    html:not(.dark) .bg-purple-500\/10 { background-color: rgba(124,58,237,0.08); }
-
-    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-    html:not(.dark) .text-primary { color: #6C67BD; }
-    html:not(.dark) .bg-primary\/10 { background-color: rgba(161,98,7,0.08); }
-    html:not(.dark) .border-primary\/30 { border-color: rgba(161,98,7,0.25); }
-    html:not(.dark) .text-sky-400 { color: #697B93; }
-    html:not(.dark) .text-yellow-400 { color: #6C67BD; }
-    html:not(.dark) .hover\:text-sky-300:hover { color: #697B93; }
-    html:not(.dark) .hover\:text-yellow-300:hover { color: #6C67BD; }
-    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255,255,255,0.95); }
-    html:not(.dark) .text-red-400 { color: #b91c1c; }
-    html:not(.dark) .bg-red-900\/20 { background-color: rgba(185,28,28,0.08); }
-    html:not(.dark) .border-red-500\/30 { border-color: rgba(185,28,28,0.25); }
-
-    .dark .border-dark-600 { border-color: #374151; }
-    .dark .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #374151; }
-    html:not(.dark) svg[role="img"] { filter: saturate(0.82) brightness(0.96); }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-<link href="../../../assets/learn.css" rel="stylesheet"/>
-<script data-ARCKHÉ-manifest="" type="application/json">
-  {
+  })(); </script> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = { darkMode:'class', theme:{ extend:{ colors:{ primary:'#6C67BD', dark:{900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563'} } } } } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Atkinson+Hyperlegible&amp;display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}.topic-explanation{display:none}.topic-explanation.active{display:block}[id]{scroll-margin-top:5rem}html:not(.dark) body{background-color:#f8fafc}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .bg-dark-600{background-color:#e5e7eb}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}html:not(.dark) .text-blue-400{color:#2563eb}html:not(.dark) .bg-blue-500\/20{background-color:rgba(37,99,235,.12)}html:not(.dark) .bg-blue-500\/10{background-color:rgba(37,99,235,.08)}html:not(.dark) .border-blue-500\/30{border-color:rgba(37,99,235,.25)}html:not(.dark) .hover\:bg-blue-500\/30:hover{background-color:rgba(37,99,235,.18)}html:not(.dark) .hover\:text-blue-400:hover{color:#2563eb}html:not(.dark) .group:hover .group-hover\:text-blue-400{color:#2563eb}html:not(.dark) .text-emerald-400{color:#059669}html:not(.dark) .hover\:text-emerald-400:hover{color:#059669}html:not(.dark) .bg-emerald-500\/10{background-color:rgba(5,150,105,.08)}html:not(.dark) .text-purple-400{color:#7c3aed}html:not(.dark) .hover\:text-purple-400:hover{color:#7c3aed}html:not(.dark) .bg-purple-500\/10{background-color:rgba(124,58,237,.08)}html:not(.dark) [class*=bg-gradient-to]{background-image:none!important}html:not(.dark) .text-primary{color:#6c67bd}html:not(.dark) .bg-primary\/10{background-color:rgba(161,98,7,.08)}html:not(.dark) .border-primary\/30{border-color:rgba(161,98,7,.25)}html:not(.dark) .text-sky-400{color:#697b93}html:not(.dark) .text-yellow-400{color:#6c67bd}html:not(.dark) .hover\:text-sky-300:hover{color:#697b93}html:not(.dark) .hover\:text-yellow-300:hover{color:#6c67bd}html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}html:not(.dark) .text-red-400{color:#b91c1c}html:not(.dark) .bg-red-900\/20{background-color:rgba(185,28,28,.08)}html:not(.dark) .border-red-500\/30{border-color:rgba(185,28,28,.25)}.dark .border-dark-600{border-color:#374151}.dark .divide-dark-600>:not([hidden])~:not([hidden]){border-color:#374151}html:not(.dark) svg[role=img]{filter:saturate(.82) brightness(.96)}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <link href="../../../assets/learn.css" rel="stylesheet"> <script data-arckhé-manifest="" type="application/json"> {
     "course": "mundo-apos-claude",
     "tracks": [
       { "n": "1", "title": "Fundamentos", "modules": [
@@ -148,446 +80,22 @@
         { "id": "3-6", "title": "Seu Jarvis ao vivo", "topics": 6, "href": "curso/trilha3/modulo-3-6.html" }
       ]}
     ]
-  }
-  </script>
-<link href="https://linnoff88-dev.github.io/arckhe-mundo-apos-claude/arckhe-/curso/trilha2/modulo-2-5.html" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-mundo-apos-claude/arckhe-/en/curso/trilha2/modulo-2-5.html" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-mundo-apos-claude/arckhe-/es/curso/trilha2/modulo-2-5.html" hreflang="es" rel="alternate"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha2/modulo-2-5.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">PT</a><a href="modulo-2-5.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">EN</a><a href="../../../es/curso/trilha2/modulo-2-5.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div>
-<a class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:top-2 focus:left-2 focus:px-4 focus:py-2 focus:bg-blue-600 focus:text-white focus:rounded-lg" href="#conteudo">Skip to content</a>
-<nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex justify-between items-center h-14">
-<div class="flex items-center space-x-4">
-<a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html">
-<span class="text-2xl">🎼</span><span class="font-bold text-lg hidden sm:inline">The World After Claude</span>
-</a>
-<span class="text-neutral-600">|</span>
-<a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">ARCKHÉ AI</a>
-</div>
-<div class="flex items-center space-x-1 sm:space-x-2">
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1/index.html"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentals</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-blue-400 bg-blue-500/10" href="index.html"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Practice</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3/index.html"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Jarvis</span></a>
-<button class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors text-sm ml-1" data-ARCKHÉ-journey-open="" type="button"><span aria-hidden="true">◷</span><span>My journey</span><span class="hidden" data-ARCKHÉ-journey-badge=""></span></button>
-<button aria-label="Toggle light/dark theme" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-1" id="theme-toggle">
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg>
-</button>
-</div>
-</div>
-</div>
-</nav>
-<!-- BREADCRUMB -->
-<nav aria-label="Navigation trail" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-<div class="flex items-center space-x-2 text-sm text-neutral-400">
-<a class="hover:text-blue-400" href="../../index.html">Start</a><span>/</span>
-<a class="hover:text-blue-400" href="index.html">Track 2</a><span>/</span>
-<span class="text-blue-400">Module 2.5</span>
-</div>
-</nav>
-<!-- HEADER -->
-<header class="bg-gradient-to-br from-blue-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<span class="inline-block px-3 py-1 bg-blue-500/20 text-blue-400 text-xs font-semibold rounded-full mb-4">MODULE 2.5</span>
-<h1 class="text-3xl sm:text-4xl font-bold mb-4">✅ Verify and prove</h1>
-<p class="text-lg text-neutral-400 max-w-3xl">Building is half the work. The other half is <strong class="text-blue-400">prove it worked</strong> — measure, test, and turn the result into a <strong class="text-primary">case</strong> that opens doors. This is where Track 2 turns into reputation.</p>
-<div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl">
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">6</div><div class="text-xs text-neutral-400">Topics</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">~50</div><div class="text-xs text-neutral-400">Minutes</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">Practical</div><div class="text-xs text-neutral-400">Level</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">Practice</div><div class="text-xs text-neutral-400">Type</div></div>
-</div>
-<div class="mt-6 max-w-md">
-<div class="flex items-center justify-between mb-1.5"><span class="text-sm text-neutral-400">Progress in this module</span><span class="text-sm font-bold text-blue-400"><span class="ARCKHÉ-meter-pct">0%</span></span></div>
-<div aria-label="Module 2.5 progress" aria-valuemax="100" aria-valuemin="0" class="ARCKHÉ-meter h-2 rounded-full bg-dark-600 overflow-hidden" data-ARCKHÉ-meter="modulo:2-5" role="progressbar"><div class="h-full bg-blue-500 rounded-full transition-all" data-ARCKHÉ-meter-fill="" style="width:0%"></div></div>
-<p class="text-xs text-neutral-500 mt-1.5"><span class="ARCKHÉ-meter-count">0 of 6</span> sections read</p>
-</div>
-</div>
-</header>
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-<div class="grid lg:grid-cols-[220px_1fr] gap-10">
-<!-- TOC -->
-<nav aria-label="Module index" class="hidden lg:block sticky top-24 self-start" data-ARCKHÉ-toc="">
-<p class="text-sm text-neutral-400 mb-3">Section <span class="ARCKHÉ-toc-pos">1</span> of <span class="ARCKHÉ-toc-total">6</span></p>
-<ul class="space-y-1.5 text-sm">
-<li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-blue-400" href="#topico-1">1. Choose the number beforehand</a></li>
-<li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-blue-400" href="#topico-2">2. Test it for real</a></li>
-<li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-blue-400" href="#topico-3">3. Measure before and after</a></li>
-<li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-blue-400" href="#topico-4">4. Your first case study</a></li>
-<li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-blue-400" href="#topico-5">5. Show the result</a></li>
-<li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-blue-400" href="#topico-6">6. Repeat and build a history</a></li>
-</ul>
-</nav>
-<main class="min-w-0 ARCKHÉ-prose" id="conteudo">
-<!-- "Novo aqui?" -->
-<div class="bg-primary/10 border border-primary/30 rounded-2xl p-6 mb-12">
-<h2 class="text-lg font-semibold text-primary mb-2 flex items-center"><span class="mr-2">💡</span> New here? Three words before you start</h2>
-<ul class="space-y-2 text-neutral-300 text-sm">
-<li><strong class="text-primary">KPI</strong> — the number that matters: what you want to move (time spent, sales, errors). It’s your "scoreboard."</li>
-<li><strong class="text-primary">Case study</strong> — a short account of real work: the problem, what you did, and the number that changed.</li>
-<li><strong class="text-primary">Track record</strong> — your track record: the list of results that proves you deliver for real, not by luck.</li>
-</ul>
-</div>
-<!-- TOPICO 1 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-2-5#topico-1" id="topico-1">
-<div class="flex items-start justify-between gap-4 mb-6">
-<div class="flex items-center space-x-4">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl flex-shrink-0">1</span>
-<h2 class="text-2xl font-bold">🎯 Set the number first (the KPI)</h2>
-</div>
-<button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Flag a question on this topic" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">I have a question</span></button>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m2-5-t1-p1">There's a common trap: we build something, think it's cool, and move on. But cool isn't proof. The first question — asked <strong>before</strong> to get started — it's simple: <strong class="text-blue-400">which number do I want to move?</strong></p>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m2-5-t1-p2">This number is your <strong>KPI</strong> (key metric). It could be minutes spent on a task, errors per week, hours in a queue, or closed sales. Choose it early, and it becomes the target. Without a target, you'll never know if you hit it — you'll only "think" things improved.</p>
-<div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">🔑</span> The central idea</h3>
-<p class="text-neutral-300 mb-3">A good KPI is <strong>just one number</strong>, easy to measure and truly important:</p>
-<ul class="space-y-2 text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Bad:</strong> "be more productive" → vague, not measurable.</span></li>
-<li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Good:</strong> "cut the weekly report time from 2h to 30min" → clear and measurable.</span></li>
-</ul>
-</div>
-<!-- SVG ilustrativo: alvo / KPI -->
-<figure class="rounded-2xl border border-blue-500/30 bg-dark-900/40 p-4 mb-6">
-<svg aria-label="A target with an arrow in the bull’s-eye: define the right number before you start and aim for the center." class="w-full h-auto" font-family="Inter, sans-serif" role="img" viewbox="0 0 480 200">
-<defs>
-<pattern height="20" id="m25t1dots" patternunits="userSpaceOnUse" width="20"><circle cx="2" cy="2" fill="#60a5fa" opacity="0.10" r="1"></circle></pattern>
-<radialgradient cx="50%" cy="50%" id="m25t1glow" r="50%"><stop offset="0%" stop-color="#60a5fa" stop-opacity="0.45"></stop><stop offset="100%" stop-color="#60a5fa" stop-opacity="0"></stop></radialgradient>
-<filter height="160%" id="m25t1soft" width="160%" x="-30%" y="-30%"><fegaussianblur stddeviation="1.6"></fegaussianblur></filter>
-</defs>
-<rect fill="url(#m25t1dots)" height="200" width="480"></rect>
-<circle cx="150" cy="100" fill="url(#m25t1glow)" r="60"></circle>
-<circle cx="150" cy="100" fill="#102a4c" r="56" stroke="#60a5fa" stroke-width="2"></circle>
-<circle cx="150" cy="100" fill="none" opacity="0.7" r="38" stroke="#697B93" stroke-width="2"></circle>
-<circle cx="150" cy="100" fill="none" r="20" stroke="#60a5fa" stroke-width="2"></circle>
-<circle cx="150" cy="100" fill="#60a5fa" r="6"></circle>
-<g filter="url(#m25t1soft)"><path d="M250 40 L156 96" marker-end="url(#m25t1arr)" stroke="#697B93" stroke-width="3"></path></g>
-<text fill="#9ca3af" font-size="12" text-anchor="middle" x="150" y="180">define the target before you shoot</text>
-<text fill="#60a5fa" font-size="13" font-weight="600" text-anchor="middle" x="350" y="80">KPI = 1 number</text>
-<text fill="#9ca3af" font-size="11" text-anchor="middle" x="350" y="102">time · errors · sales</text>
-<defs>
-<marker id="m25t1arr" markerheight="9" markerwidth="9" orient="auto" refx="6" refy="3"><path d="M0,0 L6,3 L0,6 Z" fill="#697B93"></path></marker>
-</defs>
-</svg>
-<figcaption class="text-xs text-neutral-500 mt-2 px-1">Aim first: the KPI is the center of the target. Then you shoot (build) — and measure whether you hit it.</figcaption>
-</figure>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Practical tip</h3>
-<p class="text-neutral-300">Before asking AI for anything, complete the sentence: <strong>"I'll know it worked when &lt;number&gt; is &lt;target value&gt;"</strong>. If you can’t fill this out, you’re not ready to build yet—you’re ready to think a little more.</p>
-</div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-4 mb-6">
-<h4 class="font-semibold text-blue-400 mb-3 text-sm">Key concepts</h4>
-<div class="grid sm:grid-cols-2 gap-3 text-sm text-neutral-300">
-<div class="bg-dark-700/50 rounded-lg p-3">📌 KPI = <strong>a number</strong> that matters</div>
-<div class="bg-dark-700/50 rounded-lg p-3">📌 Choosing <strong>before</strong> to start</div>
-<div class="bg-dark-700/50 rounded-lg p-3">📌 Measurable &gt; vague</div>
-<div class="bg-dark-700/50 rounded-lg p-3">📌 No target, no proof</div>
-</div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-500/20 border border-blue-500/30 text-blue-400 hover:bg-blue-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Mark as read</span>
-</button>
-</div>
-</section>
-<!-- TOPICO 2 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-2-5#topico-2" id="topico-2">
-<div class="flex items-start justify-between gap-4 mb-6">
-<div class="flex items-center space-x-4">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl flex-shrink-0">2</span>
-<h2 class="text-2xl font-bold">🧪 Test for real (don’t trust "looks good")</h2>
-</div>
-<button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Flag a question on this topic" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">I have a question</span></button>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m2-5-t2-p1">AI is very good at delivering things that <em>seem</em> certain. Well-written text, a polished spreadsheet, code that runs. But “looks right” and “is right” are different things—and the only way to find out is <strong class="text-blue-400">test it for real</strong>, with real-world cases.</p>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m2-5-t2-p2">Testing for real means using the result in the real world: run the spreadsheet with your actual numbers, send the email to yourself first, put the hardest case through the agent. Deliberately include the weird case — that's where things break.</p>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6">
-<h4 class="font-bold text-blue-400 mb-4">✓ Real-world test</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start gap-2"><span class="text-blue-400">✓</span><span>Uses your real data and cases</span></li>
-<li class="flex items-start gap-2"><span class="text-blue-400">✓</span><span>Deliberately includes the difficult case</span></li>
-<li class="flex items-start gap-2"><span class="text-blue-400">✓</span><span>Check the result against reality</span></li>
-<li class="flex items-start gap-2"><span class="text-blue-400">✓</span><span>Run it more than once</span></li>
-</ul>
-</div>
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">✗ Trusting “seems”</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Accepts it because “it looked good”</span></li>
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Only looks at the easy case</span></li>
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Doesn't verify the numbers</span></li>
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Run it once and trust it</span></li>
-</ul>
-</div>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Practical tip</h3>
-<p class="text-neutral-300">Calculate a “by hand” case yourself and compare it with what the AI delivered. If they match, great. If they don’t, you’ve just caught an error that would have bitten you later. <strong>Checking one case is worth ten “looks right to me”s.</strong></p>
-</div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-4 mb-6">
-<h4 class="font-semibold text-blue-400 mb-3 text-sm">Key concepts</h4>
-<div class="grid sm:grid-cols-2 gap-3 text-sm text-neutral-300">
-<div class="bg-dark-700/50 rounded-lg p-3">📌 “Seems” ≠ “is”</div>
-<div class="bg-dark-700/50 rounded-lg p-3">📌 Cases <strong>real</strong>, not easy ones</div>
-<div class="bg-dark-700/50 rounded-lg p-3">📌 Include the unusual case</div>
-<div class="bg-dark-700/50 rounded-lg p-3">📌 Check against reality</div>
-</div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-500/20 border border-blue-500/30 text-blue-400 hover:bg-blue-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Mark as read</span></button>
-</div>
-</section>
-<!-- TOPICO 3 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-2-5#topico-3" id="topico-3">
-<div class="flex items-start justify-between gap-4 mb-6">
-<div class="flex items-center space-x-4">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl flex-shrink-0">3</span>
-<h2 class="text-2xl font-bold">📊 Measure before and after</h2>
-</div>
-<button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Flag a question on this topic" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">I have a question</span></button>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m2-5-t3-p1">You defined the number (topic 1) and tested it (topic 2). Now comes the most convincing proof there is: the <strong class="text-blue-400">difference between before and after</strong>. Write down what things were like before you made changes and how they turned out afterward. That difference is your result — in numbers, not opinions.</p>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m2-5-t3-p2">The golden rule: <strong>measure the “before” early</strong>, before building, because afterward you can't go back in time. A written-down “before” is worth its weight in gold; a “before” recalled from memory is just a guess.</p>
-<!-- SVG OBRIGATORIO: barra antes/depois subindo com check -->
-<figure class="rounded-2xl border border-blue-500/30 bg-dark-900/40 p-4 mb-6">
-<svg aria-label="Bar chart: the “before” bar is low, the “after” bar is much higher, with a teal check mark confirming the improvement." class="w-full h-auto" font-family="Inter, sans-serif" role="img" viewbox="0 0 480 220">
-<defs>
-<pattern height="20" id="m25t3dots" patternunits="userSpaceOnUse" width="20"><circle cx="2" cy="2" fill="#60a5fa" opacity="0.10" r="1"></circle></pattern>
-<radialgradient cx="50%" cy="50%" id="m25t3glow" r="50%"><stop offset="0%" stop-color="#60a5fa" stop-opacity="0.5"></stop><stop offset="100%" stop-color="#60a5fa" stop-opacity="0"></stop></radialgradient>
-<filter height="160%" id="m25t3soft" width="160%" x="-30%" y="-30%"><fegaussianblur stddeviation="1.8"></fegaussianblur></filter>
-</defs>
-<rect fill="url(#m25t3dots)" height="220" width="480"></rect>
-<!-- eixo -->
-<line stroke="#374151" stroke-width="2" x1="70" x2="430" y1="180" y2="180"></line>
-<!-- barra ANTES (baixa) -->
-<rect fill="#102a4c" height="60" opacity="0.75" rx="6" stroke="#60a5fa" stroke-width="2" width="70" x="120" y="120"></rect>
-<text fill="#9ca3af" font-size="12" text-anchor="middle" x="155" y="200">before</text>
-<text fill="#9ca3af" font-size="12" font-weight="600" text-anchor="middle" x="155" y="110">2h</text>
-<!-- seta de subida -->
-<g filter="url(#m25t3soft)"><path d="M205 130 L285 60" marker-end="url(#m25t3up)" stroke="#697B93" stroke-dasharray="5 4" stroke-width="3"></path></g>
-<!-- barra DEPOIS (alta = melhor resultado) -->
-<circle cx="325" cy="100" fill="url(#m25t3glow)" r="70"></circle>
-<rect fill="#0b3550" height="130" rx="6" stroke="#697B93" stroke-width="2" width="70" x="290" y="50"></rect>
-<text fill="#e5e7eb" font-size="12" font-weight="600" text-anchor="middle" x="325" y="200">after</text>
-<text fill="#60a5fa" font-size="12" font-weight="600" text-anchor="middle" x="325" y="40">30min</text>
-<!-- check -->
-<circle cx="370" cy="62" fill="#0b3550" r="16" stroke="#697B93" stroke-width="2"></circle>
-<path d="M362 62 L368 69 L380 55" fill="none" stroke="#60a5fa" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path>
-</svg>
-<figcaption class="text-xs text-neutral-500 mt-2 px-1">The bar went up, and the read receipt confirmed it: 2h became 30min. <em>This</em> an image is more persuasive than any adjective.</figcaption>
-</figure>
-<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">📈</span> The market number that matters</h3>
-<ul class="space-y-2 text-neutral-300">
-<li class="flex items-start gap-2"><span class="text-blue-400">•</span><span>Only <strong>~6%</strong> of companies are really good at using AI...</span></li>
-<li class="flex items-start gap-2"><span class="text-blue-400">•</span><span>...and about <strong>~30%</strong> of AI projects end up <strong>abandoned</strong>.</span></li>
-</ul>
-<p class="text-neutral-400 text-sm mt-3">Most people give up precisely because <strong>never measured</strong> whether it was worth it. Those who measure and prove it are in the minority who succeed—that gap is your advantage.</p>
-</div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-4 mb-6">
-<h4 class="font-semibold text-blue-400 mb-3 text-sm">Key concepts</h4>
-<div class="grid sm:grid-cols-2 gap-3 text-sm text-neutral-300">
-<div class="bg-dark-700/50 rounded-lg p-3">📌 Before vs. after = result</div>
-<div class="bg-dark-700/50 rounded-lg p-3">📌 Record the “before” <strong>early</strong></div>
-<div class="bg-dark-700/50 rounded-lg p-3">📌 Numbers &gt; opinions</div>
-<div class="bg-dark-700/50 rounded-lg p-3">📌 Measuring puts you among the few who succeed</div>
-</div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-500/20 border border-blue-500/30 text-blue-400 hover:bg-blue-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Mark as read</span></button>
-</div>
-</section>
-<!-- TOPICO 4 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-2-5#topico-4" id="topico-4">
-<div class="flex items-start justify-between gap-4 mb-6">
-<div class="flex items-center space-x-4">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl flex-shrink-0">4</span>
-<h2 class="text-2xl font-bold">📁 Put together your first case study</h2>
-</div>
-<button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Flag a question on this topic" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">I have a question</span></button>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m2-5-t4-p1">Now you have everything you need to tell the story: the problem, what you did, and the number that changed. That’s a <strong class="text-blue-400">case study</strong> — and it keeps executing the steps on its own until it gets there. It doesn’t stop after one answer: it keeps working, step by step, until the task is complete.</p>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m2-5-t4-p2">The structure that always works is <strong>problem → action → number</strong>. "I had problem X. I did Y with the AI guiding me. Number Z changed from A to B." That's it: that's proof, not a promise.</p>
-<!-- CODE BOX copy-run: molde de case study -->
-<div class="bg-dark-800 border border-blue-500/30 rounded-xl p-6 mb-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-2 flex items-center"><span class="mr-2">📝</span> Case study template (copy and fill in)</h3>
-<p class="text-neutral-300 text-sm mb-2"><strong>Goal:</strong> write your first case in 5 minutes. Paste the template into a notes app (or ask AI to polish it) and replace each &lt;part&gt; with your details.</p>
-<pre class="bg-dark-900 border border-dark-600 rounded-lg p-4 overflow-x-auto text-sm font-mono text-neutral-200 whitespace-pre-wrap">CASE STUDY — &lt;título curto, ex: "Relatório semanal em 1/4 do tempo"&gt;
+  } </script> <link href="https://linnoff88-dev.github.io/arckhe-mundo-apos-claude/curso/trilha2/modulo-2-5.html" hreflang="pt-BR" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-mundo-apos-claude/en/curso/trilha2/modulo-2-5.html" hreflang="en" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-mundo-apos-claude/es/curso/trilha2/modulo-2-5.html" hreflang="es" rel="alternate"> <meta name="viewport" content="width=device-width,initial-scale=1"> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha2/modulo-2-5.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">PT</a><a href="modulo-2-5.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6c67bd">EN</a><a href="../../../es/curso/trilha2/modulo-2-5.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div> <a class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:top-2 focus:left-2 focus:px-4 focus:py-2 focus:bg-blue-600 focus:text-white focus:rounded-lg" href="#conteudo">Skip to content</a> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14"> <div class="flex items-center space-x-4"> <a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html"> <span class="text-2xl">🎼</span><span class="font-bold text-lg hidden sm:inline">The World After Claude</span> </a> <span class="text-neutral-600">|</span> <a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">Arckhé</a> </div> <div class="flex items-center space-x-1 sm:space-x-2"> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1/index.html"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentals</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-blue-400 bg-blue-500/10" href="index.html"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Practice</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3/index.html"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Jarvis</span></a> <button class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors text-sm ml-1" data-arckhé-journey-open="" type="button"><span aria-hidden="true">◷</span><span>My journey</span><span class="hidden" data-arckhé-journey-badge=""></span></button> <button aria-label="Toggle light/dark theme" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-1" id="theme-toggle"> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg> </button> </div> </div> </div> </nav> <nav aria-label="Navigation trail" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <div class="flex items-center space-x-2 text-sm text-neutral-400"> <a class="hover:text-blue-400" href="../../index.html">Start</a><span>/</span> <a class="hover:text-blue-400" href="index.html">Track 2</a><span>/</span> <span class="text-blue-400">Module 2.5</span> </div> </nav> <header class="bg-gradient-to-br from-blue-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <span class="inline-block px-3 py-1 bg-blue-500/20 text-blue-400 text-xs font-semibold rounded-full mb-4">MODULE 2.5</span> <h1 class="text-3xl sm:text-4xl font-bold mb-4">✅ Verify and prove</h1> <p class="text-lg text-neutral-400 max-w-3xl">Building is half the work. The other half is <strong class="text-blue-400">prove it worked</strong> — measure, test, and turn the result into a <strong class="text-primary">case</strong> that opens doors. This is where Track 2 turns into reputation.</p> <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl"> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">6</div><div class="text-xs text-neutral-400">Topics</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">~50</div><div class="text-xs text-neutral-400">Minutes</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">Practical</div><div class="text-xs text-neutral-400">Level</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">Practice</div><div class="text-xs text-neutral-400">Type</div></div> </div> <div class="mt-6 max-w-md"> <div class="flex items-center justify-between mb-1.5"><span class="text-sm text-neutral-400">Progress in this module</span><span class="text-sm font-bold text-blue-400"><span class="ARCKHÉ-meter-pct">0%</span></span></div> <div aria-label="Module 2.5 progress" aria-valuemax="100" aria-valuemin="0" class="ARCKHÉ-meter h-2 rounded-full bg-dark-600 overflow-hidden" data-arckhé-meter="modulo:2-5" role="progressbar"><div class="h-full bg-blue-500 rounded-full transition-all" data-arckhé-meter-fill="" style="width:0%"></div></div> <p class="text-xs text-neutral-500 mt-1.5"><span class="ARCKHÉ-meter-count">0 of 6</span> sections read</p> </div> </div> </header> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <div class="grid lg:grid-cols-[220px_1fr] gap-10"> <nav aria-label="Module index" class="hidden lg:block sticky top-24 self-start" data-arckhé-toc=""> <p class="text-sm text-neutral-400 mb-3">Section <span class="ARCKHÉ-toc-pos">1</span> of <span class="ARCKHÉ-toc-total">6</span></p> <ul class="space-y-1.5 text-sm"> <li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-blue-400" href="#topico-1">1. Choose the number beforehand</a></li> <li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-blue-400" href="#topico-2">2. Test it for real</a></li> <li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-blue-400" href="#topico-3">3. Measure before and after</a></li> <li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-blue-400" href="#topico-4">4. Your first case study</a></li> <li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-blue-400" href="#topico-5">5. Show the result</a></li> <li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-blue-400" href="#topico-6">6. Repeat and build a history</a></li> </ul> </nav> <main class="min-w-0 ARCKHÉ-prose" id="conteudo"> <div class="bg-primary/10 border border-primary/30 rounded-2xl p-6 mb-12"> <h2 class="text-lg font-semibold text-primary mb-2 flex items-center"><span class="mr-2">💡</span> New here? Three words before you start</h2> <ul class="space-y-2 text-neutral-300 text-sm"> <li><strong class="text-primary">KPI</strong> — the number that matters: what you want to move (time spent, sales, errors). It’s your "scoreboard."</li> <li><strong class="text-primary">Case study</strong> — a short account of real work: the problem, what you did, and the number that changed.</li> <li><strong class="text-primary">Track record</strong> — your track record: the list of results that proves you deliver for real, not by luck.</li> </ul> </div> <section class="mb-16" data-arckhé-topic="modulo-2-5#topico-1" id="topico-1"> <div class="flex items-start justify-between gap-4 mb-6"> <div class="flex items-center space-x-4"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl flex-shrink-0">1</span> <h2 class="text-2xl font-bold">🎯 Set the number first (the KPI)</h2> </div> <button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-arckhé-doubt-toggle="" title="Flag a question on this topic" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">I have a question</span></button> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m2-5-t1-p1">There's a common trap: we build something, think it's cool, and move on. But cool isn't proof. The first question — asked <strong>before</strong> to get started — it's simple: <strong class="text-blue-400">which number do I want to move?</strong></p> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m2-5-t1-p2">This number is your <strong>KPI</strong> (key metric). It could be minutes spent on a task, errors per week, hours in a queue, or closed sales. Choose it early, and it becomes the target. Without a target, you'll never know if you hit it — you'll only "think" things improved.</p> <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">🔑</span> The central idea</h3> <p class="text-neutral-300 mb-3">A good KPI is <strong>just one number</strong>, easy to measure and truly important:</p> <ul class="space-y-2 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Bad:</strong> "be more productive" → vague, not measurable.</span></li> <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Good:</strong> "cut the weekly report time from 2h to 30min" → clear and measurable.</span></li> </ul> </div> <figure class="rounded-2xl border border-blue-500/30 bg-dark-900/40 p-4 mb-6"> <svg aria-label="A target with an arrow in the bull’s-eye: define the right number before you start and aim for the center." class="w-full h-auto" font-family="Inter, sans-serif" role="img" viewbox="0 0 480 200"> <defs> <pattern height="20" id="m25t1dots" patternunits="userSpaceOnUse" width="20"><circle cx="2" cy="2" fill="#60a5fa" opacity="0.10" r="1"></circle></pattern> <radialgradient cx="50%" cy="50%" id="m25t1glow" r="50%"><stop offset="0%" stop-color="#60a5fa" stop-opacity="0.45"></stop><stop offset="100%" stop-color="#60a5fa" stop-opacity="0"></stop></radialgradient> <filter height="160%" id="m25t1soft" width="160%" x="-30%" y="-30%"><fegaussianblur stddeviation="1.6"></fegaussianblur></filter> </defs> <rect fill="url(#m25t1dots)" height="200" width="480"></rect> <circle cx="150" cy="100" fill="url(#m25t1glow)" r="60"></circle> <circle cx="150" cy="100" fill="#102a4c" r="56" stroke="#60a5fa" stroke-width="2"></circle> <circle cx="150" cy="100" fill="none" opacity="0.7" r="38" stroke="#697B93" stroke-width="2"></circle> <circle cx="150" cy="100" fill="none" r="20" stroke="#60a5fa" stroke-width="2"></circle> <circle cx="150" cy="100" fill="#60a5fa" r="6"></circle> <g filter="url(#m25t1soft)"><path d="M250 40 L156 96" marker-end="url(#m25t1arr)" stroke="#697B93" stroke-width="3"></path></g> <text fill="#9ca3af" font-size="12" text-anchor="middle" x="150" y="180">define the target before you shoot</text> <text fill="#60a5fa" font-size="13" font-weight="600" text-anchor="middle" x="350" y="80">KPI = 1 number</text> <text fill="#9ca3af" font-size="11" text-anchor="middle" x="350" y="102">time · errors · sales</text> <defs> <marker id="m25t1arr" markerheight="9" markerwidth="9" orient="auto" refx="6" refy="3"><path d="M0,0 L6,3 L0,6 Z" fill="#697B93"></path></marker> </defs> </svg> <figcaption class="text-xs text-neutral-500 mt-2 px-1">Aim first: the KPI is the center of the target. Then you shoot (build) — and measure whether you hit it.</figcaption> </figure> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Practical tip</h3> <p class="text-neutral-300">Before asking AI for anything, complete the sentence: <strong>"I'll know it worked when &lt;number&gt; is &lt;target value&gt;"</strong>. If you can’t fill this out, you’re not ready to build yet—you’re ready to think a little more.</p> </div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-4 mb-6"> <h4 class="font-semibold text-blue-400 mb-3 text-sm">Key concepts</h4> <div class="grid sm:grid-cols-2 gap-3 text-sm text-neutral-300"> <div class="bg-dark-700/50 rounded-lg p-3">📌 KPI = <strong>a number</strong> that matters</div> <div class="bg-dark-700/50 rounded-lg p-3">📌 Choosing <strong>before</strong> to start</div> <div class="bg-dark-700/50 rounded-lg p-3">📌 Measurable &gt; vague</div> <div class="bg-dark-700/50 rounded-lg p-3">📌 No target, no proof</div> </div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-500/20 border border-blue-500/30 text-blue-400 hover:bg-blue-500/30 transition-colors" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Mark as read</span> </button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-2-5#topico-2" id="topico-2"> <div class="flex items-start justify-between gap-4 mb-6"> <div class="flex items-center space-x-4"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl flex-shrink-0">2</span> <h2 class="text-2xl font-bold">🧪 Test for real (don’t trust "looks good")</h2> </div> <button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-arckhé-doubt-toggle="" title="Flag a question on this topic" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">I have a question</span></button> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m2-5-t2-p1">AI is very good at delivering things that <em>seem</em> certain. Well-written text, a polished spreadsheet, code that runs. But “looks right” and “is right” are different things—and the only way to find out is <strong class="text-blue-400">test it for real</strong>, with real-world cases.</p> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m2-5-t2-p2">Testing for real means using the result in the real world: run the spreadsheet with your actual numbers, send the email to yourself first, put the hardest case through the agent. Deliberately include the weird case — that's where things break.</p> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6"> <h4 class="font-bold text-blue-400 mb-4">✓ Real-world test</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start gap-2"><span class="text-blue-400">✓</span><span>Uses your real data and cases</span></li> <li class="flex items-start gap-2"><span class="text-blue-400">✓</span><span>Deliberately includes the difficult case</span></li> <li class="flex items-start gap-2"><span class="text-blue-400">✓</span><span>Check the result against reality</span></li> <li class="flex items-start gap-2"><span class="text-blue-400">✓</span><span>Run it more than once</span></li> </ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ Trusting “seems”</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Accepts it because “it looked good”</span></li> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Only looks at the easy case</span></li> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Doesn't verify the numbers</span></li> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Run it once and trust it</span></li> </ul> </div> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Practical tip</h3> <p class="text-neutral-300">Calculate a “by hand” case yourself and compare it with what the AI delivered. If they match, great. If they don’t, you’ve just caught an error that would have bitten you later. <strong>Checking one case is worth ten “looks right to me”s.</strong></p> </div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-4 mb-6"> <h4 class="font-semibold text-blue-400 mb-3 text-sm">Key concepts</h4> <div class="grid sm:grid-cols-2 gap-3 text-sm text-neutral-300"> <div class="bg-dark-700/50 rounded-lg p-3">📌 “Seems” ≠ “is”</div> <div class="bg-dark-700/50 rounded-lg p-3">📌 Cases <strong>real</strong>, not easy ones</div> <div class="bg-dark-700/50 rounded-lg p-3">📌 Include the unusual case</div> <div class="bg-dark-700/50 rounded-lg p-3">📌 Check against reality</div> </div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-500/20 border border-blue-500/30 text-blue-400 hover:bg-blue-500/30 transition-colors" data-arckhé-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Mark as read</span></button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-2-5#topico-3" id="topico-3"> <div class="flex items-start justify-between gap-4 mb-6"> <div class="flex items-center space-x-4"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl flex-shrink-0">3</span> <h2 class="text-2xl font-bold">📊 Measure before and after</h2> </div> <button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-arckhé-doubt-toggle="" title="Flag a question on this topic" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">I have a question</span></button> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m2-5-t3-p1">You defined the number (topic 1) and tested it (topic 2). Now comes the most convincing proof there is: the <strong class="text-blue-400">difference between before and after</strong>. Write down what things were like before you made changes and how they turned out afterward. That difference is your result — in numbers, not opinions.</p> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m2-5-t3-p2">The golden rule: <strong>measure the “before” early</strong>, before building, because afterward you can't go back in time. A written-down “before” is worth its weight in gold; a “before” recalled from memory is just a guess.</p> <figure class="rounded-2xl border border-blue-500/30 bg-dark-900/40 p-4 mb-6"> <svg aria-label="Bar chart: the “before” bar is low, the “after” bar is much higher, with a teal check mark confirming the improvement." class="w-full h-auto" font-family="Inter, sans-serif" role="img" viewbox="0 0 480 220"> <defs> <pattern height="20" id="m25t3dots" patternunits="userSpaceOnUse" width="20"><circle cx="2" cy="2" fill="#60a5fa" opacity="0.10" r="1"></circle></pattern> <radialgradient cx="50%" cy="50%" id="m25t3glow" r="50%"><stop offset="0%" stop-color="#60a5fa" stop-opacity="0.5"></stop><stop offset="100%" stop-color="#60a5fa" stop-opacity="0"></stop></radialgradient> <filter height="160%" id="m25t3soft" width="160%" x="-30%" y="-30%"><fegaussianblur stddeviation="1.8"></fegaussianblur></filter> </defs> <rect fill="url(#m25t3dots)" height="220" width="480"></rect> <line stroke="#374151" stroke-width="2" x1="70" x2="430" y1="180" y2="180"></line> <rect fill="#102a4c" height="60" opacity="0.75" rx="6" stroke="#60a5fa" stroke-width="2" width="70" x="120" y="120"></rect> <text fill="#9ca3af" font-size="12" text-anchor="middle" x="155" y="200">before</text> <text fill="#9ca3af" font-size="12" font-weight="600" text-anchor="middle" x="155" y="110">2h</text> <g filter="url(#m25t3soft)"><path d="M205 130 L285 60" marker-end="url(#m25t3up)" stroke="#697B93" stroke-dasharray="5 4" stroke-width="3"></path></g> <circle cx="325" cy="100" fill="url(#m25t3glow)" r="70"></circle> <rect fill="#0b3550" height="130" rx="6" stroke="#697B93" stroke-width="2" width="70" x="290" y="50"></rect> <text fill="#e5e7eb" font-size="12" font-weight="600" text-anchor="middle" x="325" y="200">after</text> <text fill="#60a5fa" font-size="12" font-weight="600" text-anchor="middle" x="325" y="40">30min</text> <circle cx="370" cy="62" fill="#0b3550" r="16" stroke="#697B93" stroke-width="2"></circle> <path d="M362 62 L368 69 L380 55" fill="none" stroke="#60a5fa" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path> </svg> <figcaption class="text-xs text-neutral-500 mt-2 px-1">The bar went up, and the read receipt confirmed it: 2h became 30min. <em>This</em> an image is more persuasive than any adjective.</figcaption> </figure> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">📈</span> The market number that matters</h3> <ul class="space-y-2 text-neutral-300"> <li class="flex items-start gap-2"><span class="text-blue-400">•</span><span>Only <strong>~6%</strong> of companies are really good at using AI...</span></li> <li class="flex items-start gap-2"><span class="text-blue-400">•</span><span>...and about <strong>~30%</strong> of AI projects end up <strong>abandoned</strong>.</span></li> </ul> <p class="text-neutral-400 text-sm mt-3">Most people give up precisely because <strong>never measured</strong> whether it was worth it. Those who measure and prove it are in the minority who succeed—that gap is your advantage.</p> </div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-4 mb-6"> <h4 class="font-semibold text-blue-400 mb-3 text-sm">Key concepts</h4> <div class="grid sm:grid-cols-2 gap-3 text-sm text-neutral-300"> <div class="bg-dark-700/50 rounded-lg p-3">📌 Before vs. after = result</div> <div class="bg-dark-700/50 rounded-lg p-3">📌 Record the “before” <strong>early</strong></div> <div class="bg-dark-700/50 rounded-lg p-3">📌 Numbers &gt; opinions</div> <div class="bg-dark-700/50 rounded-lg p-3">📌 Measuring puts you among the few who succeed</div> </div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-500/20 border border-blue-500/30 text-blue-400 hover:bg-blue-500/30 transition-colors" data-arckhé-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Mark as read</span></button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-2-5#topico-4" id="topico-4"> <div class="flex items-start justify-between gap-4 mb-6"> <div class="flex items-center space-x-4"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl flex-shrink-0">4</span> <h2 class="text-2xl font-bold">📁 Put together your first case study</h2> </div> <button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-arckhé-doubt-toggle="" title="Flag a question on this topic" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">I have a question</span></button> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m2-5-t4-p1">Now you have everything you need to tell the story: the problem, what you did, and the number that changed. That’s a <strong class="text-blue-400">case study</strong> — and it keeps executing the steps on its own until it gets there. It doesn’t stop after one answer: it keeps working, step by step, until the task is complete.</p> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m2-5-t4-p2">The structure that always works is <strong>problem → action → number</strong>. "I had problem X. I did Y with the AI guiding me. Number Z changed from A to B." That's it: that's proof, not a promise.</p> <div class="bg-dark-800 border border-blue-500/30 rounded-xl p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-2 flex items-center"><span class="mr-2">📝</span> Case study template (copy and fill in)</h3> <p class="text-neutral-300 text-sm mb-2"><strong>Goal:</strong> write your first case in 5 minutes. Paste the template into a notes app (or ask AI to polish it) and replace each &lt;part&gt; with your details.</p> <pre class="bg-dark-900 border border-dark-600 rounded-lg p-4 overflow-x-auto text-sm font-mono text-neutral-200 whitespace-pre-wrap">CASE STUDY — &lt;título curto, ex: "Relatório semanal em 1/4 do tempo"&gt;
 
 PROBLEMA
-No meu trabalho de &lt;sua funçêo&gt;, a tarefa &lt;qual tarefa&gt;
+No meu trabalho de &lt;sua função&gt;, a tarefa &lt;qual tarefa&gt;
 me tomava &lt;número antes&gt; por &lt;período, ex: semana&gt;.
 
-AÇêO
+AÇão
 Dirigi a IA para &lt;o que você mandou ela fazer&gt;,
-usando &lt;skill / agente / automaçêo que você montou&gt;.
+usando &lt;skill / agente / automação que você montou&gt;.
 
 NÚMERO
 &lt;o KPI&gt; saiu de &lt;valor antes&gt; para &lt;valor depois&gt;
 — uma melhora de &lt;diferença, ex: 75%&gt;.
 
 COMO VERIFIQUEI
-Testei com &lt;casos reais&gt; e comparei &lt;antes&gt; com &lt;depois&gt;.</pre>
-<p class="text-neutral-400 text-sm mt-3"><strong>How to know it worked:</strong> when you finish, read it aloud. If a stranger understands the benefit <em>without you explaining</em> and there’s a concrete number, the case study is ready.</p>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Practical tip</h3>
-<p class="text-neutral-300">Save one <strong>screenshot</strong> from before and after, together with the case study. An image with a number is the hardest proof to dispute — and the easiest to show.</p>
-</div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-4 mb-6">
-<h4 class="font-semibold text-blue-400 mb-3 text-sm">Key concepts</h4>
-<div class="grid sm:grid-cols-2 gap-3 text-sm text-neutral-300">
-<div class="bg-dark-700/50 rounded-lg p-3">📌 Problem → action → number</div>
-<div class="bg-dark-700/50 rounded-lg p-3">📌 Short &gt; long</div>
-<div class="bg-dark-700/50 rounded-lg p-3">📌 Proof, not promises</div>
-<div class="bg-dark-700/50 rounded-lg p-3">📌 Save the screenshot</div>
-</div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-500/20 border border-blue-500/30 text-blue-400 hover:bg-blue-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Mark as read</span></button>
-</div>
-</section>
-<!-- TOPICO 5 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-2-5#topico-5" id="topico-5">
-<div class="flex items-start justify-between gap-4 mb-6">
-<div class="flex items-center space-x-4">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl flex-shrink-0">5</span>
-<h2 class="text-2xl font-bold">📣 Show the Results (Portfolio / LinkedIn)</h2>
-</div>
-<button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Flag a question on this topic" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">I have a question</span></button>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m2-5-t5-p1">Proof tucked away in a drawer doesn’t open any doors. The step many people skip—and what separates those who grow from those who stay stuck—is <strong class="text-blue-400">show the result</strong> in a place where the right people will see it.</p>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m2-5-t5-p2">It could be a LinkedIn post, a simple portfolio, or even a direct message to your boss. The content is your case: problem, action, number. You’re not bragging—you’re showing evidence. Evidence is respectable.</p>
-<figure class="rounded-2xl overflow-hidden border border-blue-500/30 mb-6">
-<img alt="A screen showing a results case: a chart with a rising bar, a highlighted number, and a verified badge — proof ready to publish." class="w-full h-auto" loading="lazy" src="../../../curso/trilha2/assets/img/verify-prove.png"/>
-<figcaption class="text-xs text-neutral-500 px-4 py-3 bg-dark-800">The result becomes a showcase: a clear number, visible proof, ready to show in your portfolio or on LinkedIn.</figcaption>
-</figure>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6">
-<h4 class="font-bold text-blue-400 mb-4">✓ How to present it well</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start gap-2"><span class="text-blue-400">✓</span><span>Lead with the number ("from 2h to 30min")</span></li>
-<li class="flex items-start gap-2"><span class="text-blue-400">✓</span><span>Describe the problem in one sentence</span></li>
-<li class="flex items-start gap-2"><span class="text-blue-400">✓</span><span>Show a before-and-after screenshot</span></li>
-<li class="flex items-start gap-2"><span class="text-blue-400">✓</span><span>Invite people with the same problem</span></li>
-</ul>
-</div>
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">✗ What sinks the post</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Only adjectives ("that was amazing!")</span></li>
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Not a single number</span></li>
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Technical jargon nobody understands</span></li>
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Wait for it to "be perfect" before publishing</span></li>
-</ul>
-</div>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Practical tip</h3>
-<p class="text-neutral-300">Use the case study from topic 4 and ask the AI: <strong>"turn this case study into a short LinkedIn post, starting with the number and using plain language"</strong>. You review it, adjust the voice, and publish. The hard work (measuring and proving) is already done.</p>
-</div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-4 mb-6">
-<h4 class="font-semibold text-blue-400 mb-3 text-sm">Key concepts</h4>
-<div class="grid sm:grid-cols-2 gap-3 text-sm text-neutral-300">
-<div class="bg-dark-700/50 rounded-lg p-3">📌 Show &gt; store</div>
-<div class="bg-dark-700/50 rounded-lg p-3">📌 Lead with the number</div>
-<div class="bg-dark-700/50 rounded-lg p-3">📌 Evidence, not vanity</div>
-<div class="bg-dark-700/50 rounded-lg p-3">📌 Publish before "perfect"</div>
-</div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-500/20 border border-blue-500/30 text-blue-400 hover:bg-blue-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Mark as read</span></button>
-</div>
-</section>
-<!-- TOPICO 6 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-2-5#topico-6" id="topico-6">
-<div class="flex items-start justify-between gap-4 mb-6">
-<div class="flex items-center space-x-4">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl flex-shrink-0">6</span>
-<h2 class="text-2xl font-bold">🔁 Repeat to Build a History</h2>
-</div>
-<button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Flag a question on this topic" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">I have a question</span></button>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m2-5-t6-p1">A case study proves you can do it. <strong class="text-blue-400">Three, four, five cases</strong> prove it wasn’t luck — they prove that you <em>has a method</em>. This is the final step in Track 2: deliberately turning the wheel again to create <strong>history</strong>.</p>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m2-5-t6-p2">Each new case is faster than the last because you reuse the skills and templates you've built. Before long, you have a <strong>track record</strong> — and this is what opens the door to Trail 3, where you build your Jarvis.</p>
-<!-- SVG: ciclo / repetir -->
-<figure class="rounded-2xl border border-blue-500/30 bg-dark-900/40 p-4 mb-6">
-<svg aria-label="Three cases stacked like ascending steps, each with a checkmark, showing a growing track record of results." class="w-full h-auto" font-family="Inter, sans-serif" role="img" viewbox="0 0 480 200">
-<defs>
-<pattern height="20" id="m25t6dots" patternunits="userSpaceOnUse" width="20"><circle cx="2" cy="2" fill="#60a5fa" opacity="0.10" r="1"></circle></pattern>
-<radialgradient cx="50%" cy="50%" id="m25t6glow" r="50%"><stop offset="0%" stop-color="#60a5fa" stop-opacity="0.45"></stop><stop offset="100%" stop-color="#60a5fa" stop-opacity="0"></stop></radialgradient>
-<filter height="160%" id="m25t6soft" width="160%" x="-30%" y="-30%"><fegaussianblur stddeviation="1.6"></fegaussianblur></filter>
-</defs>
-<rect fill="url(#m25t6dots)" height="200" width="480"></rect>
-<!-- degraus -->
-<rect fill="#102a4c" height="40" opacity="0.8" rx="8" stroke="#60a5fa" stroke-width="2" width="90" x="70" y="130"></rect>
-<text fill="#9ca3af" font-size="12" text-anchor="middle" x="115" y="155">case 1</text>
-<rect fill="#102a4c" height="70" rx="8" stroke="#60a5fa" stroke-width="2" width="90" x="180" y="100"></rect>
-<text fill="#cbd5e1" font-size="12" text-anchor="middle" x="225" y="155">case 2</text>
-<g filter="url(#m25t6soft)"><circle cx="335" cy="80" fill="url(#m25t6glow)" r="60"></circle></g>
-<rect fill="#0b3550" height="110" rx="8" stroke="#697B93" stroke-width="2" width="90" x="290" y="60"></rect>
-<text fill="#e5e7eb" font-size="12" font-weight="600" text-anchor="middle" x="335" y="155">case 3</text>
-<!-- checks -->
-<g fill="none" stroke="#60a5fa" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
-<path d="M104 148 L112 156 L126 140"></path>
-<path d="M214 118 L222 126 L236 110"></path>
-<path d="M324 78 L332 86 L346 70"></path>
-</g>
-<!-- seta de subida -->
-<path d="M400 150 L420 60" marker-end="url(#m25t6up)" stroke="#697B93" stroke-width="3"></path>
-<text fill="#60a5fa" font-size="12" font-weight="600" text-anchor="end" x="430" y="50">history ↑</text>
-<defs>
-<marker id="m25t6up" markerheight="9" markerwidth="9" orient="auto" refx="4" refy="3"><path d="M0,0 L6,3 L0,6 Z" fill="#697B93"></path></marker>
-<marker id="m25t3up" markerheight="9" markerwidth="9" orient="auto" refx="4" refy="3"><path d="M0,0 L6,3 L0,6 Z" fill="#697B93"></path></marker>
-</defs>
-</svg>
-<figcaption class="text-xs text-neutral-500 mt-2 px-1">Each case is a step with its sign-off. Stacked together, they become a history—your reputation growing.</figcaption>
-</figure>
-<!-- CHECAGEM LEVE -->
-<div class="ARCKHÉ-check mt-8 bg-dark-800 border border-dark-600 rounded-xl p-6" data-ARCKHÉ-check="modulo-2-5#q1">
-<p class="font-medium mb-4">✋ Before you continue — what turns a build into a result worth having?</p>
-<div class="ARCKHÉ-check-options space-y-2">
-<button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-check-option="0" type="button">A) That it looked good and seemed right.</button>
-<button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-check-option="1" type="button">B) Set a number in advance, test it for real, and show the before and after in a case study.</button>
-<button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-check-option="2" type="button">C) Build as many things as possible without stopping to measure.</button>
-</div>
-<div aria-live="polite" class="mt-4 text-sm" data-ARCKHÉ-check-feedback="" role="status"></div>
-</div>
-<div class="flex justify-start mt-8">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-500/20 border border-blue-500/30 text-blue-400 hover:bg-blue-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Mark as read</span></button>
-</div>
-</section>
-<!-- RESUMO -->
-<section class="mb-12">
-<div class="bg-gradient-to-br from-blue-900/40 via-dark-800 to-dark-800 rounded-xl border border-blue-500/30 p-8">
-<h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">🎓</span> Module summary</h2>
-<div class="space-y-4 mb-8">
-<div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">Set the number first</strong><span class="text-neutral-400"> — without a KPI, there’s no proof.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">Real-world test</strong><span class="text-neutral-400"> — “looks right” isn’t enough.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">Measure before and after</strong><span class="text-neutral-400"> — the difference is your result.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">Build and show the case study</strong><span class="text-neutral-400"> — and repeat to build history.</span></div></div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-4 mb-8">
-<h3 class="font-semibold text-blue-400 mb-2">🏁 You finished Track 2!</h3>
-<p class="text-neutral-300">You know how to direct AI to build, connect, delegate, and—now— <strong>prove</strong>. The next track takes this to another level: <strong class="text-purple-400">🤖 Track 3 — Jarvis &amp; Arsenal</strong>, where you build your personal assistant and get ready-made features.</p>
-</div>
-<div class="flex flex-col sm:flex-row gap-4">
-<a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="index.html">← Back to the Track</a>
-<a class="flex-1 text-center px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-500 transition-colors" href="../trilha3/index.html">Next: Track 3 · Jarvis →</a>
-</div>
-</div>
-</section>
-</main>
-</div>
-</div>
-<footer class="border-t border-dark-600 py-8 mt-8">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-<p>🎼 The World After Claude · Module 2.5 — <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">ARCKHÉ AI</a> · 2026</p>
-</div>
-</footer>
-<script>
-    function toggleTopic(button){
+Testei com &lt;casos reais&gt; e comparei &lt;antes&gt; com &lt;depois&gt;.</pre> <p class="text-neutral-400 text-sm mt-3"><strong>How to know it worked:</strong> when you finish, read it aloud. If a stranger understands the benefit <em>without you explaining</em> and there’s a concrete number, the case study is ready.</p> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Practical tip</h3> <p class="text-neutral-300">Save one <strong>screenshot</strong> from before and after, together with the case study. An image with a number is the hardest proof to dispute — and the easiest to show.</p> </div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-4 mb-6"> <h4 class="font-semibold text-blue-400 mb-3 text-sm">Key concepts</h4> <div class="grid sm:grid-cols-2 gap-3 text-sm text-neutral-300"> <div class="bg-dark-700/50 rounded-lg p-3">📌 Problem → action → number</div> <div class="bg-dark-700/50 rounded-lg p-3">📌 Short &gt; long</div> <div class="bg-dark-700/50 rounded-lg p-3">📌 Proof, not promises</div> <div class="bg-dark-700/50 rounded-lg p-3">📌 Save the screenshot</div> </div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-500/20 border border-blue-500/30 text-blue-400 hover:bg-blue-500/30 transition-colors" data-arckhé-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Mark as read</span></button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-2-5#topico-5" id="topico-5"> <div class="flex items-start justify-between gap-4 mb-6"> <div class="flex items-center space-x-4"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl flex-shrink-0">5</span> <h2 class="text-2xl font-bold">📣 Show the Results (Portfolio / LinkedIn)</h2> </div> <button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-arckhé-doubt-toggle="" title="Flag a question on this topic" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">I have a question</span></button> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m2-5-t5-p1">Proof tucked away in a drawer doesn’t open any doors. The step many people skip—and what separates those who grow from those who stay stuck—is <strong class="text-blue-400">show the result</strong> in a place where the right people will see it.</p> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m2-5-t5-p2">It could be a LinkedIn post, a simple portfolio, or even a direct message to your boss. The content is your case: problem, action, number. You’re not bragging—you’re showing evidence. Evidence is respectable.</p> <figure class="rounded-2xl overflow-hidden border border-blue-500/30 mb-6"> <img alt="A screen showing a results case: a chart with a rising bar, a highlighted number, and a verified badge — proof ready to publish." class="w-full h-auto" loading="lazy" src="../../../curso/trilha2/assets/img/verify-prove.png"> <figcaption class="text-xs text-neutral-500 px-4 py-3 bg-dark-800">The result becomes a showcase: a clear number, visible proof, ready to show in your portfolio or on LinkedIn.</figcaption> </figure> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6"> <h4 class="font-bold text-blue-400 mb-4">✓ How to present it well</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start gap-2"><span class="text-blue-400">✓</span><span>Lead with the number ("from 2h to 30min")</span></li> <li class="flex items-start gap-2"><span class="text-blue-400">✓</span><span>Describe the problem in one sentence</span></li> <li class="flex items-start gap-2"><span class="text-blue-400">✓</span><span>Show a before-and-after screenshot</span></li> <li class="flex items-start gap-2"><span class="text-blue-400">✓</span><span>Invite people with the same problem</span></li> </ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ What sinks the post</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Only adjectives ("that was amazing!")</span></li> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Not a single number</span></li> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Technical jargon nobody understands</span></li> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Wait for it to "be perfect" before publishing</span></li> </ul> </div> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Practical tip</h3> <p class="text-neutral-300">Use the case study from topic 4 and ask the AI: <strong>"turn this case study into a short LinkedIn post, starting with the number and using plain language"</strong>. You review it, adjust the voice, and publish. The hard work (measuring and proving) is already done.</p> </div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-4 mb-6"> <h4 class="font-semibold text-blue-400 mb-3 text-sm">Key concepts</h4> <div class="grid sm:grid-cols-2 gap-3 text-sm text-neutral-300"> <div class="bg-dark-700/50 rounded-lg p-3">📌 Show &gt; store</div> <div class="bg-dark-700/50 rounded-lg p-3">📌 Lead with the number</div> <div class="bg-dark-700/50 rounded-lg p-3">📌 Evidence, not vanity</div> <div class="bg-dark-700/50 rounded-lg p-3">📌 Publish before "perfect"</div> </div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-500/20 border border-blue-500/30 text-blue-400 hover:bg-blue-500/30 transition-colors" data-arckhé-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Mark as read</span></button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-2-5#topico-6" id="topico-6"> <div class="flex items-start justify-between gap-4 mb-6"> <div class="flex items-center space-x-4"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl flex-shrink-0">6</span> <h2 class="text-2xl font-bold">🔁 Repeat to Build a History</h2> </div> <button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-arckhé-doubt-toggle="" title="Flag a question on this topic" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">I have a question</span></button> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m2-5-t6-p1">A case study proves you can do it. <strong class="text-blue-400">Three, four, five cases</strong> prove it wasn’t luck — they prove that you <em>has a method</em>. This is the final step in Track 2: deliberately turning the wheel again to create <strong>history</strong>.</p> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m2-5-t6-p2">Each new case is faster than the last because you reuse the skills and templates you've built. Before long, you have a <strong>track record</strong> — and this is what opens the door to Trail 3, where you build your Jarvis.</p> <figure class="rounded-2xl border border-blue-500/30 bg-dark-900/40 p-4 mb-6"> <svg aria-label="Three cases stacked like ascending steps, each with a checkmark, showing a growing track record of results." class="w-full h-auto" font-family="Inter, sans-serif" role="img" viewbox="0 0 480 200"> <defs> <pattern height="20" id="m25t6dots" patternunits="userSpaceOnUse" width="20"><circle cx="2" cy="2" fill="#60a5fa" opacity="0.10" r="1"></circle></pattern> <radialgradient cx="50%" cy="50%" id="m25t6glow" r="50%"><stop offset="0%" stop-color="#60a5fa" stop-opacity="0.45"></stop><stop offset="100%" stop-color="#60a5fa" stop-opacity="0"></stop></radialgradient> <filter height="160%" id="m25t6soft" width="160%" x="-30%" y="-30%"><fegaussianblur stddeviation="1.6"></fegaussianblur></filter> </defs> <rect fill="url(#m25t6dots)" height="200" width="480"></rect> <rect fill="#102a4c" height="40" opacity="0.8" rx="8" stroke="#60a5fa" stroke-width="2" width="90" x="70" y="130"></rect> <text fill="#9ca3af" font-size="12" text-anchor="middle" x="115" y="155">case 1</text> <rect fill="#102a4c" height="70" rx="8" stroke="#60a5fa" stroke-width="2" width="90" x="180" y="100"></rect> <text fill="#cbd5e1" font-size="12" text-anchor="middle" x="225" y="155">case 2</text> <g filter="url(#m25t6soft)"><circle cx="335" cy="80" fill="url(#m25t6glow)" r="60"></circle></g> <rect fill="#0b3550" height="110" rx="8" stroke="#697B93" stroke-width="2" width="90" x="290" y="60"></rect> <text fill="#e5e7eb" font-size="12" font-weight="600" text-anchor="middle" x="335" y="155">case 3</text> <g fill="none" stroke="#60a5fa" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"> <path d="M104 148 L112 156 L126 140"></path> <path d="M214 118 L222 126 L236 110"></path> <path d="M324 78 L332 86 L346 70"></path> </g> <path d="M400 150 L420 60" marker-end="url(#m25t6up)" stroke="#697B93" stroke-width="3"></path> <text fill="#60a5fa" font-size="12" font-weight="600" text-anchor="end" x="430" y="50">history ↑</text> <defs> <marker id="m25t6up" markerheight="9" markerwidth="9" orient="auto" refx="4" refy="3"><path d="M0,0 L6,3 L0,6 Z" fill="#697B93"></path></marker> <marker id="m25t3up" markerheight="9" markerwidth="9" orient="auto" refx="4" refy="3"><path d="M0,0 L6,3 L0,6 Z" fill="#697B93"></path></marker> </defs> </svg> <figcaption class="text-xs text-neutral-500 mt-2 px-1">Each case is a step with its sign-off. Stacked together, they become a history—your reputation growing.</figcaption> </figure> <div class="ARCKHÉ-check mt-8 bg-dark-800 border border-dark-600 rounded-xl p-6" data-arckhé-check="modulo-2-5#q1"> <p class="font-medium mb-4">✋ Before you continue — what turns a build into a result worth having?</p> <div class="ARCKHÉ-check-options space-y-2"> <button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-arckhé-check-option="0" type="button">A) That it looked good and seemed right.</button> <button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-arckhé-check-option="1" type="button">B) Set a number in advance, test it for real, and show the before and after in a case study.</button> <button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-arckhé-check-option="2" type="button">C) Build as many things as possible without stopping to measure.</button> </div> <div aria-live="polite" class="mt-4 text-sm" data-arckhé-check-feedback="" role="status"></div> </div> <div class="flex justify-start mt-8"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-500/20 border border-blue-500/30 text-blue-400 hover:bg-blue-500/30 transition-colors" data-arckhé-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Mark as read</span></button> </div> </section> <section class="mb-12"> <div class="bg-gradient-to-br from-blue-900/40 via-dark-800 to-dark-800 rounded-xl border border-blue-500/30 p-8"> <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">🎓</span> Module summary</h2> <div class="space-y-4 mb-8"> <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">Set the number first</strong><span class="text-neutral-400"> — without a KPI, there’s no proof.</span></div></div> <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">Real-world test</strong><span class="text-neutral-400"> — “looks right” isn’t enough.</span></div></div> <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">Measure before and after</strong><span class="text-neutral-400"> — the difference is your result.</span></div></div> <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">Build and show the case study</strong><span class="text-neutral-400"> — and repeat to build history.</span></div></div> </div> <div class="bg-dark-800/50 rounded-lg p-4 mb-8"> <h3 class="font-semibold text-blue-400 mb-2">🏁 You finished Track 2!</h3> <p class="text-neutral-300">You know how to direct AI to build, connect, delegate, and—now— <strong>prove</strong>. The next track takes this to another level: <strong class="text-purple-400">🤖 Track 3 — Jarvis &amp; Arsenal</strong>, where you build your personal assistant and get ready-made features.</p> </div> <div class="flex flex-col sm:flex-row gap-4"> <a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="index.html">← Back to the Track</a> <a class="flex-1 text-center px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-500 transition-colors" href="../trilha3/index.html">Next: Track 3 · Jarvis →</a> </div> </div> </section> </main> </div> </div> <footer class="border-t border-dark-600 py-8 mt-8"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"> <p>🎼 The World After Claude · Module 2.5 — <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">Arckhé</a> · 2026</p> </div> </footer> <script> function toggleTopic(button){
       var topicItem=button.closest('.topic-item');
       var explanation=topicItem.querySelector('.topic-explanation');
       var moduleCard=button.closest('.bg-dark-800')||document;
@@ -614,23 +122,16 @@ Testei com &lt;casos reais&gt; e comparei &lt;antes&gt; com &lt;depois&gt;.</pre
     })();
     function openModal(id){ var m=document.getElementById(id); if(m){ m.classList.remove('hidden'); document.body.style.overflow='hidden'; } }
     function closeModal(){ document.querySelectorAll('.modal').forEach(function(m){ m.classList.add('hidden'); }); document.body.style.overflow='auto'; }
-    document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeModal(); });
-  </script>
-<script src="../../../assets/learn.js"></script>
-<script>
-    if(window.ARCKHÉ&&typeof window.ARCKHÉ.init==='function'){ window.ARCKHÉ.init(); }
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeModal(); }); </script> <script src="../../../assets/learn.js"></script> <script> if(window.ARCKHÉ&&typeof window.ARCKHÉ.init==='function'){ window.ARCKHÉ.init(); }
     window.addEventListener('DOMContentLoaded', function () {
       if (window.ARCKHÉ && ARCKHÉ.registerCheck) {
         ARCKHÉ.registerCheck('modulo-2-5#q1', {
           answer: 1,
           explain: {
-            0: 'Nêo — "bonito" e "parece certo" sêo justamente o que engana. Prova é número, nêo aparência.',
+            0: 'Não — "bonito" e "parece certo" são justamente o que engana. Prova é número, não aparência.',
             1: 'Isso! Definir o número antes, testar de verdade e mostrar o antes/depois num case é o que transforma um build em resultado.',
-            2: 'Nêo — construir muito sem medir é exatamente como ~30% dos projetos de IA acabam abandonados. Medir é o que faz valer.'
+            2: 'Não — construir muito sem medir é exatamente como ~30% dos projetos de IA acabam abandonados. Medir é o que faz valer.'
           }
         });
       }
-    });
-  </script>
-</body>
-</html>
+    }); </script> </body> </html> 

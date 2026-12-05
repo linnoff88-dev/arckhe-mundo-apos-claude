@@ -1,14 +1,35 @@
-<!DOCTYPE html>
-
-<html class="dark" lang="en">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="mundo-apos-claude" name="ARCKHÉ-course"/>
-<title>3.3 Ready-made skills | The World After Claude</title>
-<script>
-  (function () {
+<!DOCTYPE html> <html class="dark" lang="en"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta content="width=device-width,initial-scale=1" name="viewport"> <meta content="mundo-apos-claude" name="ARCKHÉ-course"> <title>3.3 Ready-made skills | The World After Claude</title> <script> (function () {
     try {
       var html = document.documentElement;
       var DEF = { theme: 'ARCKHÉ-dark', font: 'inter', fontScale: 100, lineWidth: 68, leading: 1.7, accent: 'purple' };
@@ -33,96 +54,7 @@
       var ACC={emerald:[152,76,45],blue:[217,91,60],purple:[258,90,66],amber:[38,92,50],teal:[174,72,41],rose:[350,89,60]};
       var a=ACC[p.accent]||ACC.purple; s.setProperty('--accent-h',a[0]+''); s.setProperty('--accent-s',a[1]+'%'); s.setProperty('--accent-l',a[2]+'%'); s.setProperty('--accent','hsl('+a[0]+' '+a[1]+'% '+a[2]+'%)');
     } catch (err) { try { document.documentElement.classList.add('dark'); document.documentElement.style.colorScheme='dark'; } catch(e){} }
-  })();
-  </script>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-    tailwind.config = { darkMode:'class', theme:{ extend:{ colors:{ primary:'#6C67BD', dark:{900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563'} } } } }
-  </script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<style>
-    body { font-family: 'Inter', sans-serif; }
-    .dark body { background-color: #111827; }
-    .topic-explanation { display: none; }
-    .topic-explanation.active { display: block; }
-    [id] { scroll-margin-top: 5rem; }
-
-    html:not(.dark) body { background-color: #f8fafc; }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
-    html:not(.dark) .text-neutral-100 { color: #111827; }
-    html:not(.dark) .text-neutral-300 { color: #4b5563; }
-    html:not(.dark) .text-neutral-400 { color: #6b7280; }
-    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-
-    /* acento purple (T3) */
-    html:not(.dark) .text-purple-400 { color: #7c3aed; }
-    html:not(.dark) .bg-purple-500\/20 { background-color: rgba(124,58,237,0.12); }
-    html:not(.dark) .bg-purple-500\/10 { background-color: rgba(124,58,237,0.08); }
-    html:not(.dark) .border-purple-500\/30 { border-color: rgba(124,58,237,0.25); }
-    html:not(.dark) .hover\:bg-purple-500\/30:hover { background-color: rgba(124,58,237,0.18); }
-    html:not(.dark) .hover\:text-purple-400:hover { color: #7c3aed; }
-    html:not(.dark) .group:hover .group-hover\:text-purple-400 { color: #7c3aed; }
-    /* nav: emerald/blue */
-    html:not(.dark) .text-emerald-400 { color: #059669; }
-    html:not(.dark) .hover\:text-emerald-400:hover { color: #059669; }
-    html:not(.dark) .bg-emerald-500\/10 { background-color: rgba(5,150,105,0.08); }
-    html:not(.dark) .text-blue-400 { color: #2563eb; }
-    html:not(.dark) .hover\:text-blue-400:hover { color: #2563eb; }
-    html:not(.dark) .bg-blue-500\/10 { background-color: rgba(37,99,235,0.08); }
-    html:not(.dark) .text-red-400 { color: #b91c1c; }
-    html:not(.dark) .bg-red-900\/20 { background-color: rgba(185,28,28,0.08); }
-    html:not(.dark) .border-red-500\/30 { border-color: rgba(185,28,28,0.25); }
-
-    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-    html:not(.dark) .text-primary { color: #6C67BD; }
-    html:not(.dark) .bg-primary\/10 { background-color: rgba(161,98,7,0.08); }
-    html:not(.dark) .border-primary\/30 { border-color: rgba(161,98,7,0.25); }
-    html:not(.dark) .text-sky-400 { color: #697B93; }
-    html:not(.dark) .text-yellow-400 { color: #6C67BD; }
-    html:not(.dark) .hover\:text-sky-300:hover { color: #697B93; }
-    html:not(.dark) .hover\:text-yellow-300:hover { color: #6C67BD; }
-    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255,255,255,0.95); }
-
-    .dark .border-dark-600 { border-color: #374151; }
-    .dark .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #374151; }
-    html:not(.dark) svg[role="img"] { filter: saturate(0.82) brightness(0.96); }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-<link href="../../../assets/learn.css" rel="stylesheet"/>
-<script data-ARCKHÉ-manifest="" type="application/json">
-  {
+  })(); </script> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = { darkMode:'class', theme:{ extend:{ colors:{ primary:'#6C67BD', dark:{900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563'} } } } } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Atkinson+Hyperlegible&amp;display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}.topic-explanation{display:none}.topic-explanation.active{display:block}[id]{scroll-margin-top:5rem}html:not(.dark) body{background-color:#f8fafc}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .bg-dark-600{background-color:#e5e7eb}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}html:not(.dark) .text-purple-400{color:#7c3aed}html:not(.dark) .bg-purple-500\/20{background-color:rgba(124,58,237,.12)}html:not(.dark) .bg-purple-500\/10{background-color:rgba(124,58,237,.08)}html:not(.dark) .border-purple-500\/30{border-color:rgba(124,58,237,.25)}html:not(.dark) .hover\:bg-purple-500\/30:hover{background-color:rgba(124,58,237,.18)}html:not(.dark) .hover\:text-purple-400:hover{color:#7c3aed}html:not(.dark) .group:hover .group-hover\:text-purple-400{color:#7c3aed}html:not(.dark) .text-emerald-400{color:#059669}html:not(.dark) .hover\:text-emerald-400:hover{color:#059669}html:not(.dark) .bg-emerald-500\/10{background-color:rgba(5,150,105,.08)}html:not(.dark) .text-blue-400{color:#2563eb}html:not(.dark) .hover\:text-blue-400:hover{color:#2563eb}html:not(.dark) .bg-blue-500\/10{background-color:rgba(37,99,235,.08)}html:not(.dark) .text-red-400{color:#b91c1c}html:not(.dark) .bg-red-900\/20{background-color:rgba(185,28,28,.08)}html:not(.dark) .border-red-500\/30{border-color:rgba(185,28,28,.25)}html:not(.dark) [class*=bg-gradient-to]{background-image:none!important}html:not(.dark) .text-primary{color:#6c67bd}html:not(.dark) .bg-primary\/10{background-color:rgba(161,98,7,.08)}html:not(.dark) .border-primary\/30{border-color:rgba(161,98,7,.25)}html:not(.dark) .text-sky-400{color:#697b93}html:not(.dark) .text-yellow-400{color:#6c67bd}html:not(.dark) .hover\:text-sky-300:hover{color:#697b93}html:not(.dark) .hover\:text-yellow-300:hover{color:#6c67bd}html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}.dark .border-dark-600{border-color:#374151}.dark .divide-dark-600>:not([hidden])~:not([hidden]){border-color:#374151}html:not(.dark) svg[role=img]{filter:saturate(.82) brightness(.96)}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <link href="../../../assets/learn.css" rel="stylesheet"> <script data-arckhé-manifest="" type="application/json"> {
     "course": "mundo-apos-claude",
     "tracks": [
       { "n": "1", "title": "Fundamentos", "modules": [
@@ -148,344 +80,10 @@
         { "id": "3-6", "title": "Seu Jarvis ao vivo", "topics": 6, "href": "curso/trilha3/modulo-3-6.html" }
       ]}
     ]
-  }
-  </script>
-<link href="https://linnoff88-dev.github.io/arckhe-mundo-apos-claude/arckhe-/curso/trilha3/modulo-3-3.html" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-mundo-apos-claude/arckhe-/en/curso/trilha3/modulo-3-3.html" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-mundo-apos-claude/arckhe-/es/curso/trilha3/modulo-3-3.html" hreflang="es" rel="alternate"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha3/modulo-3-3.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">PT</a><a href="modulo-3-3.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">EN</a><a href="../../../es/curso/trilha3/modulo-3-3.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div>
-<a class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:top-2 focus:left-2 focus:px-4 focus:py-2 focus:bg-purple-600 focus:text-white focus:rounded-lg" href="#conteudo">Skip to content</a>
-<nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex justify-between items-center h-14">
-<div class="flex items-center space-x-4">
-<a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html">
-<span class="text-2xl">🎼</span><span class="font-bold text-lg hidden sm:inline">The World After Claude</span>
-</a>
-<span class="text-neutral-600">|</span>
-<a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">ARCKHÉ AI</a>
-</div>
-<div class="flex items-center space-x-1 sm:space-x-2">
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1/index.html"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentals</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2/index.html"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Practice</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-purple-400 bg-purple-500/10" href="index.html"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Jarvis</span></a>
-<button class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors text-sm ml-1" data-ARCKHÉ-journey-open="" type="button"><span aria-hidden="true">◷</span><span>My journey</span><span class="hidden" data-ARCKHÉ-journey-badge=""></span></button>
-<button aria-label="Toggle light/dark theme" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-1" id="theme-toggle">
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg>
-</button>
-</div>
-</div>
-</div>
-</nav>
-<!-- BREADCRUMB -->
-<nav aria-label="Navigation trail" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-<div class="flex items-center space-x-2 text-sm text-neutral-400">
-<a class="hover:text-purple-400" href="../../index.html">Start</a><span>/</span>
-<a class="hover:text-purple-400" href="index.html">Track 3</a><span>/</span>
-<span class="text-purple-400">Module 3.3</span>
-</div>
-</nav>
-<!-- HEADER -->
-<header class="bg-gradient-to-br from-purple-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<span class="inline-block px-3 py-1 bg-purple-500/20 text-purple-400 text-xs font-semibold rounded-full mb-4">MODULE 3.3</span>
-<h1 class="text-3xl sm:text-4xl font-bold mb-4">🧰 Ready-made skills</h1>
-<p class="text-lg text-neutral-400 max-w-3xl">You don’t need to invent everything from scratch. There’s a <strong class="text-purple-400">bunch of ready-made skills</strong> — recipes that teach the AI to do a specific task — waiting for you to copy, paste, and adapt to your <strong class="text-primary">Jarvis</strong>. This module opens that toolbox.</p>
-<div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl">
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">6</div><div class="text-xs text-neutral-400">Topics</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">~50</div><div class="text-xs text-neutral-400">Minutes</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">Advanced</div><div class="text-xs text-neutral-400">Level</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">Practice</div><div class="text-xs text-neutral-400">Type</div></div>
-</div>
-<div class="mt-6 max-w-md">
-<div class="flex items-center justify-between mb-1.5"><span class="text-sm text-neutral-400">Progress in this module</span><span class="text-sm font-bold text-purple-400"><span class="ARCKHÉ-meter-pct">0%</span></span></div>
-<div aria-label="Module 3.3 progress" aria-valuemax="100" aria-valuemin="0" class="ARCKHÉ-meter h-2 rounded-full bg-dark-600 overflow-hidden" data-ARCKHÉ-meter="modulo:3-3" role="progressbar"><div class="h-full bg-purple-500 rounded-full transition-all" data-ARCKHÉ-meter-fill="" style="width:0%"></div></div>
-<p class="text-xs text-neutral-500 mt-1.5"><span class="ARCKHÉ-meter-count">0 of 6</span> sections read</p>
-</div>
-</div>
-</header>
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-<div class="grid lg:grid-cols-[220px_1fr] gap-10">
-<!-- TOC -->
-<nav aria-label="Module index" class="hidden lg:block sticky top-24 self-start" data-ARCKHÉ-toc="">
-<p class="text-sm text-neutral-400 mb-3">Section <span class="ARCKHÉ-toc-pos">1</span> of <span class="ARCKHÉ-toc-total">6</span></p>
-<ul class="space-y-1.5 text-sm">
-<li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-1">1. The value of the library</a></li>
-<li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-2">2. Productivity skills</a></li>
-<li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-3">3. Content skills</a></li>
-<li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-4">4. Research and analysis</a></li>
-<li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-5">5. Adapt a skill</a></li>
-<li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-6">6. Where to find more</a></li>
-</ul>
-</nav>
-<main class="min-w-0 ARCKHÉ-prose" id="conteudo">
-<!-- "Novo aqui?" -->
-<div class="bg-primary/10 border border-primary/30 rounded-2xl p-6 mb-12">
-<h2 class="text-lg font-semibold text-primary mb-2 flex items-center"><span class="mr-2">💡</span> New here? Three words before you start</h2>
-<ul class="space-y-2 text-neutral-300 text-sm">
-<li><strong class="text-primary">Skill</strong> — a short recipe that teaches the AI to do ONE task your way (e.g., “summarize a meeting”). It’s text, not programming.</li>
-<li><strong class="text-primary">Library</strong> — a collection of different skills saved and ready for you to pick up and use when you need them.</li>
-<li><strong class="text-primary">Adapt</strong> — take an existing skill and swap out the pieces (name, rules, tone) so it works for your case.</li>
-</ul>
-</div>
-<!-- TOPICO 1 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-3#topico-1" id="topico-1">
-<div class="flex items-start justify-between gap-4 mb-6">
-<div class="flex items-center space-x-4">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">1</span>
-<h2 class="text-2xl font-bold">💎 The value of a skills library</h2>
-</div>
-<button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Flag a question on this topic" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">I have a question</span></button>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-3-t1-p1">Imagine a cook who has to come up with a new recipe every time they bake a cake. Exhausting, right? A <strong class="text-purple-400">skill</strong> it’s that written recipe: you get it right once, and your Jarvis repeats it the same way every time, without you having to explain everything again.</p>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-3-t1-p2">A <strong>skills library</strong> it’s the whole cookbook. Instead of starting from scratch, you open the shelf, pick the skill closest to what you need, and <strong>only adjusts</strong>. It’s the difference between building a piece of furniture from scratch and assembling a kit that’s already cut.</p>
-<div class="bg-gradient-to-br from-purple-900/30 to-dark-800 rounded-xl border border-purple-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-purple-400 mb-4 flex items-center"><span class="mr-2">🔑</span> The central idea</h3>
-<p class="text-neutral-300 mb-3">Reusing beats reinventing — almost always:</p>
-<ul class="space-y-2 text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">•</span><span><strong>Without a library:</strong> every new task = explain everything to the AI all over again.</span></li>
-<li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">•</span><span><strong>With a library:</strong> open the shelf, grab the ready-made recipe, adjust one detail, and use it.</span></li>
-</ul>
-</div>
-<!-- SVG ilustrativo: prateleira / biblioteca de cards de skill (obrigatorio) -->
-<figure class="rounded-2xl border border-purple-500/30 bg-dark-900/40 p-4 mb-6">
-<svg aria-label="A shelf with six cards for ready-to-use skills lined up, each with an icon, glowing softly: your Jarvis’s skill library." class="w-full h-auto" font-family="Inter, sans-serif" role="img" viewbox="0 0 480 220">
-<defs>
-<radialgradient cx="50%" cy="50%" id="m33glow" r="50%"><stop offset="0%" stop-color="#c084fc" stop-opacity="0.5"></stop><stop offset="100%" stop-color="#c084fc" stop-opacity="0"></stop></radialgradient>
-<filter height="160%" id="m33soft" width="160%" x="-30%" y="-30%"><fegaussianblur stddeviation="1.8"></fegaussianblur></filter>
-<pattern height="20" id="m33dots" patternunits="userSpaceOnUse" width="20"><circle cx="2" cy="2" fill="#c084fc" opacity="0.11" r="1"></circle></pattern>
-</defs>
-<rect fill="url(#m33dots)" height="220" width="480"></rect>
-<text fill="#c084fc" font-size="13" font-weight="600" text-anchor="middle" x="240" y="26">📚 Your Skills Library</text>
-<g filter="url(#m33soft)"><rect fill="url(#m33glow)" height="150" opacity="0.6" rx="14" width="440" x="20" y="40"></rect></g>
-<!-- prateleiras -->
-<rect fill="#2e1065" height="5" rx="2" width="412" x="34" y="96"></rect>
-<rect fill="#2e1065" height="5" rx="2" width="412" x="34" y="170"></rect>
-<!-- linha de cima -->
-<rect fill="#1f1240" height="44" rx="9" stroke="#c084fc" stroke-width="2" width="120" x="44" y="50"></rect><text fill="#e9d5ff" font-size="12" text-anchor="middle" x="104" y="78">⚡ summarize</text>
-<rect fill="#1f1240" height="44" rx="9" stroke="#c084fc" stroke-width="2" width="120" x="180" y="50"></rect><text fill="#e9d5ff" font-size="12" text-anchor="middle" x="240" y="78">✍️ write</text>
-<rect fill="#1f1240" height="44" rx="9" stroke="#c084fc" stroke-width="2" width="120" x="316" y="50"></rect><text fill="#e9d5ff" font-size="12" text-anchor="middle" x="376" y="78">🔬 research</text>
-<!-- linha de baixo -->
-<rect fill="#1f1240" height="44" rx="9" stroke="#c084fc" stroke-width="2" width="120" x="44" y="124"></rect><text fill="#e9d5ff" font-size="12" text-anchor="middle" x="104" y="152">📥 organize</text>
-<rect fill="#1f1240" height="44" rx="9" stroke="#c084fc" stroke-width="2" width="120" x="180" y="124"></rect><text fill="#e9d5ff" font-size="12" text-anchor="middle" x="240" y="152">📊 compare</text>
-<g filter="url(#m33soft)"><rect fill="#2e1065" height="44" rx="9" stroke="#697B93" stroke-width="2" width="120" x="316" y="124"></rect></g><text fill="#697B93" font-size="12" text-anchor="middle" x="376" y="152">＋ yours</text>
-<text fill="#9ca3af" font-size="11" text-anchor="middle" x="240" y="208">take it off the shelf, adjust it, and use it — without starting from scratch</text>
-</svg>
-<figcaption class="text-xs text-neutral-500 mt-2 px-1">Each card is a ready-made recipe. Blue is where <em>you</em> save your next adapted skill.</figcaption>
-</figure>
-<!-- IMG (obrigatorio) -->
-<figure class="rounded-2xl overflow-hidden border border-purple-500/30 mb-6">
-<img alt="A futuristic shelf lit in purple, filled with glowing skill cards ready to use — your Jarvis skill library." class="w-full h-auto" loading="lazy" src="../../../curso/trilha3/assets/img/skills-library.png"/>
-<figcaption class="text-xs text-neutral-500 px-4 py-3 bg-dark-800">Your skills shelf: the fuller it is, the less you have to reinvent.</figcaption>
-</figure>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-4 mb-6">
-<h4 class="font-semibold text-purple-400 mb-3 text-sm">Key concepts</h4>
-<div class="grid sm:grid-cols-2 gap-3 text-sm text-neutral-300">
-<div class="bg-dark-700/50 rounded-lg p-3">📌 Skill = <strong>recipe</strong> writing</div>
-<div class="bg-dark-700/50 rounded-lg p-3">📌 Library = <strong>recipe book</strong></div>
-<div class="bg-dark-700/50 rounded-lg p-3">📌 Reuse &gt; reinvent</div>
-<div class="bg-dark-700/50 rounded-lg p-3">📌 Grab and <strong>adjust</strong></div>
-</div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Mark as read</span>
-</button>
-</div>
-</section>
-<!-- TOPICO 2 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-3#topico-2" id="topico-2">
-<div class="flex items-start justify-between gap-4 mb-6">
-<div class="flex items-center space-x-4">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">2</span>
-<h2 class="text-2xl font-bold">⚡ Productivity Skills</h2>
-</div>
-<button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Flag a question on this topic" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">I have a question</span></button>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-3-t2-p1">Productivity skills are the <strong class="text-purple-400">the basics</strong> — the ones that save the most time on day one. Summarize a meeting, organize your inbox, turn a mess of notes into a to-do list. Nothing glamorous, all useful.</p>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-3-t2-p2">They’re perfect to start with because the result is easy to measure: either the meeting became a clear summary, or it didn’t. See what belongs in this group and what doesn’t:</p>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6">
-<h4 class="font-bold text-purple-400 mb-4">✓ It’s a productivity skill</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Summarize a meeting into bullet points and tasks</span></li>
-<li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Inbox triage (what to respond to first)</span></li>
-<li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Making a to-do list from scattered notes</span></li>
-<li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Prepare the agenda for an upcoming meeting</span></li>
-</ul>
-</div>
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">✗ It isn’t (it’s another group)</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Writing a social media post → that's content</span></li>
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Research a new topic in depth → that's research</span></li>
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Compare 3 vendors → that’s analysis</span></li>
-</ul>
-</div>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Practical tip</h3>
-<p class="text-neutral-300">Start with the annoying task you repeat <strong>every week</strong>. That’s where a ready-made skill pays off fastest: you feel the relief right away and gain confidence to adapt the next one.</p>
-</div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-4 mb-6">
-<h4 class="font-semibold text-purple-400 mb-3 text-sm">Key concepts</h4>
-<div class="grid sm:grid-cols-2 gap-3 text-sm text-neutral-300">
-<div class="bg-dark-700/50 rounded-lg p-3">📌 Summarize · organize · list</div>
-<div class="bg-dark-700/50 rounded-lg p-3">📌 Save time <strong>already</strong></div>
-<div class="bg-dark-700/50 rounded-lg p-3">📌 Easy-to-measure result</div>
-<div class="bg-dark-700/50 rounded-lg p-3">📌 Start with the repeated task</div>
-</div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Mark as read</span></button>
-</div>
-</section>
-<!-- TOPICO 3 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-3#topico-3" id="topico-3">
-<div class="flex items-start justify-between gap-4 mb-6">
-<div class="flex items-center space-x-4">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">3</span>
-<h2 class="text-2xl font-bold">✍️ Content Skills</h2>
-</div>
-<button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Flag a question on this topic" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">I have a question</span></button>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-3-t3-p1">Content skills help AI <strong class="text-purple-400">create things in your voice</strong>: posts, emails, scripts, captions, descriptions. The secret here isn’t getting AI to write—it already knows how. It’s getting it to write <em>your way</em>, and not in a generic robot voice.</p>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-3-t3-p2">That’s why a good content skill always keeps <strong>who you are</strong>, <strong>who you’re talking to</strong> e <strong>how you speak</strong>. With this in place, you can produce at scale without sounding like someone else.</p>
-<div class="bg-gradient-to-br from-purple-900/30 to-dark-800 rounded-xl border border-purple-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-purple-400 mb-4 flex items-center"><span class="mr-2">🎙️</span> What makes the skill sound like you</h3>
-<ul class="space-y-2 text-neutral-300">
-<li class="flex items-start gap-2"><span class="text-purple-400">•</span><span><strong>Tone:</strong> direct? good-humored? formal? — write that in the skill.</span></li>
-<li class="flex items-start gap-2"><span class="text-purple-400">•</span><span><strong>Audience:</strong> who’s reading (nontechnical person, technical person, client) changes everything.</span></li>
-<li class="flex items-start gap-2"><span class="text-purple-400">•</span><span><strong>Examples:</strong> paste 1 or 2 examples of your writing for the AI to copy your style.</span></li>
-</ul>
-</div>
-<!-- SVG ilustrativo #2 (purple) -->
-<figure class="rounded-2xl border border-purple-500/30 bg-dark-900/40 p-4 mb-6">
-<svg aria-label="An idea goes into a content skill and comes out as a post, email, and script, all in the same voice." class="w-full h-auto" font-family="Inter, sans-serif" role="img" viewbox="0 0 480 180">
-<defs>
-<filter height="160%" id="m33t3soft" width="160%" x="-30%" y="-30%"><fegaussianblur stddeviation="1.6"></fegaussianblur></filter>
-<pattern height="20" id="m33t3dots" patternunits="userSpaceOnUse" width="20"><circle cx="2" cy="2" fill="#c084fc" opacity="0.10" r="1"></circle></pattern>
-</defs>
-<rect fill="url(#m33t3dots)" height="180" width="480"></rect>
-<!-- ideia -->
-<circle cx="58" cy="90" fill="#1f1240" r="22" stroke="#c084fc" stroke-width="2"></circle><text font-size="18" text-anchor="middle" x="58" y="96">💡</text>
-<text fill="#9ca3af" font-size="11" text-anchor="middle" x="58" y="132">idea</text>
-<path d="M82 90 L150 90" marker-end="url(#m33t3a)" stroke="#c084fc" stroke-width="2"></path>
-<!-- skill -->
-<g filter="url(#m33t3soft)"><rect fill="#2e1065" height="56" rx="11" stroke="#c084fc" stroke-width="2" width="90" x="155" y="62"></rect></g>
-<text fill="#e9d5ff" font-size="12" text-anchor="middle" x="200" y="86">✍️ skill</text>
-<text fill="#c084fc" font-size="9" text-anchor="middle" x="200" y="104">your tone of voice</text>
-<!-- 3 saidas -->
-<path d="M245 78 L320 56" marker-end="url(#m33t3b)" stroke="#697B93" stroke-width="2"></path>
-<path d="M245 90 L320 90" marker-end="url(#m33t3b)" stroke="#697B93" stroke-width="2"></path>
-<path d="M245 102 L320 124" marker-end="url(#m33t3b)" stroke="#697B93" stroke-width="2"></path>
-<rect fill="#1f2937" height="30" rx="7" stroke="#697B93" stroke-width="1.5" width="120" x="326" y="40"></rect><text fill="#697B93" font-size="11" text-anchor="middle" x="386" y="60">📱 post</text>
-<rect fill="#1f2937" height="30" rx="7" stroke="#697B93" stroke-width="1.5" width="120" x="326" y="76"></rect><text fill="#697B93" font-size="11" text-anchor="middle" x="386" y="96">✉️ email</text>
-<rect fill="#1f2937" height="30" rx="7" stroke="#697B93" stroke-width="1.5" width="120" x="326" y="112"></rect><text fill="#697B93" font-size="11" text-anchor="middle" x="386" y="132">🎬 script</text>
-<defs>
-<marker id="m33t3a" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="3"><path d="M0,0 L6,3 L0,6 Z" fill="#c084fc"></path></marker>
-<marker id="m33t3b" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="3"><path d="M0,0 L6,3 L0,6 Z" fill="#697B93"></path></marker>
-</defs>
-</svg>
-<figcaption class="text-xs text-neutral-500 mt-2 px-1">One idea goes in; several formats come out — all in the same voice, because the skill carries your tone.</figcaption>
-</figure>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Practical tip</h3>
-<p class="text-neutral-300">Save a “voice parent skill” with 2 examples of your writing and your writing quirks. Then your post, email, and script skills just point to it. Change the voice in one place—and everything follows.</p>
-</div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-4 mb-6">
-<h4 class="font-semibold text-purple-400 mb-3 text-sm">Key concepts</h4>
-<div class="grid sm:grid-cols-2 gap-3 text-sm text-neutral-300">
-<div class="bg-dark-700/50 rounded-lg p-3">📌 Voice and tone set</div>
-<div class="bg-dark-700/50 rounded-lg p-3">📌 Who speaks · to whom</div>
-<div class="bg-dark-700/50 rounded-lg p-3">📌 Examples &gt; instructions</div>
-<div class="bg-dark-700/50 rounded-lg p-3">📌 Scale without losing your voice</div>
-</div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Mark as read</span></button>
-</div>
-</section>
-<!-- TOPICO 4 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-3#topico-4" id="topico-4">
-<div class="flex items-start justify-between gap-4 mb-6">
-<div class="flex items-center space-x-4">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">4</span>
-<h2 class="text-2xl font-bold">🔬 Research and Analysis Skills</h2>
-</div>
-<button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Flag a question on this topic" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">I have a question</span></button>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-3-t4-p1">These skills transform <strong class="text-purple-400">hours of reading in minutes</strong>: research a new topic, compare options side by side, summarize a long document, and pull out only what matters. It’s the category that impresses beginners the most.</p>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-3-t4-p2">But there’s one concern: AI can <strong>seem confident and be wrong</strong>. That’s why a good research skill always asks it to <strong>show where each thing came from</strong>. Trust without a source doesn’t count.</p>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6">
-<h4 class="font-bold text-purple-400 mb-4">✓ Good research skill</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Asks for the sources behind each claim</span></li>
-<li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Separate “fact” from “opinion/estimate”</span></li>
-<li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Delivers a short summary + the details</span></li>
-<li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Alerts you when it’s unsure</span></li>
-</ul>
-</div>
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">✗ Dangerous research skill</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Throws out numbers without saying where they came from</span></li>
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Mixes guesswork with facts without saying so</span></li>
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Answers confidently even in the dark</span></li>
-</ul>
-</div>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Practical tip</h3>
-<p class="text-neutral-300">End every research skill with a magic line: <strong>"if there isn't a reliable source, say 'I don't know' instead of making something up"</strong>. That one sentence prevents most wrong answers.</p>
-</div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-4 mb-6">
-<h4 class="font-semibold text-purple-400 mb-3 text-sm">Key concepts</h4>
-<div class="grid sm:grid-cols-2 gap-3 text-sm text-neutral-300">
-<div class="bg-dark-700/50 rounded-lg p-3">📌 Research · compare · summarize</div>
-<div class="bg-dark-700/50 rounded-lg p-3">📌 Always <strong>ask for a source</strong></div>
-<div class="bg-dark-700/50 rounded-lg p-3">📌 Fact ≠ guesswork</div>
-<div class="bg-dark-700/50 rounded-lg p-3">📌 "I don't know" &gt; make it up</div>
-</div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Mark as read</span></button>
-</div>
-</section>
-<!-- TOPICO 5 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-3#topico-5" id="topico-5">
-<div class="flex items-start justify-between gap-4 mb-6">
-<div class="flex items-center space-x-4">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">5</span>
-<h2 class="text-2xl font-bold">🪡 Adapt a ready-made skill</h2>
-</div>
-<button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Flag a question on this topic" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">I have a question</span></button>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-3-t5-p1">Here’s the trick: <strong class="text-purple-400">you almost never create a skill from scratch</strong>. You take a similar one and swap out the pieces. A well-made skill already comes with marked blanks—the <strong>&lt;snippets between arrows&gt;</strong> — for you to fill in with your reality.</p>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-3-t5-p2">Adapting means replacing the <strong>name</strong>, the <strong>rules</strong> e o <strong>tone</strong>. Below is a real skill — “Summarize meeting” — ready to copy, paste into Claude or ChatGPT, and use today. Change only the parts between &lt; &gt;.</p>
-<div class="space-y-5 mb-6">
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">1</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1">📥 Grab a Similar Skill</h4><p class="text-neutral-300 text-sm">Choose the one that comes closest to what you want — not the perfect one.</p></div>
-</div>
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">2</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1">🪡 Replace the &lt;sections&gt;</h4><p class="text-neutral-300 text-sm">Fill in the blanks with your name, your audience, and your rules.</p></div>
-</div>
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">3</span></div>
-<div class="flex-1 bg-gradient-to-br from-purple-900/30 to-dark-800 rounded-xl p-5 border border-purple-500/30"><h4 class="font-semibold mb-1 text-purple-400">✅ Test and adjust</h4><p class="text-neutral-300 text-sm">Run it once, see what went wrong, and fix the skill text.</p></div>
-</div>
-</div>
-<!-- CODE BOX copy-run: skill pronta de verdade -->
-<div class="bg-dark-800 border border-purple-500/30 rounded-xl p-6 mb-6">
-<h3 class="text-lg font-semibold text-purple-400 mb-2 flex items-center"><span class="mr-2">🧪</span> Ready-made skill: "Summarize a meeting" (copy and use)</h3>
-<p class="text-neutral-300 text-sm mb-2"><strong>Goal:</strong> turn messy meeting notes into a clear summary with decisions and tasks. Paste it into Claude or ChatGPT and replace the parts between &lt; &gt;.</p>
-<pre class="bg-dark-900 border border-dark-600 rounded-lg p-4 overflow-x-auto text-sm font-mono text-neutral-200 whitespace-pre-wrap">Você é meu assistente de reuniões.
+  } </script> <link href="https://linnoff88-dev.github.io/arckhe-mundo-apos-claude/curso/trilha3/modulo-3-3.html" hreflang="pt-BR" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-mundo-apos-claude/en/curso/trilha3/modulo-3-3.html" hreflang="en" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-mundo-apos-claude/es/curso/trilha3/modulo-3-3.html" hreflang="es" rel="alternate"> <meta name="viewport" content="width=device-width,initial-scale=1"> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha3/modulo-3-3.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">PT</a><a href="modulo-3-3.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6c67bd">EN</a><a href="../../../es/curso/trilha3/modulo-3-3.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div> <a class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:top-2 focus:left-2 focus:px-4 focus:py-2 focus:bg-purple-600 focus:text-white focus:rounded-lg" href="#conteudo">Skip to content</a> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14"> <div class="flex items-center space-x-4"> <a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html"> <span class="text-2xl">🎼</span><span class="font-bold text-lg hidden sm:inline">The World After Claude</span> </a> <span class="text-neutral-600">|</span> <a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">Arckhé</a> </div> <div class="flex items-center space-x-1 sm:space-x-2"> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1/index.html"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentals</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2/index.html"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Practice</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-purple-400 bg-purple-500/10" href="index.html"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Jarvis</span></a> <button class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors text-sm ml-1" data-arckhé-journey-open="" type="button"><span aria-hidden="true">◷</span><span>My journey</span><span class="hidden" data-arckhé-journey-badge=""></span></button> <button aria-label="Toggle light/dark theme" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-1" id="theme-toggle"> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg> </button> </div> </div> </div> </nav> <nav aria-label="Navigation trail" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <div class="flex items-center space-x-2 text-sm text-neutral-400"> <a class="hover:text-purple-400" href="../../index.html">Start</a><span>/</span> <a class="hover:text-purple-400" href="index.html">Track 3</a><span>/</span> <span class="text-purple-400">Module 3.3</span> </div> </nav> <header class="bg-gradient-to-br from-purple-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <span class="inline-block px-3 py-1 bg-purple-500/20 text-purple-400 text-xs font-semibold rounded-full mb-4">MODULE 3.3</span> <h1 class="text-3xl sm:text-4xl font-bold mb-4">🧰 Ready-made skills</h1> <p class="text-lg text-neutral-400 max-w-3xl">You don’t need to invent everything from scratch. There’s a <strong class="text-purple-400">bunch of ready-made skills</strong> — recipes that teach the AI to do a specific task — waiting for you to copy, paste, and adapt to your <strong class="text-primary">Jarvis</strong>. This module opens that toolbox.</p> <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl"> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">6</div><div class="text-xs text-neutral-400">Topics</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">~50</div><div class="text-xs text-neutral-400">Minutes</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">Advanced</div><div class="text-xs text-neutral-400">Level</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">Practice</div><div class="text-xs text-neutral-400">Type</div></div> </div> <div class="mt-6 max-w-md"> <div class="flex items-center justify-between mb-1.5"><span class="text-sm text-neutral-400">Progress in this module</span><span class="text-sm font-bold text-purple-400"><span class="ARCKHÉ-meter-pct">0%</span></span></div> <div aria-label="Module 3.3 progress" aria-valuemax="100" aria-valuemin="0" class="ARCKHÉ-meter h-2 rounded-full bg-dark-600 overflow-hidden" data-arckhé-meter="modulo:3-3" role="progressbar"><div class="h-full bg-purple-500 rounded-full transition-all" data-arckhé-meter-fill="" style="width:0%"></div></div> <p class="text-xs text-neutral-500 mt-1.5"><span class="ARCKHÉ-meter-count">0 of 6</span> sections read</p> </div> </div> </header> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <div class="grid lg:grid-cols-[220px_1fr] gap-10"> <nav aria-label="Module index" class="hidden lg:block sticky top-24 self-start" data-arckhé-toc=""> <p class="text-sm text-neutral-400 mb-3">Section <span class="ARCKHÉ-toc-pos">1</span> of <span class="ARCKHÉ-toc-total">6</span></p> <ul class="space-y-1.5 text-sm"> <li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-1">1. The value of the library</a></li> <li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-2">2. Productivity skills</a></li> <li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-3">3. Content skills</a></li> <li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-4">4. Research and analysis</a></li> <li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-5">5. Adapt a skill</a></li> <li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-6">6. Where to find more</a></li> </ul> </nav> <main class="min-w-0 ARCKHÉ-prose" id="conteudo"> <div class="bg-primary/10 border border-primary/30 rounded-2xl p-6 mb-12"> <h2 class="text-lg font-semibold text-primary mb-2 flex items-center"><span class="mr-2">💡</span> New here? Three words before you start</h2> <ul class="space-y-2 text-neutral-300 text-sm"> <li><strong class="text-primary">Skill</strong> — a short recipe that teaches the AI to do ONE task your way (e.g., “summarize a meeting”). It’s text, not programming.</li> <li><strong class="text-primary">Library</strong> — a collection of different skills saved and ready for you to pick up and use when you need them.</li> <li><strong class="text-primary">Adapt</strong> — take an existing skill and swap out the pieces (name, rules, tone) so it works for your case.</li> </ul> </div> <section class="mb-16" data-arckhé-topic="modulo-3-3#topico-1" id="topico-1"> <div class="flex items-start justify-between gap-4 mb-6"> <div class="flex items-center space-x-4"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">1</span> <h2 class="text-2xl font-bold">💎 The value of a skills library</h2> </div> <button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-arckhé-doubt-toggle="" title="Flag a question on this topic" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">I have a question</span></button> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m3-3-t1-p1">Imagine a cook who has to come up with a new recipe every time they bake a cake. Exhausting, right? A <strong class="text-purple-400">skill</strong> it’s that written recipe: you get it right once, and your Jarvis repeats it the same way every time, without you having to explain everything again.</p> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m3-3-t1-p2">A <strong>skills library</strong> it’s the whole cookbook. Instead of starting from scratch, you open the shelf, pick the skill closest to what you need, and <strong>only adjusts</strong>. It’s the difference between building a piece of furniture from scratch and assembling a kit that’s already cut.</p> <div class="bg-gradient-to-br from-purple-900/30 to-dark-800 rounded-xl border border-purple-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-purple-400 mb-4 flex items-center"><span class="mr-2">🔑</span> The central idea</h3> <p class="text-neutral-300 mb-3">Reusing beats reinventing — almost always:</p> <ul class="space-y-2 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">•</span><span><strong>Without a library:</strong> every new task = explain everything to the AI all over again.</span></li> <li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">•</span><span><strong>With a library:</strong> open the shelf, grab the ready-made recipe, adjust one detail, and use it.</span></li> </ul> </div> <figure class="rounded-2xl border border-purple-500/30 bg-dark-900/40 p-4 mb-6"> <svg aria-label="A shelf with six cards for ready-to-use skills lined up, each with an icon, glowing softly: your Jarvis’s skill library." class="w-full h-auto" font-family="Inter, sans-serif" role="img" viewbox="0 0 480 220"> <defs> <radialgradient cx="50%" cy="50%" id="m33glow" r="50%"><stop offset="0%" stop-color="#c084fc" stop-opacity="0.5"></stop><stop offset="100%" stop-color="#c084fc" stop-opacity="0"></stop></radialgradient> <filter height="160%" id="m33soft" width="160%" x="-30%" y="-30%"><fegaussianblur stddeviation="1.8"></fegaussianblur></filter> <pattern height="20" id="m33dots" patternunits="userSpaceOnUse" width="20"><circle cx="2" cy="2" fill="#c084fc" opacity="0.11" r="1"></circle></pattern> </defs> <rect fill="url(#m33dots)" height="220" width="480"></rect> <text fill="#c084fc" font-size="13" font-weight="600" text-anchor="middle" x="240" y="26">📚 Your Skills Library</text> <g filter="url(#m33soft)"><rect fill="url(#m33glow)" height="150" opacity="0.6" rx="14" width="440" x="20" y="40"></rect></g> <rect fill="#2e1065" height="5" rx="2" width="412" x="34" y="96"></rect> <rect fill="#2e1065" height="5" rx="2" width="412" x="34" y="170"></rect> <rect fill="#1f1240" height="44" rx="9" stroke="#c084fc" stroke-width="2" width="120" x="44" y="50"></rect><text fill="#e9d5ff" font-size="12" text-anchor="middle" x="104" y="78">⚡ summarize</text> <rect fill="#1f1240" height="44" rx="9" stroke="#c084fc" stroke-width="2" width="120" x="180" y="50"></rect><text fill="#e9d5ff" font-size="12" text-anchor="middle" x="240" y="78">✍️ write</text> <rect fill="#1f1240" height="44" rx="9" stroke="#c084fc" stroke-width="2" width="120" x="316" y="50"></rect><text fill="#e9d5ff" font-size="12" text-anchor="middle" x="376" y="78">🔬 research</text> <rect fill="#1f1240" height="44" rx="9" stroke="#c084fc" stroke-width="2" width="120" x="44" y="124"></rect><text fill="#e9d5ff" font-size="12" text-anchor="middle" x="104" y="152">📥 organize</text> <rect fill="#1f1240" height="44" rx="9" stroke="#c084fc" stroke-width="2" width="120" x="180" y="124"></rect><text fill="#e9d5ff" font-size="12" text-anchor="middle" x="240" y="152">📊 compare</text> <g filter="url(#m33soft)"><rect fill="#2e1065" height="44" rx="9" stroke="#697B93" stroke-width="2" width="120" x="316" y="124"></rect></g><text fill="#697B93" font-size="12" text-anchor="middle" x="376" y="152">＋ yours</text> <text fill="#9ca3af" font-size="11" text-anchor="middle" x="240" y="208">take it off the shelf, adjust it, and use it — without starting from scratch</text> </svg> <figcaption class="text-xs text-neutral-500 mt-2 px-1">Each card is a ready-made recipe. Blue is where <em>you</em> save your next adapted skill.</figcaption> </figure> <figure class="rounded-2xl overflow-hidden border border-purple-500/30 mb-6"> <img alt="A futuristic shelf lit in purple, filled with glowing skill cards ready to use — your Jarvis skill library." class="w-full h-auto" loading="lazy" src="../../../curso/trilha3/assets/img/skills-library.png"> <figcaption class="text-xs text-neutral-500 px-4 py-3 bg-dark-800">Your skills shelf: the fuller it is, the less you have to reinvent.</figcaption> </figure> <div class="bg-dark-800 border border-dark-600 rounded-lg p-4 mb-6"> <h4 class="font-semibold text-purple-400 mb-3 text-sm">Key concepts</h4> <div class="grid sm:grid-cols-2 gap-3 text-sm text-neutral-300"> <div class="bg-dark-700/50 rounded-lg p-3">📌 Skill = <strong>recipe</strong> writing</div> <div class="bg-dark-700/50 rounded-lg p-3">📌 Library = <strong>recipe book</strong></div> <div class="bg-dark-700/50 rounded-lg p-3">📌 Reuse &gt; reinvent</div> <div class="bg-dark-700/50 rounded-lg p-3">📌 Grab and <strong>adjust</strong></div> </div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Mark as read</span> </button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-3-3#topico-2" id="topico-2"> <div class="flex items-start justify-between gap-4 mb-6"> <div class="flex items-center space-x-4"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">2</span> <h2 class="text-2xl font-bold">⚡ Productivity Skills</h2> </div> <button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-arckhé-doubt-toggle="" title="Flag a question on this topic" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">I have a question</span></button> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m3-3-t2-p1">Productivity skills are the <strong class="text-purple-400">the basics</strong> — the ones that save the most time on day one. Summarize a meeting, organize your inbox, turn a mess of notes into a to-do list. Nothing glamorous, all useful.</p> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m3-3-t2-p2">They’re perfect to start with because the result is easy to measure: either the meeting became a clear summary, or it didn’t. See what belongs in this group and what doesn’t:</p> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6"> <h4 class="font-bold text-purple-400 mb-4">✓ It’s a productivity skill</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Summarize a meeting into bullet points and tasks</span></li> <li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Inbox triage (what to respond to first)</span></li> <li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Making a to-do list from scattered notes</span></li> <li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Prepare the agenda for an upcoming meeting</span></li> </ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ It isn’t (it’s another group)</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Writing a social media post → that's content</span></li> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Research a new topic in depth → that's research</span></li> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Compare 3 vendors → that’s analysis</span></li> </ul> </div> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Practical tip</h3> <p class="text-neutral-300">Start with the annoying task you repeat <strong>every week</strong>. That’s where a ready-made skill pays off fastest: you feel the relief right away and gain confidence to adapt the next one.</p> </div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-4 mb-6"> <h4 class="font-semibold text-purple-400 mb-3 text-sm">Key concepts</h4> <div class="grid sm:grid-cols-2 gap-3 text-sm text-neutral-300"> <div class="bg-dark-700/50 rounded-lg p-3">📌 Summarize · organize · list</div> <div class="bg-dark-700/50 rounded-lg p-3">📌 Save time <strong>already</strong></div> <div class="bg-dark-700/50 rounded-lg p-3">📌 Easy-to-measure result</div> <div class="bg-dark-700/50 rounded-lg p-3">📌 Start with the repeated task</div> </div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-arckhé-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Mark as read</span></button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-3-3#topico-3" id="topico-3"> <div class="flex items-start justify-between gap-4 mb-6"> <div class="flex items-center space-x-4"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">3</span> <h2 class="text-2xl font-bold">✍️ Content Skills</h2> </div> <button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-arckhé-doubt-toggle="" title="Flag a question on this topic" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">I have a question</span></button> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m3-3-t3-p1">Content skills help AI <strong class="text-purple-400">create things in your voice</strong>: posts, emails, scripts, captions, descriptions. The secret here isn’t getting AI to write—it already knows how. It’s getting it to write <em>your way</em>, and not in a generic robot voice.</p> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m3-3-t3-p2">That’s why a good content skill always keeps <strong>who you are</strong>, <strong>who you’re talking to</strong> e <strong>how you speak</strong>. With this in place, you can produce at scale without sounding like someone else.</p> <div class="bg-gradient-to-br from-purple-900/30 to-dark-800 rounded-xl border border-purple-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-purple-400 mb-4 flex items-center"><span class="mr-2">🎙️</span> What makes the skill sound like you</h3> <ul class="space-y-2 text-neutral-300"> <li class="flex items-start gap-2"><span class="text-purple-400">•</span><span><strong>Tone:</strong> direct? good-humored? formal? — write that in the skill.</span></li> <li class="flex items-start gap-2"><span class="text-purple-400">•</span><span><strong>Audience:</strong> who’s reading (nontechnical person, technical person, client) changes everything.</span></li> <li class="flex items-start gap-2"><span class="text-purple-400">•</span><span><strong>Examples:</strong> paste 1 or 2 examples of your writing for the AI to copy your style.</span></li> </ul> </div> <figure class="rounded-2xl border border-purple-500/30 bg-dark-900/40 p-4 mb-6"> <svg aria-label="An idea goes into a content skill and comes out as a post, email, and script, all in the same voice." class="w-full h-auto" font-family="Inter, sans-serif" role="img" viewbox="0 0 480 180"> <defs> <filter height="160%" id="m33t3soft" width="160%" x="-30%" y="-30%"><fegaussianblur stddeviation="1.6"></fegaussianblur></filter> <pattern height="20" id="m33t3dots" patternunits="userSpaceOnUse" width="20"><circle cx="2" cy="2" fill="#c084fc" opacity="0.10" r="1"></circle></pattern> </defs> <rect fill="url(#m33t3dots)" height="180" width="480"></rect> <circle cx="58" cy="90" fill="#1f1240" r="22" stroke="#c084fc" stroke-width="2"></circle><text font-size="18" text-anchor="middle" x="58" y="96">💡</text> <text fill="#9ca3af" font-size="11" text-anchor="middle" x="58" y="132">idea</text> <path d="M82 90 L150 90" marker-end="url(#m33t3a)" stroke="#c084fc" stroke-width="2"></path> <g filter="url(#m33t3soft)"><rect fill="#2e1065" height="56" rx="11" stroke="#c084fc" stroke-width="2" width="90" x="155" y="62"></rect></g> <text fill="#e9d5ff" font-size="12" text-anchor="middle" x="200" y="86">✍️ skill</text> <text fill="#c084fc" font-size="9" text-anchor="middle" x="200" y="104">your tone of voice</text> <path d="M245 78 L320 56" marker-end="url(#m33t3b)" stroke="#697B93" stroke-width="2"></path> <path d="M245 90 L320 90" marker-end="url(#m33t3b)" stroke="#697B93" stroke-width="2"></path> <path d="M245 102 L320 124" marker-end="url(#m33t3b)" stroke="#697B93" stroke-width="2"></path> <rect fill="#1f2937" height="30" rx="7" stroke="#697B93" stroke-width="1.5" width="120" x="326" y="40"></rect><text fill="#697B93" font-size="11" text-anchor="middle" x="386" y="60">📱 post</text> <rect fill="#1f2937" height="30" rx="7" stroke="#697B93" stroke-width="1.5" width="120" x="326" y="76"></rect><text fill="#697B93" font-size="11" text-anchor="middle" x="386" y="96">✉️ email</text> <rect fill="#1f2937" height="30" rx="7" stroke="#697B93" stroke-width="1.5" width="120" x="326" y="112"></rect><text fill="#697B93" font-size="11" text-anchor="middle" x="386" y="132">🎬 script</text> <defs> <marker id="m33t3a" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="3"><path d="M0,0 L6,3 L0,6 Z" fill="#c084fc"></path></marker> <marker id="m33t3b" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="3"><path d="M0,0 L6,3 L0,6 Z" fill="#697B93"></path></marker> </defs> </svg> <figcaption class="text-xs text-neutral-500 mt-2 px-1">One idea goes in; several formats come out — all in the same voice, because the skill carries your tone.</figcaption> </figure> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Practical tip</h3> <p class="text-neutral-300">Save a “voice parent skill” with 2 examples of your writing and your writing quirks. Then your post, email, and script skills just point to it. Change the voice in one place—and everything follows.</p> </div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-4 mb-6"> <h4 class="font-semibold text-purple-400 mb-3 text-sm">Key concepts</h4> <div class="grid sm:grid-cols-2 gap-3 text-sm text-neutral-300"> <div class="bg-dark-700/50 rounded-lg p-3">📌 Voice and tone set</div> <div class="bg-dark-700/50 rounded-lg p-3">📌 Who speaks · to whom</div> <div class="bg-dark-700/50 rounded-lg p-3">📌 Examples &gt; instructions</div> <div class="bg-dark-700/50 rounded-lg p-3">📌 Scale without losing your voice</div> </div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-arckhé-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Mark as read</span></button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-3-3#topico-4" id="topico-4"> <div class="flex items-start justify-between gap-4 mb-6"> <div class="flex items-center space-x-4"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">4</span> <h2 class="text-2xl font-bold">🔬 Research and Analysis Skills</h2> </div> <button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-arckhé-doubt-toggle="" title="Flag a question on this topic" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">I have a question</span></button> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m3-3-t4-p1">These skills transform <strong class="text-purple-400">hours of reading in minutes</strong>: research a new topic, compare options side by side, summarize a long document, and pull out only what matters. It’s the category that impresses beginners the most.</p> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m3-3-t4-p2">But there’s one concern: AI can <strong>seem confident and be wrong</strong>. That’s why a good research skill always asks it to <strong>show where each thing came from</strong>. Trust without a source doesn’t count.</p> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6"> <h4 class="font-bold text-purple-400 mb-4">✓ Good research skill</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Asks for the sources behind each claim</span></li> <li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Separate “fact” from “opinion/estimate”</span></li> <li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Delivers a short summary + the details</span></li> <li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Alerts you when it’s unsure</span></li> </ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ Dangerous research skill</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Throws out numbers without saying where they came from</span></li> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Mixes guesswork with facts without saying so</span></li> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Answers confidently even in the dark</span></li> </ul> </div> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Practical tip</h3> <p class="text-neutral-300">End every research skill with a magic line: <strong>"if there isn't a reliable source, say 'I don't know' instead of making something up"</strong>. That one sentence prevents most wrong answers.</p> </div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-4 mb-6"> <h4 class="font-semibold text-purple-400 mb-3 text-sm">Key concepts</h4> <div class="grid sm:grid-cols-2 gap-3 text-sm text-neutral-300"> <div class="bg-dark-700/50 rounded-lg p-3">📌 Research · compare · summarize</div> <div class="bg-dark-700/50 rounded-lg p-3">📌 Always <strong>ask for a source</strong></div> <div class="bg-dark-700/50 rounded-lg p-3">📌 Fact ≠ guesswork</div> <div class="bg-dark-700/50 rounded-lg p-3">📌 "I don't know" &gt; make it up</div> </div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-arckhé-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Mark as read</span></button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-3-3#topico-5" id="topico-5"> <div class="flex items-start justify-between gap-4 mb-6"> <div class="flex items-center space-x-4"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">5</span> <h2 class="text-2xl font-bold">🪡 Adapt a ready-made skill</h2> </div> <button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-arckhé-doubt-toggle="" title="Flag a question on this topic" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">I have a question</span></button> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m3-3-t5-p1">Here’s the trick: <strong class="text-purple-400">you almost never create a skill from scratch</strong>. You take a similar one and swap out the pieces. A well-made skill already comes with marked blanks—the <strong>&lt;snippets between arrows&gt;</strong> — for you to fill in with your reality.</p> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m3-3-t5-p2">Adapting means replacing the <strong>name</strong>, the <strong>rules</strong> e o <strong>tone</strong>. Below is a real skill — “Summarize meeting” — ready to copy, paste into Claude or ChatGPT, and use today. Change only the parts between &lt; &gt;.</p> <div class="space-y-5 mb-6"> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">1</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1">📥 Grab a Similar Skill</h4><p class="text-neutral-300 text-sm">Choose the one that comes closest to what you want — not the perfect one.</p></div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">2</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"><h4 class="font-semibold mb-1">🪡 Replace the &lt;sections&gt;</h4><p class="text-neutral-300 text-sm">Fill in the blanks with your name, your audience, and your rules.</p></div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center"><span class="text-purple-400 font-bold">3</span></div> <div class="flex-1 bg-gradient-to-br from-purple-900/30 to-dark-800 rounded-xl p-5 border border-purple-500/30"><h4 class="font-semibold mb-1 text-purple-400">✅ Test and adjust</h4><p class="text-neutral-300 text-sm">Run it once, see what went wrong, and fix the skill text.</p></div> </div> </div> <div class="bg-dark-800 border border-purple-500/30 rounded-xl p-6 mb-6"> <h3 class="text-lg font-semibold text-purple-400 mb-2 flex items-center"><span class="mr-2">🧪</span> Ready-made skill: "Summarize a meeting" (copy and use)</h3> <p class="text-neutral-300 text-sm mb-2"><strong>Goal:</strong> turn messy meeting notes into a clear summary with decisions and tasks. Paste it into Claude or ChatGPT and replace the parts between &lt; &gt;.</p> <pre class="bg-dark-900 border border-dark-600 rounded-lg p-4 overflow-x-auto text-sm font-mono text-neutral-200 whitespace-pre-wrap">Você é meu assistente de reuniões.
 
-Vou colar minhas anotações da reuniêo sobre &lt;assunto da reuniêo&gt;.
-Os participantes foram &lt;nomes, ex: eu, Joêo e a Ana&gt;.
+Vou colar minhas anotações da reunião sobre &lt;assunto da reunião&gt;.
+Os participantes foram &lt;nomes, ex: eu, João e a Ana&gt;.
 
 Me devolva, nesta ordem:
 1. RESUMO em até 3 frases.
@@ -495,89 +93,10 @@ Me devolva, nesta ordem:
 
 Regras:
 - Use linguagem simples, no tom &lt;formal ou informal&gt;.
-- Se algo nêo ficou claro nas notas, marque com "⚠️ confirmar".
-- Nêo invente decisêo que nêo está nas notas.
+- Se algo não ficou claro nas notas, marque com "⚠️ confirmar".
+- Não invente decisão que não está nas notas.
 
-Minhas notas: &lt;cole aqui suas anotações&gt;</pre>
-<p class="text-neutral-400 text-sm mt-3"><strong>How to verify it worked:</strong> the answer must have the 4 sections in order, each task with an owner, and a "⚠️ confirm" whenever the note was vague—without inventing decisions.</p>
-</div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-4 mb-6">
-<h4 class="font-semibold text-purple-400 mb-3 text-sm">Key concepts</h4>
-<div class="grid sm:grid-cols-2 gap-3 text-sm text-neutral-300">
-<div class="bg-dark-700/50 rounded-lg p-3">📌 Adapt &gt; build from scratch</div>
-<div class="bg-dark-700/50 rounded-lg p-3">📌 &lt;snippets&gt; = your gaps</div>
-<div class="bg-dark-700/50 rounded-lg p-3">📌 Change the name · rule · tone</div>
-<div class="bg-dark-700/50 rounded-lg p-3">📌 Test, review, adjust</div>
-</div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Mark as read</span></button>
-</div>
-</section>
-<!-- TOPICO 6 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-3#topico-6" id="topico-6">
-<div class="flex items-start justify-between gap-4 mb-6">
-<div class="flex items-center space-x-4">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">6</span>
-<h2 class="text-2xl font-bold">🧭 Where to find more skills</h2>
-</div>
-<button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Flag a question on this topic" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">I have a question</span></button>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-3-t6-p1">The good news to wrap up: you <strong class="text-purple-400">never runs out of raw material</strong>. Ready-made skills are everywhere—you just need to know where to look. And the more you collect, the richer your shelf becomes.</p>
-<div class="space-y-3 mb-6">
-<div class="flex items-start gap-3 bg-dark-800 border border-dark-600 rounded-lg p-4"><span class="text-purple-400 text-xl">👥</span><div><strong class="text-purple-400">Communities:</strong> <span class="text-neutral-300 text-sm">AI groups share skills all the time—copy the ones that work for you.</span></div></div>
-<div class="flex items-start gap-3 bg-dark-800 border border-dark-600 rounded-lg p-4"><span class="text-purple-400 text-xl">📦</span><div><strong class="text-purple-400">Repositories:</strong> <span class="text-neutral-300 text-sm">open collections on the internet with hundreds of skills organized by topic.</span></div></div>
-<div class="flex items-start gap-3 bg-dark-800 border border-dark-600 rounded-lg p-4"><span class="text-purple-400 text-xl">🎓</span><div><strong class="text-purple-400">ARCKHÉ courses:</strong> <span class="text-neutral-300 text-sm">each course already provides tested, ready-to-use skills — a gold mine for your Jarvis.</span></div></div>
-<div class="flex items-start gap-3 bg-dark-800 border border-dark-600 rounded-lg p-4"><span class="text-purple-400 text-xl">🧰</span><div><strong class="text-purple-400">You do it yourself:</strong> <span class="text-neutral-300 text-sm">every time you adapt a skill, save it—your shelf grows on its own.</span></div></div>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">🎯</span> The habit that makes a difference</h3>
-<p class="text-neutral-300">Whenever you find a good skill, <strong>save it before you need it</strong>. A full shelf is what separates people who struggle with AI every time from those who just grab a recipe and get on with life.</p>
-</div>
-<!-- CHECAGEM LEVE -->
-<div class="ARCKHÉ-check mt-8 bg-dark-800 border border-dark-600 rounded-xl p-6" data-ARCKHÉ-check="modulo-3-3#q1">
-<p class="font-medium mb-4">✋ Before you continue — what's the best way to use the skills library?</p>
-<div class="ARCKHÉ-check-options space-y-2">
-<button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-check-option="0" type="button">A) Write every skill from scratch so it’s perfect.</button>
-<button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-check-option="1" type="button">B) Find a similar ready-made skill and adapt the relevant sections to your use case.</button>
-<button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-check-option="2" type="button">C) Memorize all the skills before using any of them.</button>
-</div>
-<div aria-live="polite" class="mt-4 text-sm" data-ARCKHÉ-check-feedback="" role="status"></div>
-</div>
-<div class="flex justify-start mt-8">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Mark as read</span></button>
-</div>
-</section>
-<!-- RESUMO -->
-<section class="mb-12">
-<div class="bg-gradient-to-br from-purple-900/40 via-dark-800 to-dark-800 rounded-xl border border-purple-500/30 p-8">
-<h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">🎓</span> Module summary</h2>
-<div class="space-y-4 mb-8">
-<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">A skill is a written recipe</strong><span class="text-neutral-400"> — and the library is the cookbook you can reuse.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Three useful families</strong><span class="text-neutral-400"> — productivity, content, and research/analysis.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Adapt &gt; create from scratch</strong><span class="text-neutral-400"> — replace the &lt;snippets&gt;, test, and adjust.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Skills are everywhere</strong><span class="text-neutral-400"> — ARCKHÉ communities, repositories, and courses.</span></div></div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-4 mb-8">
-<h3 class="font-semibold text-purple-400 mb-2">Next module:</h3>
-<p class="text-neutral-300">3.4 — 🧱 Ready-made agents and workflows: templates for agents and multi-step flows for you to adapt.</p>
-</div>
-<div class="flex flex-col sm:flex-row gap-4">
-<a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="index.html">← Back to the Track</a>
-<a class="flex-1 text-center px-6 py-3 bg-purple-600 text-white rounded-lg font-semibold hover:bg-purple-500 transition-colors" href="modulo-3-4.html">Next: 3.4 Ready-made agents and workflows →</a>
-</div>
-</div>
-</section>
-</main>
-</div>
-</div>
-<footer class="border-t border-dark-600 py-8 mt-8">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-<p>🎼 The World After Claude · Module 3.3 — <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">ARCKHÉ AI</a> · 2026</p>
-</div>
-</footer>
-<script>
-    function toggleTopic(button){
+Minhas notas: &lt;cole aqui suas anotações&gt;</pre> <p class="text-neutral-400 text-sm mt-3"><strong>How to verify it worked:</strong> the answer must have the 4 sections in order, each task with an owner, and a "⚠️ confirm" whenever the note was vague—without inventing decisions.</p> </div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-4 mb-6"> <h4 class="font-semibold text-purple-400 mb-3 text-sm">Key concepts</h4> <div class="grid sm:grid-cols-2 gap-3 text-sm text-neutral-300"> <div class="bg-dark-700/50 rounded-lg p-3">📌 Adapt &gt; build from scratch</div> <div class="bg-dark-700/50 rounded-lg p-3">📌 &lt;snippets&gt; = your gaps</div> <div class="bg-dark-700/50 rounded-lg p-3">📌 Change the name · rule · tone</div> <div class="bg-dark-700/50 rounded-lg p-3">📌 Test, review, adjust</div> </div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-arckhé-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Mark as read</span></button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-3-3#topico-6" id="topico-6"> <div class="flex items-start justify-between gap-4 mb-6"> <div class="flex items-center space-x-4"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">6</span> <h2 class="text-2xl font-bold">🧭 Where to find more skills</h2> </div> <button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-arckhé-doubt-toggle="" title="Flag a question on this topic" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">I have a question</span></button> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m3-3-t6-p1">The good news to wrap up: you <strong class="text-purple-400">never runs out of raw material</strong>. Ready-made skills are everywhere—you just need to know where to look. And the more you collect, the richer your shelf becomes.</p> <div class="space-y-3 mb-6"> <div class="flex items-start gap-3 bg-dark-800 border border-dark-600 rounded-lg p-4"><span class="text-purple-400 text-xl">👥</span><div><strong class="text-purple-400">Communities:</strong> <span class="text-neutral-300 text-sm">AI groups share skills all the time—copy the ones that work for you.</span></div></div> <div class="flex items-start gap-3 bg-dark-800 border border-dark-600 rounded-lg p-4"><span class="text-purple-400 text-xl">📦</span><div><strong class="text-purple-400">Repositories:</strong> <span class="text-neutral-300 text-sm">open collections on the internet with hundreds of skills organized by topic.</span></div></div> <div class="flex items-start gap-3 bg-dark-800 border border-dark-600 rounded-lg p-4"><span class="text-purple-400 text-xl">🎓</span><div><strong class="text-purple-400">ARCKHÉ courses:</strong> <span class="text-neutral-300 text-sm">each course already provides tested, ready-to-use skills — a gold mine for your Jarvis.</span></div></div> <div class="flex items-start gap-3 bg-dark-800 border border-dark-600 rounded-lg p-4"><span class="text-purple-400 text-xl">🧰</span><div><strong class="text-purple-400">You do it yourself:</strong> <span class="text-neutral-300 text-sm">every time you adapt a skill, save it—your shelf grows on its own.</span></div></div> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">🎯</span> The habit that makes a difference</h3> <p class="text-neutral-300">Whenever you find a good skill, <strong>save it before you need it</strong>. A full shelf is what separates people who struggle with AI every time from those who just grab a recipe and get on with life.</p> </div> <div class="ARCKHÉ-check mt-8 bg-dark-800 border border-dark-600 rounded-xl p-6" data-arckhé-check="modulo-3-3#q1"> <p class="font-medium mb-4">✋ Before you continue — what's the best way to use the skills library?</p> <div class="ARCKHÉ-check-options space-y-2"> <button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-arckhé-check-option="0" type="button">A) Write every skill from scratch so it’s perfect.</button> <button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-arckhé-check-option="1" type="button">B) Find a similar ready-made skill and adapt the relevant sections to your use case.</button> <button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-arckhé-check-option="2" type="button">C) Memorize all the skills before using any of them.</button> </div> <div aria-live="polite" class="mt-4 text-sm" data-arckhé-check-feedback="" role="status"></div> </div> <div class="flex justify-start mt-8"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-arckhé-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Mark as read</span></button> </div> </section> <section class="mb-12"> <div class="bg-gradient-to-br from-purple-900/40 via-dark-800 to-dark-800 rounded-xl border border-purple-500/30 p-8"> <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">🎓</span> Module summary</h2> <div class="space-y-4 mb-8"> <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">A skill is a written recipe</strong><span class="text-neutral-400"> — and the library is the cookbook you can reuse.</span></div></div> <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Three useful families</strong><span class="text-neutral-400"> — productivity, content, and research/analysis.</span></div></div> <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Adapt &gt; create from scratch</strong><span class="text-neutral-400"> — replace the &lt;snippets&gt;, test, and adjust.</span></div></div> <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Skills are everywhere</strong><span class="text-neutral-400"> — ARCKHÉ communities, repositories, and courses.</span></div></div> </div> <div class="bg-dark-800/50 rounded-lg p-4 mb-8"> <h3 class="font-semibold text-purple-400 mb-2">Next module:</h3> <p class="text-neutral-300">3.4 — 🧱 Ready-made agents and workflows: templates for agents and multi-step flows for you to adapt.</p> </div> <div class="flex flex-col sm:flex-row gap-4"> <a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="index.html">← Back to the Track</a> <a class="flex-1 text-center px-6 py-3 bg-purple-600 text-white rounded-lg font-semibold hover:bg-purple-500 transition-colors" href="modulo-3-4.html">Next: 3.4 Ready-made agents and workflows →</a> </div> </div> </section> </main> </div> </div> <footer class="border-t border-dark-600 py-8 mt-8"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"> <p>🎼 The World After Claude · Module 3.3 — <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">Arckhé</a> · 2026</p> </div> </footer> <script> function toggleTopic(button){
       var topicItem=button.closest('.topic-item');
       var explanation=topicItem.querySelector('.topic-explanation');
       var moduleCard=button.closest('.bg-dark-800')||document;
@@ -604,23 +123,16 @@ Minhas notas: &lt;cole aqui suas anotações&gt;</pre>
     })();
     function openModal(id){ var m=document.getElementById(id); if(m){ m.classList.remove('hidden'); document.body.style.overflow='hidden'; } }
     function closeModal(){ document.querySelectorAll('.modal').forEach(function(m){ m.classList.add('hidden'); }); document.body.style.overflow='auto'; }
-    document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeModal(); });
-  </script>
-<script src="../../../assets/learn.js"></script>
-<script>
-    if(window.ARCKHÉ&&typeof window.ARCKHÉ.init==='function'){ window.ARCKHÉ.init(); }
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeModal(); }); </script> <script src="../../../assets/learn.js"></script> <script> if(window.ARCKHÉ&&typeof window.ARCKHÉ.init==='function'){ window.ARCKHÉ.init(); }
     window.addEventListener('DOMContentLoaded', function () {
       if (window.ARCKHÉ && ARCKHÉ.registerCheck) {
         ARCKHÉ.registerCheck('modulo-3-3#q1', {
           answer: 1,
           explain: {
-            0: 'Nêo — criar do zero é justamente o que você quer evitar. A graça da biblioteca é reaproveitar.',
+            0: 'Não — criar do zero é justamente o que você quer evitar. A graça da biblioteca é reaproveitar.',
             1: 'Isso! Pega a skill pronta mais parecida, troca os trechos entre < > pro seu caso, testa e ajusta.',
-            2: 'Nêo — você nêo precisa decorar nada. As skills ficam guardadas na prateleira; é só puxar quando precisar.'
+            2: 'Não — você não precisa decorar nada. As skills ficam guardadas na prateleira; é só puxar quando precisar.'
           }
         });
       }
-    });
-  </script>
-</body>
-</html>
+    }); </script> </body> </html> 

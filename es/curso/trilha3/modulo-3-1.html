@@ -1,14 +1,35 @@
-<!DOCTYPE html>
-
-<html class="dark" lang="es">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="mundo-apos-claude" name="ARCKHÉ-course"/>
-<title>3.1 Arquitectura de un Jarvis | El Mundo Después de Claude</title>
-<script>
-  (function () {
+<!DOCTYPE html> <html class="dark" lang="es"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta content="width=device-width,initial-scale=1" name="viewport"> <meta content="mundo-apos-claude" name="ARCKHÉ-course"> <title>3.1 Arquitectura de un Jarvis | El Mundo Después de Claude</title> <script> (function () {
     try {
       var html = document.documentElement;
       var DEF = { theme: 'ARCKHÉ-dark', font: 'inter', fontScale: 100, lineWidth: 68, leading: 1.7, accent: 'purple' };
@@ -33,98 +54,7 @@
       var ACC={emerald:[152,76,45],blue:[217,91,60],purple:[258,90,66],amber:[38,92,50],teal:[174,72,41],rose:[350,89,60]};
       var a=ACC[p.accent]||ACC.purple; s.setProperty('--accent-h',a[0]+''); s.setProperty('--accent-s',a[1]+'%'); s.setProperty('--accent-l',a[2]+'%'); s.setProperty('--accent','hsl('+a[0]+' '+a[1]+'% '+a[2]+'%)');
     } catch (err) { try { document.documentElement.classList.add('dark'); document.documentElement.style.colorScheme='dark'; } catch(e){} }
-  })();
-  </script>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-    tailwind.config = { darkMode:'class', theme:{ extend:{ colors:{ primary:'#6C67BD', dark:{900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563'} } } } }
-  </script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<style>
-    body { font-family: 'Inter', sans-serif; }
-    .dark body { background-color: #111827; }
-    .topic-explanation { display: none; }
-    .topic-explanation.active { display: block; }
-    [id] { scroll-margin-top: 5rem; }
-
-    html:not(.dark) body { background-color: #f8fafc; }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
-    html:not(.dark) .text-neutral-100 { color: #111827; }
-    html:not(.dark) .text-neutral-300 { color: #4b5563; }
-    html:not(.dark) .text-neutral-400 { color: #6b7280; }
-    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-
-    /* acento purple (T3) */
-    html:not(.dark) .text-purple-400 { color: #7c3aed; }
-    html:not(.dark) .bg-purple-500\/20 { background-color: rgba(124,58,237,0.12); }
-    html:not(.dark) .bg-purple-500\/10 { background-color: rgba(124,58,237,0.08); }
-    html:not(.dark) .border-purple-500\/30 { border-color: rgba(124,58,237,0.25); }
-    html:not(.dark) .hover\:bg-purple-500\/30:hover { background-color: rgba(124,58,237,0.18); }
-    html:not(.dark) .hover\:text-purple-400:hover { color: #7c3aed; }
-    html:not(.dark) .group:hover .group-hover\:text-purple-400 { color: #7c3aed; }
-    /* nav: emerald/blue */
-    html:not(.dark) .text-emerald-400 { color: #059669; }
-    html:not(.dark) .hover\:text-emerald-400:hover { color: #059669; }
-    html:not(.dark) .bg-emerald-500\/10 { background-color: rgba(5,150,105,0.08); }
-    html:not(.dark) .text-blue-400 { color: #2563eb; }
-    html:not(.dark) .hover\:text-blue-400:hover { color: #2563eb; }
-    html:not(.dark) .bg-blue-500\/10 { background-color: rgba(37,99,235,0.08); }
-    html:not(.dark) .border-blue-500\/30 { border-color: rgba(37,99,235,0.25); }
-    html:not(.dark) .bg-blue-900\/20 { background-color: rgba(37,99,235,0.08); }
-
-    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-    html:not(.dark) .text-primary { color: #6C67BD; }
-    html:not(.dark) .bg-primary\/10 { background-color: rgba(161,98,7,0.08); }
-    html:not(.dark) .border-primary\/30 { border-color: rgba(161,98,7,0.25); }
-    html:not(.dark) .text-sky-400 { color: #697B93; }
-    html:not(.dark) .text-yellow-400 { color: #6C67BD; }
-    html:not(.dark) .hover\:text-sky-300:hover { color: #697B93; }
-    html:not(.dark) .hover\:text-yellow-300:hover { color: #6C67BD; }
-    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255,255,255,0.95); }
-    html:not(.dark) .text-red-400 { color: #b91c1c; }
-    html:not(.dark) .bg-red-900\/20 { background-color: rgba(185,28,28,0.08); }
-    html:not(.dark) .border-red-500\/30 { border-color: rgba(185,28,28,0.25); }
-
-    .dark .border-dark-600 { border-color: #374151; }
-    .dark .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #374151; }
-    html:not(.dark) svg[role="img"] { filter: saturate(0.82) brightness(0.96); }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-<link href="../../../assets/learn.css" rel="stylesheet"/>
-<script data-ARCKHÉ-manifest="" type="application/json">
-  {
+  })(); </script> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = { darkMode:'class', theme:{ extend:{ colors:{ primary:'#6C67BD', dark:{900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563'} } } } } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Atkinson+Hyperlegible&amp;display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}.topic-explanation{display:none}.topic-explanation.active{display:block}[id]{scroll-margin-top:5rem}html:not(.dark) body{background-color:#f8fafc}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .bg-dark-600{background-color:#e5e7eb}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}html:not(.dark) .text-purple-400{color:#7c3aed}html:not(.dark) .bg-purple-500\/20{background-color:rgba(124,58,237,.12)}html:not(.dark) .bg-purple-500\/10{background-color:rgba(124,58,237,.08)}html:not(.dark) .border-purple-500\/30{border-color:rgba(124,58,237,.25)}html:not(.dark) .hover\:bg-purple-500\/30:hover{background-color:rgba(124,58,237,.18)}html:not(.dark) .hover\:text-purple-400:hover{color:#7c3aed}html:not(.dark) .group:hover .group-hover\:text-purple-400{color:#7c3aed}html:not(.dark) .text-emerald-400{color:#059669}html:not(.dark) .hover\:text-emerald-400:hover{color:#059669}html:not(.dark) .bg-emerald-500\/10{background-color:rgba(5,150,105,.08)}html:not(.dark) .text-blue-400{color:#2563eb}html:not(.dark) .hover\:text-blue-400:hover{color:#2563eb}html:not(.dark) .bg-blue-500\/10{background-color:rgba(37,99,235,.08)}html:not(.dark) .border-blue-500\/30{border-color:rgba(37,99,235,.25)}html:not(.dark) .bg-blue-900\/20{background-color:rgba(37,99,235,.08)}html:not(.dark) [class*=bg-gradient-to]{background-image:none!important}html:not(.dark) .text-primary{color:#6c67bd}html:not(.dark) .bg-primary\/10{background-color:rgba(161,98,7,.08)}html:not(.dark) .border-primary\/30{border-color:rgba(161,98,7,.25)}html:not(.dark) .text-sky-400{color:#697b93}html:not(.dark) .text-yellow-400{color:#6c67bd}html:not(.dark) .hover\:text-sky-300:hover{color:#697b93}html:not(.dark) .hover\:text-yellow-300:hover{color:#6c67bd}html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}html:not(.dark) .text-red-400{color:#b91c1c}html:not(.dark) .bg-red-900\/20{background-color:rgba(185,28,28,.08)}html:not(.dark) .border-red-500\/30{border-color:rgba(185,28,28,.25)}.dark .border-dark-600{border-color:#374151}.dark .divide-dark-600>:not([hidden])~:not([hidden]){border-color:#374151}html:not(.dark) svg[role=img]{filter:saturate(.82) brightness(.96)}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <link href="../../../assets/learn.css" rel="stylesheet"> <script data-arckhé-manifest="" type="application/json"> {
     "course": "mundo-apos-claude",
     "tracks": [
       { "n": "1", "title": "Fundamentos", "modules": [
@@ -150,387 +80,7 @@
         { "id": "3-6", "title": "Seu Jarvis ao vivo", "topics": 6, "href": "curso/trilha3/modulo-3-6.html" }
       ]}
     ]
-  }
-  </script>
-<link href="https://linnoff88-dev.github.io/arckhe-mundo-apos-claude/arckhe-/curso/trilha3/modulo-3-1.html" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-mundo-apos-claude/arckhe-/en/curso/trilha3/modulo-3-1.html" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-mundo-apos-claude/arckhe-/es/curso/trilha3/modulo-3-1.html" hreflang="es" rel="alternate"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha3/modulo-3-1.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">PT</a><a href="../../../en/curso/trilha3/modulo-3-1.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="modulo-3-1.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">ES</a></div>
-<a class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:top-2 focus:left-2 focus:px-4 focus:py-2 focus:bg-purple-600 focus:text-white focus:rounded-lg" href="#conteudo">Saltar al contenido</a>
-<!-- NAV -->
-<nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex justify-between items-center h-14">
-<div class="flex items-center space-x-4">
-<a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html">
-<span class="text-2xl">🎼</span><span class="font-bold text-lg hidden sm:inline">El mundo después de Claude</span>
-</a>
-<span class="text-neutral-600">|</span>
-<a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">ARCKHÉ AI</a>
-</div>
-<div class="flex items-center space-x-1 sm:space-x-2">
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1/index.html"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2/index.html"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Práctica</span></a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-purple-400 bg-purple-500/10" href="index.html"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Jarvis</span></a>
-<button class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors text-sm ml-1" data-ARCKHÉ-journey-open="" type="button"><span aria-hidden="true">◷</span><span>Mi recorrido</span><span class="hidden" data-ARCKHÉ-journey-badge=""></span></button>
-<button aria-label="Alternar tema claro/oscuro" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-1" id="theme-toggle">
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg>
-</button>
-</div>
-</div>
-</div>
-</nav>
-<!-- BREADCRUMB -->
-<nav aria-label="Ruta de navegación" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-<div class="flex items-center space-x-2 text-sm text-neutral-400">
-<a class="hover:text-purple-400" href="../../index.html">Inicio</a><span>/</span>
-<a class="hover:text-purple-400" href="index.html">Ruta 3</a><span>/</span>
-<span class="text-purple-400">Módulo 3.1</span>
-</div>
-</nav>
-<!-- HEADER -->
-<header class="bg-gradient-to-br from-purple-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<span class="inline-block px-3 py-1 bg-purple-500/20 text-purple-400 text-xs font-semibold rounded-full mb-4">MÓDULO 3.1</span>
-<h1 class="text-3xl sm:text-4xl font-bold mb-4">🏛️ Arquitectura de un Jarvis</h1>
-<p class="text-lg text-neutral-400 max-w-3xl">Antes de configurar tu asistente personal, conviene entender <strong class="text-purple-400">de qué está hecho</strong>. Aquí ves las cuatro piezas de un Jarvis, cómo se comunican, dónde vive y cómo diseñar su plan, todo en lenguaje sencillo y sin código.</p>
-<div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl">
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">6</div><div class="text-xs text-neutral-400">Temas</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">~55</div><div class="text-xs text-neutral-400">Minutos</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">Avanzado</div><div class="text-xs text-neutral-400">Nivel</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">Teoría</div><div class="text-xs text-neutral-400">Tipo</div></div>
-</div>
-<div class="mt-6 max-w-md">
-<div class="flex items-center justify-between mb-1.5"><span class="text-sm text-neutral-400">Progreso de este módulo</span><span class="text-sm font-bold text-purple-400"><span class="ARCKHÉ-meter-pct">0%</span></span></div>
-<div aria-label="Progreso del módulo 3.1" aria-valuemax="100" aria-valuemin="0" class="ARCKHÉ-meter h-2 rounded-full bg-dark-600 overflow-hidden" data-ARCKHÉ-meter="modulo:3-1" role="progressbar"><div class="h-full bg-purple-500 rounded-full transition-all" data-ARCKHÉ-meter-fill="" style="width:0%"></div></div>
-<p class="text-xs text-neutral-500 mt-1.5"><span class="ARCKHÉ-meter-count">0 de 6</span> secciones leídas</p>
-</div>
-</div>
-</header>
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-<div class="grid lg:grid-cols-[220px_1fr] gap-10">
-<!-- TOC -->
-<nav aria-label="Índice del módulo" class="hidden lg:block sticky top-24 self-start" data-ARCKHÉ-toc="">
-<p class="text-sm text-neutral-400 mb-3">Sección <span class="ARCKHÉ-toc-pos">1</span> de <span class="ARCKHÉ-toc-total">6</span></p>
-<ul class="space-y-1.5 text-sm">
-<li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-1">1. Qué es un Jarvis</a></li>
-<li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-2">2. Las 4 piezas</a></li>
-<li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-3">3. Cómo se comunican las piezas</a></li>
-<li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-4">4. Local vs. nube</a></li>
-<li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-5">5. Privacidad y control</a></li>
-<li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-6">6. El plan de tu Jarvis</a></li>
-</ul>
-</nav>
-<main class="min-w-0 ARCKHÉ-prose" id="conteudo">
-<!-- "Novo aqui?" -->
-<div class="bg-primary/10 border border-primary/30 rounded-2xl p-6 mb-12">
-<h2 class="text-lg font-semibold text-primary mb-2 flex items-center"><span class="mr-2">💡</span> ¿Eres nuevo aquí? ¿Qué es un "Jarvis"?</h2>
-<p class="text-neutral-300 text-sm mb-3"><strong class="text-primary">Jarvis</strong> es el apodo cariñoso para un <strong>asistente personal de IA</strong> — inspirado en el asistente de Iron Man. Es una IA que te conoce, recuerda tus cosas y <em>ejecuta tareas por ti</em>, en lugar de solo responder preguntas aisladas.</p>
-<ul class="space-y-2 text-neutral-300 text-sm">
-<li><strong class="text-primary">Personal</strong> — es tuyo; conoce tu contexto, tus archivos y tu manera de hacer las cosas.</li>
-<li><strong class="text-primary">Persistente</strong> — no lo olvida todo en cada conversación; tiene memoria.</li>
-<li><strong class="text-primary">Activo</strong> — hace cosas (envía correos, organiza archivos, busca datos), no solo habla.</li>
-</ul>
-</div>
-<!-- TOPICO 1 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-1#topico-1" id="topico-1">
-<div class="flex items-start justify-between gap-4 mb-6">
-<div class="flex items-center space-x-4">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">1</span>
-<h2 class="text-2xl font-bold">🤖 Qué es un Jarvis</h2>
-</div>
-<button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">Tengo una duda</span></button>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-1-t1-p1">Ya sabes usar la IA para hacer tareas (fue la Ruta 2). Un <strong class="text-purple-400">Jarvis</strong> es el siguiente paso: en vez de abrir el chat cada vez y volver a explicarlo todo, preparas <strong>un asistente que ya te conoce</strong> y queda atento. Se configura una vez y se usa todos los días.</p>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-1-t1-p2">La diferencia entre «usar la IA» y «tener un Jarvis» es la misma que hay entre <strong>llamar a un taxi</strong> e <strong>tener un chofer privado</strong>. El taxi lleva a cualquiera y se olvida de ti. El conductor conoce tus direcciones, tus horarios y tu forma de ser: está listo antes de que se lo pidas.</p>
-<div class="bg-gradient-to-br from-purple-900/30 to-dark-800 rounded-xl border border-purple-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-purple-400 mb-4 flex items-center"><span class="mr-2">🔑</span> La idea central</h3>
-<p class="text-neutral-300 mb-3">Tres cosas distinguen a un Jarvis de un chat común:</p>
-<ul class="space-y-2 text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">•</span><span><strong>Te conoce:</strong> tiene guardado tu contexto; no empieza desde cero.</span></li>
-<li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">•</span><span><strong>Recuerda:</strong> lo que dijiste ayer sigue vigente hoy.</span></li>
-<li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">•</span><span><strong>Ejecuta:</strong> tiene manos: abre archivos, envía mensajes, busca datos.</span></li>
-</ul>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6">
-<h4 class="font-bold text-purple-400 mb-4">✓ Es un Jarvis</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Sabe quién eres sin que tengas que explicarlo</span></li>
-<li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Recuerda conversaciones y decisiones anteriores</span></li>
-<li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Hace tareas reales en tu lugar</span></li>
-<li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Listo para usar en cualquier momento</span></li>
-</ul>
-</div>
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">✗ NO es un Jarvis</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Un chat que lo olvida todo al cerrarlo</span></li>
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Donde siempre vuelves a explicar tu contexto</span></li>
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Que solo responde con texto y no hace nada</span></li>
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Un robot de ficción que piensa por sí solo</span></li>
-</ul>
-</div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Marcar como leído</span>
-</button>
-</div>
-</section>
-<!-- TOPICO 2 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-1#topico-2" id="topico-2">
-<div class="flex items-start justify-between gap-4 mb-6">
-<div class="flex items-center space-x-4">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">2</span>
-<h2 class="text-2xl font-bold">🧩 Las 4 piezas: cerebro, memoria, skills y activadores</h2>
-</div>
-<button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">Tengo una duda</span></button>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-1-t2-p1">Por sofisticado que parezca, todo Jarvis se reduce a <strong class="text-purple-400">cuatro piezas</strong>. Al conocerlas, cualquier asistente —simple o avanzado— deja de ser magia y se convierte en un conjunto que entiendes y puedes armar.</p>
-<!-- SVG: nucleo central com as 4 pecas ao redor (obrigatorio) -->
-<figure class="rounded-2xl border border-purple-500/30 bg-dark-900/40 p-4 mb-6">
-<svg aria-label="Un núcleo central de Jarvis rodeado por cuatro piezas: cerebro, memoria, skills y activadores, conectadas al centro por líneas de luz." class="w-full h-auto" font-family="Inter, sans-serif" role="img" viewbox="0 0 480 300">
-<defs>
-<radialgradient cx="50%" cy="50%" id="m31glow" r="50%"><stop offset="0%" stop-color="#c084fc" stop-opacity="0.55"></stop><stop offset="100%" stop-color="#c084fc" stop-opacity="0"></stop></radialgradient>
-<filter height="160%" id="m31soft" width="160%" x="-30%" y="-30%"><fegaussianblur stddeviation="1.8"></fegaussianblur></filter>
-<pattern height="20" id="m31dots" patternunits="userSpaceOnUse" width="20"><circle cx="2" cy="2" fill="#c084fc" opacity="0.12" r="1"></circle></pattern>
-</defs>
-<rect fill="url(#m31dots)" height="300" width="480"></rect>
-<line opacity="0.55" stroke="#697B93" stroke-width="2" x1="240" x2="110" y1="150" y2="70"></line>
-<line opacity="0.55" stroke="#697B93" stroke-width="2" x1="240" x2="370" y1="150" y2="70"></line>
-<line opacity="0.55" stroke="#697B93" stroke-width="2" x1="240" x2="110" y1="150" y2="230"></line>
-<line opacity="0.55" stroke="#697B93" stroke-width="2" x1="240" x2="370" y1="150" y2="230"></line>
-<g filter="url(#m31soft)"><circle cx="240" cy="150" fill="url(#m31glow)" r="46"></circle></g>
-<circle cx="240" cy="150" fill="#2e1065" r="30" stroke="#c084fc" stroke-width="2"></circle><text font-size="22" text-anchor="middle" x="240" y="156">🤖</text>
-<text fill="#c084fc" font-size="11" font-weight="600" text-anchor="middle" x="240" y="200">tu Jarvis</text>
-<rect fill="#1f1240" height="40" rx="9" stroke="#c084fc" stroke-width="2" width="72" x="74" y="48"></rect><text fill="#e9d5ff" font-size="11" text-anchor="middle" x="110" y="73">🧠 cerebro</text>
-<rect fill="#1f1240" height="40" rx="9" stroke="#c084fc" stroke-width="2" width="72" x="334" y="48"></rect><text fill="#e9d5ff" font-size="11" text-anchor="middle" x="370" y="73">💾 memoria</text>
-<rect fill="#1f1240" height="40" rx="9" stroke="#c084fc" stroke-width="2" width="72" x="74" y="212"></rect><text fill="#e9d5ff" font-size="11" text-anchor="middle" x="110" y="237">🧰 skills</text>
-<rect fill="#1f1240" height="40" rx="9" stroke="#c084fc" stroke-width="2" width="72" x="334" y="212"></rect><text fill="#e9d5ff" font-size="11" text-anchor="middle" x="370" y="237">⚡ activadores</text>
-</svg>
-<figcaption class="text-xs text-neutral-500 mt-2 px-1">En el centro, el asistente; a su alrededor, las cuatro piezas que lo forman. Cada línea es un camino de información que conecta la pieza con el núcleo.</figcaption>
-</figure>
-<div class="space-y-4 mb-6">
-<div class="bg-dark-800 border border-dark-600 rounded-xl p-5"><h4 class="font-semibold text-purple-400 mb-1">🧠 Cerebro — la IA que piensa</h4><p class="text-neutral-300 text-sm">Es el motor de razonamiento (Claude, por ejemplo). Recibe la solicitud, decide qué hacer y usa las otras piezas. Sin él, no pasa nada.</p></div>
-<div class="bg-dark-800 border border-dark-600 rounded-xl p-5"><h4 class="font-semibold text-purple-400 mb-1">💾 Memoria: qué recuerda</h4><p class="text-neutral-300 text-sm">Dónde está lo que importa: tus datos, tus preferencias, decisiones pasadas. Es lo que hace que Jarvis «te conozca» en vez de empezar desde cero cada vez.</p></div>
-<div class="bg-dark-800 border border-dark-600 rounded-xl p-5"><h4 class="font-semibold text-purple-400 mb-1">🧰 Skills — lo que sabe hacer</h4><p class="text-neutral-300 text-sm">Las habilidades concretas: enviar correos electrónicos, leer hojas de cálculo, crear imágenes, buscar en la web. Cada skill es una «mano» más. Verás una biblioteca lista para usar en el módulo 3.3.</p></div>
-<div class="bg-dark-800 border border-dark-600 rounded-xl p-5"><h4 class="font-semibold text-purple-400 mb-1">⚡ Activadores — qué lo pone en marcha</h4><p class="text-neutral-300 text-sm">Lo que hace que Jarvis empiece a actuar: que le hables, una hora del día, un correo que llegó. Es el «timbre». Profundizamos en el módulo 3.5.</p></div>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Consejo para recordar</h3>
-<p class="text-neutral-300">Piensa en un empleado nuevo: el <strong>cerebro</strong> es su cabeza, la <strong>memoria</strong> es el cuaderno de notas, las <strong>skills</strong> son las tareas que sabe ejecutar, y el <strong>disparador</strong> es el "buenos días, puedes empezar". Si falta una pieza, el empleado se queda bloqueado.</p>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Marcar como leído</span></button>
-</div>
-</section>
-<!-- TOPICO 3 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-1#topico-3" id="topico-3">
-<div class="flex items-start justify-between gap-4 mb-6">
-<div class="flex items-center space-x-4">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">3</span>
-<h2 class="text-2xl font-bold">🔗 Cómo se comunican las piezas</h2>
-</div>
-<button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">Tengo una duda</span></button>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-1-t3-p1">Las cuatro piezas no trabajan por separado: siguen una <strong class="text-purple-400">orden</strong>. Entender este flujo es lo que marca la diferencia entre crear un Jarvis que funciona y crear un Frankenstein que da errores.</p>
-<!-- SVG 2: fluxo entre as pecas (obrigatorio) -->
-<figure class="rounded-2xl border border-purple-500/30 bg-dark-900/40 p-4 mb-6">
-<svg aria-label="Flujo en cuatro pasos: el disparador activa el cerebro, el cerebro consulta la memoria, luego usa las skills y, por último, entrega el resultado." class="w-full h-auto" font-family="Inter, sans-serif" role="img" viewbox="0 0 480 200">
-<defs>
-<pattern height="20" id="m31dots2" patternunits="userSpaceOnUse" width="20"><circle cx="2" cy="2" fill="#c084fc" opacity="0.10" r="1"></circle></pattern>
-<filter height="160%" id="m31soft2" width="160%" x="-30%" y="-30%"><fegaussianblur stddeviation="1.8"></fegaussianblur></filter>
-<marker id="m31arrow" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="3"><path d="M0,0 L6,3 L0,6 Z" fill="#c084fc"></path></marker>
-</defs>
-<rect fill="url(#m31dots2)" height="200" width="480"></rect>
-<text fill="#c084fc" font-size="13" font-weight="600" text-anchor="middle" x="240" y="26">el recorrido de una solicitud</text>
-<rect fill="#1f1240" height="44" rx="10" stroke="#c084fc" stroke-width="2" width="86" x="20" y="80"></rect><text fill="#e9d5ff" font-size="11" text-anchor="middle" x="63" y="100">⚡ activador</text><text fill="#9ca3af" font-size="9" text-anchor="middle" x="63" y="115">activa</text>
-<path d="M108 102 L132 102" marker-end="url(#m31arrow)" stroke="#c084fc" stroke-width="2"></path>
-<g filter="url(#m31soft2)"><rect fill="#2e1065" height="48" rx="10" stroke="#c084fc" stroke-width="2" width="86" x="134" y="78"></rect></g><text fill="#e9d5ff" font-size="11" text-anchor="middle" x="177" y="100">🧠 cerebro</text><text fill="#9ca3af" font-size="9" text-anchor="middle" x="177" y="115">decide</text>
-<path d="M222 102 L246 102" marker-end="url(#m31arrow)" stroke="#c084fc" stroke-width="2"></path>
-<rect fill="#1f1240" height="44" rx="10" stroke="#c084fc" stroke-width="2" width="86" x="248" y="80"></rect><text fill="#e9d5ff" font-size="11" text-anchor="middle" x="291" y="100">💾 memoria</text><text fill="#9ca3af" font-size="9" text-anchor="middle" x="291" y="115">+ 🧰 skills</text>
-<path d="M336 102 L360 102" marker-end="url(#m31arrow)" stroke="#697B93" stroke-width="2"></path>
-<rect fill="#1f1240" height="44" rx="10" stroke="#697B93" stroke-width="2" width="98" x="362" y="80"></rect><text fill="#697B93" font-size="11" text-anchor="middle" x="411" y="105">✅ resultado</text>
-<text fill="#9ca3af" font-size="11" text-anchor="middle" x="240" y="168">disparador → cerebro → memoria + skills → resultado</text>
-</svg>
-<figcaption class="text-xs text-neutral-500 mt-2 px-1">Siempre la misma secuencia: algo activa el proceso, el cerebro decide, recupera lo que recuerda y lo que sabe hacer, y entrega el resultado.</figcaption>
-</figure>
-<div class="bg-gradient-to-br from-purple-900/30 to-dark-800 rounded-xl border border-purple-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-purple-400 mb-4 flex items-center"><span class="mr-2">📖</span> Un ejemplo del día a día</h3>
-<p class="text-neutral-300 mb-3">Tú dices: <em>"Jarvis, resume los correos de hoy y mándamelos por WhatsApp"</em>:</p>
-<ul class="space-y-2 text-neutral-300 text-sm">
-<li class="flex items-start gap-2"><span class="text-purple-400">1.</span><span><strong>Disparador:</strong> tu voz activa al asistente.</span></li>
-<li class="flex items-start gap-2"><span class="text-purple-400">2.</span><span><strong>Cerebro:</strong> entiende la solicitud y arma un plan.</span></li>
-<li class="flex items-start gap-2"><span class="text-purple-400">3.</span><span><strong>Memoria:</strong> recuerda qué cuentas de correo electrónico son tuyas y tu número.</span></li>
-<li class="flex items-start gap-2"><span class="text-purple-400">4.</span><span><strong>Skills:</strong> la skill de correo lee la bandeja de entrada; la de WhatsApp envía.</span></li>
-</ul>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Por qué esto importa</h3>
-<p class="text-neutral-300">Cuando algo salga mal, lo sabrás <strong>dónde mirar</strong>: ¿no se activó? Es el disparador. ¿Olvidó tu nombre? Es la memoria. ¿No pudo enviar el mensaje? Es la skill. Pensar por partes facilita la reparación.</p>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Marcar como leído</span></button>
-</div>
-</section>
-<!-- TOPICO 4 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-1#topico-4" id="topico-4">
-<div class="flex items-start justify-between gap-4 mb-6">
-<div class="flex items-center space-x-4">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">4</span>
-<h2 class="text-2xl font-bold">🏠 Local vs. nube: dónde vive Jarvis</h2>
-</div>
-<button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">Tengo una duda</span></button>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-1-t4-p1">Tu Jarvis necesita «vivir» en algún lugar. Hay dos direcciones posibles: tu <strong class="text-purple-400">propia computadora</strong> (local) o <strong class="text-purple-400">servidores en internet</strong> (nube). Ninguno es correcto ni incorrecto: es una decisión con ventajas y desventajas, y la elección depende de lo que valores.</p>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6">
-<h4 class="font-bold text-purple-400 mb-4">🏠 Local (en tu PC)</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Tus datos no salen de tu máquina</span></li>
-<li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Sin mensualidad de servidor</span></li>
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Solo funciona con la PC encendida</span></li>
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Tú te encargas de la configuración</span></li>
-</ul>
-</div>
-<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6">
-<h4 class="font-bold text-blue-400 mb-4">☁️ Nube (servidores)</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start gap-2"><span class="text-blue-400">✓</span><span>Funciona las 24 horas, incluso con la PC apagada</span></li>
-<li class="flex items-start gap-2"><span class="text-blue-400">✓</span><span>Accesible desde el celular, desde cualquier lugar</span></li>
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Suele tener un costo mensual</span></li>
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Tus datos pasan por terceros</span></li>
-</ul>
-</div>
-</div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-4 mb-6">
-<h4 class="font-semibold text-purple-400 mb-3 text-sm">Cómo decidir (regla práctica)</h4>
-<div class="grid sm:grid-cols-2 gap-3 text-sm text-neutral-300">
-<div class="bg-dark-700/50 rounded-lg p-3">📌 ¿Datos sensibles? Prefiere <strong>local</strong></div>
-<div class="bg-dark-700/50 rounded-lg p-3">📌 ¿Necesitas que funcione 24 h? Prefiere <strong>nube</strong></div>
-<div class="bg-dark-700/50 rounded-lg p-3">📌 ¿Empezando a probar? empieza <strong>local</strong></div>
-<div class="bg-dark-700/50 rounded-lg p-3">📌 Se puede <strong>mezclar</strong> los dos después</div>
-</div>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> No te trabes con esto ahora</h3>
-<p class="text-neutral-300">Para tu primer Jarvis, <strong>lo local es más sencillo y seguro</strong>: lo pruebas en tu propia computadora, sin costo y sin exponer nada. Pasar a la nube es una decisión para más adelante, cuando quieras que funcione por su cuenta.</p>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Marcar como leído</span></button>
-</div>
-</section>
-<!-- TOPICO 5 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-1#topico-5" id="topico-5">
-<div class="flex items-start justify-between gap-4 mb-6">
-<div class="flex items-center space-x-4">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">5</span>
-<h2 class="text-2xl font-bold">🔐 Privacidad y control</h2>
-</div>
-<button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">Tengo una duda</span></button>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-1-t5-p1">Un asistente personal, por definición, se ocupa de <strong class="text-purple-400">cosas tuyas</strong> — correos, archivos, agenda. Por eso, antes de darle poder, decides qué <strong>puede ver</strong>, lo que puede <strong>guardar</strong> y lo que puede <strong>hacer sin preguntarte</strong>. El control no es desconfianza; es sentido común.</p>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-1-t5-p2">La buena noticia: tú siempre estás al mando. Jarvis es una herramienta que configuras, no un ser que decide por su cuenta. Tú defines los límites.</p>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6">
-<h4 class="font-bold text-purple-400 mb-4">✓ Buenas prácticas</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Dale acceso solo a lo que necesita</span></li>
-<li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Pide confirmación para acciones importantes (borrar, enviar)</span></li>
-<li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Empieza con poco y amplía poco a poco</span></li>
-<li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Descubre dónde queda guardada su memoria</span></li>
-</ul>
-</div>
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">✗ Evita</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Dar acceso total a todo «para facilitar»</span></li>
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Dejarlo actuar solo en cosas irreversibles</span></li>
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Guardar contraseñas sueltas en su memoria</span></li>
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Olvidar qué tiene permiso de hacer</span></li>
-</ul>
-</div>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> La regla de oro</h3>
-<p class="text-neutral-300">Trata a tu Jarvis como un <strong>asistente nuevo con confianza limitada</strong>: le das una llave a la vez, observas cómo la usa y solo entonces le das más. La confianza se gana — tanto entre personas como con la IA.</p>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Marcar como leído</span></button>
-</div>
-</section>
-<!-- TOPICO 6 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-3-1#topico-6" id="topico-6">
-<div class="flex items-start justify-between gap-4 mb-6">
-<div class="flex items-center space-x-4">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">6</span>
-<h2 class="text-2xl font-bold">📐 El plan de tu Jarvis: diseñar antes</h2>
-</div>
-<button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">Tengo una duda</span></button>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed" data-ARCKHÉ-block="m3-1-t6-p1">La tentación es empezar a armarlo de inmediato. Pero, como buen director de orquesta, tú <strong class="text-purple-400">diseña antes de dirigir</strong>. Un plan de una página evita rehacer el trabajo y te da una dirección. Y diseñarlo es fácil: solo tienes que responder, con tus propias palabras, las cuatro piezas que ya conoces.</p>
-<figure class="rounded-2xl overflow-hidden border border-purple-500/30 mb-6">
-<img alt="Diagrama de un Jarvis: un núcleo central de IA conectado por líneas de luz a cuatro bloques etiquetados como cerebro, memoria, skills y disparadores." class="w-full h-auto" loading="lazy" src="../../../curso/trilha3/assets/img/jarvis-arch.png"/>
-<figcaption class="text-xs text-neutral-500 px-4 py-3 bg-dark-800">El esqueleto que vas a completar: el núcleo en el centro y las cuatro piezas alrededor —tu plan en forma de dibujo.</figcaption>
-</figure>
-<div class="bg-gradient-to-br from-purple-900/30 to-dark-800 rounded-xl border border-purple-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-purple-400 mb-4 flex items-center"><span class="mr-2">📝</span> Las 4 preguntas del plan</h3>
-<ul class="space-y-3 text-neutral-300">
-<li class="flex items-start gap-2"><span class="text-purple-400 mt-0.5">🧠</span><span><strong>Cerebro:</strong> ¿cuál es la tarea principal que va a resolver por ti?</span></li>
-<li class="flex items-start gap-2"><span class="text-purple-400 mt-0.5">💾</span><span><strong>Memoria:</strong> ¿qué necesita saber sobre ti para hacerlo bien?</span></li>
-<li class="flex items-start gap-2"><span class="text-purple-400 mt-0.5">🧰</span><span><strong>Skills:</strong> ¿qué acciones concretas tiene que ejecutar?</span></li>
-<li class="flex items-start gap-2"><span class="text-purple-400 mt-0.5">⚡</span><span><strong>Disparador:</strong> ¿cómo y cuándo entra en acción?</span></li>
-</ul>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">🎯</span> Empieza en pequeño</h3>
-<p class="text-neutral-300">No intentes crear un Jarvis que lo haga todo. Elige <strong>una</strong> tarea que te consume tiempo cada semana y diseña el plan solo para ella. Un Jarvis pequeño que funciona vale más que uno grande que nunca sale del papel.</p>
-</div>
-<!-- CHECAGEM LEVE -->
-<div class="ARCKHÉ-check mt-8 bg-dark-800 border border-dark-600 rounded-xl p-6" data-ARCKHÉ-check="modulo-3-1#q1">
-<p class="font-medium mb-4">✋ Antes de seguir — ¿cuáles son las 4 piezas de un Jarvis?</p>
-<div class="ARCKHÉ-check-options space-y-2">
-<button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-check-option="0" type="button">A) Pantalla, teclado, mouse e internet.</button>
-<button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-check-option="1" type="button">B) Cerebro (la IA), memoria (lo que recuerda), skills (lo que hace) y activadores (lo que lo activa).</button>
-<button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-ARCKHÉ-check-option="2" type="button">C) Local, nube, privacidad y plan.</button>
-</div>
-<div aria-live="polite" class="mt-4 text-sm" data-ARCKHÉ-check-feedback="" role="status"></div>
-</div>
-<div class="flex justify-start mt-8">
-<button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-ARCKHÉ-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Marcar como leído</span></button>
-</div>
-</section>
-<!-- RESUMO -->
-<section class="mb-12">
-<div class="bg-gradient-to-br from-purple-900/40 via-dark-800 to-dark-800 rounded-xl border border-purple-500/30 p-8">
-<h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">🎓</span> Resumen del módulo</h2>
-<div class="space-y-4 mb-8">
-<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Jarvis es un asistente personal</strong><span class="text-neutral-400"> — te conoce, recuerda y ejecuta.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Son 4 piezas</strong><span class="text-neutral-400"> — cerebro, memoria, skills y activadores.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Siguen un orden</strong><span class="text-neutral-400"> — activador → cerebro → memoria + skills → resultado.</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Local o en la nube, con la privacidad al mando</strong><span class="text-neutral-400"> — y un plan diseñado de antemano.</span></div></div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-4 mb-8">
-<h3 class="font-semibold text-purple-400 mb-2">Siguiente módulo:</h3>
-<p class="text-neutral-300">3.2 — 🔭 OpenClaw, Hermes y sistemas agénticos: las herramientas listas para poner en marcha tu Jarvis y cuál elegir.</p>
-</div>
-<div class="flex flex-col sm:flex-row gap-4">
-<a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="index.html">← Volver a la Ruta</a>
-<a class="flex-1 text-center px-6 py-3 bg-purple-600 text-white rounded-lg font-semibold hover:bg-purple-500 transition-colors" href="modulo-3-2.html">Siguiente: 3.2 OpenClaw, Hermes y sistemas agénticos →</a>
-</div>
-</div>
-</section>
-</main>
-</div>
-</div>
-<footer class="border-t border-dark-600 py-8 mt-8">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-<p>🎼 El mundo después de Claude · Módulo 3.1 — <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">ARCKHÉ AI</a> · 2026</p>
-</div>
-</footer>
-<script>
-    function toggleTopic(button){
+  } </script> <link href="https://linnoff88-dev.github.io/arckhe-mundo-apos-claude/curso/trilha3/modulo-3-1.html" hreflang="pt-BR" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-mundo-apos-claude/en/curso/trilha3/modulo-3-1.html" hreflang="en" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-mundo-apos-claude/es/curso/trilha3/modulo-3-1.html" hreflang="es" rel="alternate"> <meta name="viewport" content="width=device-width,initial-scale=1"> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha3/modulo-3-1.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">PT</a><a href="../../../en/curso/trilha3/modulo-3-1.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="modulo-3-1.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6c67bd">ES</a></div> <a class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:top-2 focus:left-2 focus:px-4 focus:py-2 focus:bg-purple-600 focus:text-white focus:rounded-lg" href="#conteudo">Saltar al contenido</a> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14"> <div class="flex items-center space-x-4"> <a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html"> <span class="text-2xl">🎼</span><span class="font-bold text-lg hidden sm:inline">El mundo después de Claude</span> </a> <span class="text-neutral-600">|</span> <a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">Arckhé</a> </div> <div class="flex items-center space-x-1 sm:space-x-2"> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1/index.html"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2/index.html"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Práctica</span></a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-purple-400 bg-purple-500/10" href="index.html"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Jarvis</span></a> <button class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors text-sm ml-1" data-arckhé-journey-open="" type="button"><span aria-hidden="true">◷</span><span>Mi recorrido</span><span class="hidden" data-arckhé-journey-badge=""></span></button> <button aria-label="Alternar tema claro/oscuro" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-1" id="theme-toggle"> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg> </button> </div> </div> </div> </nav> <nav aria-label="Ruta de navegación" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <div class="flex items-center space-x-2 text-sm text-neutral-400"> <a class="hover:text-purple-400" href="../../index.html">Inicio</a><span>/</span> <a class="hover:text-purple-400" href="index.html">Ruta 3</a><span>/</span> <span class="text-purple-400">Módulo 3.1</span> </div> </nav> <header class="bg-gradient-to-br from-purple-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <span class="inline-block px-3 py-1 bg-purple-500/20 text-purple-400 text-xs font-semibold rounded-full mb-4">MÓDULO 3.1</span> <h1 class="text-3xl sm:text-4xl font-bold mb-4">🏛️ Arquitectura de un Jarvis</h1> <p class="text-lg text-neutral-400 max-w-3xl">Antes de configurar tu asistente personal, conviene entender <strong class="text-purple-400">de qué está hecho</strong>. Aquí ves las cuatro piezas de un Jarvis, cómo se comunican, dónde vive y cómo diseñar su plan, todo en lenguaje sencillo y sin código.</p> <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl"> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">6</div><div class="text-xs text-neutral-400">Temas</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">~55</div><div class="text-xs text-neutral-400">Minutos</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">Avanzado</div><div class="text-xs text-neutral-400">Nivel</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-purple-400">Teoría</div><div class="text-xs text-neutral-400">Tipo</div></div> </div> <div class="mt-6 max-w-md"> <div class="flex items-center justify-between mb-1.5"><span class="text-sm text-neutral-400">Progreso de este módulo</span><span class="text-sm font-bold text-purple-400"><span class="ARCKHÉ-meter-pct">0%</span></span></div> <div aria-label="Progreso del módulo 3.1" aria-valuemax="100" aria-valuemin="0" class="ARCKHÉ-meter h-2 rounded-full bg-dark-600 overflow-hidden" data-arckhé-meter="modulo:3-1" role="progressbar"><div class="h-full bg-purple-500 rounded-full transition-all" data-arckhé-meter-fill="" style="width:0%"></div></div> <p class="text-xs text-neutral-500 mt-1.5"><span class="ARCKHÉ-meter-count">0 de 6</span> secciones leídas</p> </div> </div> </header> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <div class="grid lg:grid-cols-[220px_1fr] gap-10"> <nav aria-label="Índice del módulo" class="hidden lg:block sticky top-24 self-start" data-arckhé-toc=""> <p class="text-sm text-neutral-400 mb-3">Sección <span class="ARCKHÉ-toc-pos">1</span> de <span class="ARCKHÉ-toc-total">6</span></p> <ul class="space-y-1.5 text-sm"> <li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-1">1. Qué es un Jarvis</a></li> <li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-2">2. Las 4 piezas</a></li> <li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-3">3. Cómo se comunican las piezas</a></li> <li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-4">4. Local vs. nube</a></li> <li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-5">5. Privacidad y control</a></li> <li><a class="ARCKHÉ-toc-link text-neutral-400 hover:text-purple-400" href="#topico-6">6. El plan de tu Jarvis</a></li> </ul> </nav> <main class="min-w-0 ARCKHÉ-prose" id="conteudo"> <div class="bg-primary/10 border border-primary/30 rounded-2xl p-6 mb-12"> <h2 class="text-lg font-semibold text-primary mb-2 flex items-center"><span class="mr-2">💡</span> ¿Eres nuevo aquí? ¿Qué es un "Jarvis"?</h2> <p class="text-neutral-300 text-sm mb-3"><strong class="text-primary">Jarvis</strong> es el apodo cariñoso para un <strong>asistente personal de IA</strong> — inspirado en el asistente de Iron Man. Es una IA que te conoce, recuerda tus cosas y <em>ejecuta tareas por ti</em>, en lugar de solo responder preguntas aisladas.</p> <ul class="space-y-2 text-neutral-300 text-sm"> <li><strong class="text-primary">Personal</strong> — es tuyo; conoce tu contexto, tus archivos y tu manera de hacer las cosas.</li> <li><strong class="text-primary">Persistente</strong> — no lo olvida todo en cada conversación; tiene memoria.</li> <li><strong class="text-primary">Activo</strong> — hace cosas (envía correos, organiza archivos, busca datos), no solo habla.</li> </ul> </div> <section class="mb-16" data-arckhé-topic="modulo-3-1#topico-1" id="topico-1"> <div class="flex items-start justify-between gap-4 mb-6"> <div class="flex items-center space-x-4"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">1</span> <h2 class="text-2xl font-bold">🤖 Qué es un Jarvis</h2> </div> <button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-arckhé-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">Tengo una duda</span></button> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m3-1-t1-p1">Ya sabes usar la IA para hacer tareas (fue la Ruta 2). Un <strong class="text-purple-400">Jarvis</strong> es el siguiente paso: en vez de abrir el chat cada vez y volver a explicarlo todo, preparas <strong>un asistente que ya te conoce</strong> y queda atento. Se configura una vez y se usa todos los días.</p> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m3-1-t1-p2">La diferencia entre «usar la IA» y «tener un Jarvis» es la misma que hay entre <strong>llamar a un taxi</strong> e <strong>tener un chofer privado</strong>. El taxi lleva a cualquiera y se olvida de ti. El conductor conoce tus direcciones, tus horarios y tu forma de ser: está listo antes de que se lo pidas.</p> <div class="bg-gradient-to-br from-purple-900/30 to-dark-800 rounded-xl border border-purple-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-purple-400 mb-4 flex items-center"><span class="mr-2">🔑</span> La idea central</h3> <p class="text-neutral-300 mb-3">Tres cosas distinguen a un Jarvis de un chat común:</p> <ul class="space-y-2 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">•</span><span><strong>Te conoce:</strong> tiene guardado tu contexto; no empieza desde cero.</span></li> <li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">•</span><span><strong>Recuerda:</strong> lo que dijiste ayer sigue vigente hoy.</span></li> <li class="flex items-start space-x-2"><span class="text-purple-400 mt-1">•</span><span><strong>Ejecuta:</strong> tiene manos: abre archivos, envía mensajes, busca datos.</span></li> </ul> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6"> <h4 class="font-bold text-purple-400 mb-4">✓ Es un Jarvis</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Sabe quién eres sin que tengas que explicarlo</span></li> <li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Recuerda conversaciones y decisiones anteriores</span></li> <li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Hace tareas reales en tu lugar</span></li> <li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Listo para usar en cualquier momento</span></li> </ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ NO es un Jarvis</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Un chat que lo olvida todo al cerrarlo</span></li> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Donde siempre vuelves a explicar tu contexto</span></li> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Que solo responde con texto y no hace nada</span></li> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Un robot de ficción que piensa por sí solo</span></li> </ul> </div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Marcar como leído</span> </button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-3-1#topico-2" id="topico-2"> <div class="flex items-start justify-between gap-4 mb-6"> <div class="flex items-center space-x-4"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">2</span> <h2 class="text-2xl font-bold">🧩 Las 4 piezas: cerebro, memoria, skills y activadores</h2> </div> <button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-arckhé-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">Tengo una duda</span></button> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m3-1-t2-p1">Por sofisticado que parezca, todo Jarvis se reduce a <strong class="text-purple-400">cuatro piezas</strong>. Al conocerlas, cualquier asistente —simple o avanzado— deja de ser magia y se convierte en un conjunto que entiendes y puedes armar.</p> <figure class="rounded-2xl border border-purple-500/30 bg-dark-900/40 p-4 mb-6"> <svg aria-label="Un núcleo central de Jarvis rodeado por cuatro piezas: cerebro, memoria, skills y activadores, conectadas al centro por líneas de luz." class="w-full h-auto" font-family="Inter, sans-serif" role="img" viewbox="0 0 480 300"> <defs> <radialgradient cx="50%" cy="50%" id="m31glow" r="50%"><stop offset="0%" stop-color="#c084fc" stop-opacity="0.55"></stop><stop offset="100%" stop-color="#c084fc" stop-opacity="0"></stop></radialgradient> <filter height="160%" id="m31soft" width="160%" x="-30%" y="-30%"><fegaussianblur stddeviation="1.8"></fegaussianblur></filter> <pattern height="20" id="m31dots" patternunits="userSpaceOnUse" width="20"><circle cx="2" cy="2" fill="#c084fc" opacity="0.12" r="1"></circle></pattern> </defs> <rect fill="url(#m31dots)" height="300" width="480"></rect> <line opacity="0.55" stroke="#697B93" stroke-width="2" x1="240" x2="110" y1="150" y2="70"></line> <line opacity="0.55" stroke="#697B93" stroke-width="2" x1="240" x2="370" y1="150" y2="70"></line> <line opacity="0.55" stroke="#697B93" stroke-width="2" x1="240" x2="110" y1="150" y2="230"></line> <line opacity="0.55" stroke="#697B93" stroke-width="2" x1="240" x2="370" y1="150" y2="230"></line> <g filter="url(#m31soft)"><circle cx="240" cy="150" fill="url(#m31glow)" r="46"></circle></g> <circle cx="240" cy="150" fill="#2e1065" r="30" stroke="#c084fc" stroke-width="2"></circle><text font-size="22" text-anchor="middle" x="240" y="156">🤖</text> <text fill="#c084fc" font-size="11" font-weight="600" text-anchor="middle" x="240" y="200">tu Jarvis</text> <rect fill="#1f1240" height="40" rx="9" stroke="#c084fc" stroke-width="2" width="72" x="74" y="48"></rect><text fill="#e9d5ff" font-size="11" text-anchor="middle" x="110" y="73">🧠 cerebro</text> <rect fill="#1f1240" height="40" rx="9" stroke="#c084fc" stroke-width="2" width="72" x="334" y="48"></rect><text fill="#e9d5ff" font-size="11" text-anchor="middle" x="370" y="73">💾 memoria</text> <rect fill="#1f1240" height="40" rx="9" stroke="#c084fc" stroke-width="2" width="72" x="74" y="212"></rect><text fill="#e9d5ff" font-size="11" text-anchor="middle" x="110" y="237">🧰 skills</text> <rect fill="#1f1240" height="40" rx="9" stroke="#c084fc" stroke-width="2" width="72" x="334" y="212"></rect><text fill="#e9d5ff" font-size="11" text-anchor="middle" x="370" y="237">⚡ activadores</text> </svg> <figcaption class="text-xs text-neutral-500 mt-2 px-1">En el centro, el asistente; a su alrededor, las cuatro piezas que lo forman. Cada línea es un camino de información que conecta la pieza con el núcleo.</figcaption> </figure> <div class="space-y-4 mb-6"> <div class="bg-dark-800 border border-dark-600 rounded-xl p-5"><h4 class="font-semibold text-purple-400 mb-1">🧠 Cerebro — la IA que piensa</h4><p class="text-neutral-300 text-sm">Es el motor de razonamiento (Claude, por ejemplo). Recibe la solicitud, decide qué hacer y usa las otras piezas. Sin él, no pasa nada.</p></div> <div class="bg-dark-800 border border-dark-600 rounded-xl p-5"><h4 class="font-semibold text-purple-400 mb-1">💾 Memoria: qué recuerda</h4><p class="text-neutral-300 text-sm">Dónde está lo que importa: tus datos, tus preferencias, decisiones pasadas. Es lo que hace que Jarvis «te conozca» en vez de empezar desde cero cada vez.</p></div> <div class="bg-dark-800 border border-dark-600 rounded-xl p-5"><h4 class="font-semibold text-purple-400 mb-1">🧰 Skills — lo que sabe hacer</h4><p class="text-neutral-300 text-sm">Las habilidades concretas: enviar correos electrónicos, leer hojas de cálculo, crear imágenes, buscar en la web. Cada skill es una «mano» más. Verás una biblioteca lista para usar en el módulo 3.3.</p></div> <div class="bg-dark-800 border border-dark-600 rounded-xl p-5"><h4 class="font-semibold text-purple-400 mb-1">⚡ Activadores — qué lo pone en marcha</h4><p class="text-neutral-300 text-sm">Lo que hace que Jarvis empiece a actuar: que le hables, una hora del día, un correo que llegó. Es el «timbre». Profundizamos en el módulo 3.5.</p></div> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Consejo para recordar</h3> <p class="text-neutral-300">Piensa en un empleado nuevo: el <strong>cerebro</strong> es su cabeza, la <strong>memoria</strong> es el cuaderno de notas, las <strong>skills</strong> son las tareas que sabe ejecutar, y el <strong>disparador</strong> es el "buenos días, puedes empezar". Si falta una pieza, el empleado se queda bloqueado.</p> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-arckhé-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Marcar como leído</span></button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-3-1#topico-3" id="topico-3"> <div class="flex items-start justify-between gap-4 mb-6"> <div class="flex items-center space-x-4"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">3</span> <h2 class="text-2xl font-bold">🔗 Cómo se comunican las piezas</h2> </div> <button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-arckhé-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">Tengo una duda</span></button> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m3-1-t3-p1">Las cuatro piezas no trabajan por separado: siguen una <strong class="text-purple-400">orden</strong>. Entender este flujo es lo que marca la diferencia entre crear un Jarvis que funciona y crear un Frankenstein que da errores.</p> <figure class="rounded-2xl border border-purple-500/30 bg-dark-900/40 p-4 mb-6"> <svg aria-label="Flujo en cuatro pasos: el disparador activa el cerebro, el cerebro consulta la memoria, luego usa las skills y, por último, entrega el resultado." class="w-full h-auto" font-family="Inter, sans-serif" role="img" viewbox="0 0 480 200"> <defs> <pattern height="20" id="m31dots2" patternunits="userSpaceOnUse" width="20"><circle cx="2" cy="2" fill="#c084fc" opacity="0.10" r="1"></circle></pattern> <filter height="160%" id="m31soft2" width="160%" x="-30%" y="-30%"><fegaussianblur stddeviation="1.8"></fegaussianblur></filter> <marker id="m31arrow" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="3"><path d="M0,0 L6,3 L0,6 Z" fill="#c084fc"></path></marker> </defs> <rect fill="url(#m31dots2)" height="200" width="480"></rect> <text fill="#c084fc" font-size="13" font-weight="600" text-anchor="middle" x="240" y="26">el recorrido de una solicitud</text> <rect fill="#1f1240" height="44" rx="10" stroke="#c084fc" stroke-width="2" width="86" x="20" y="80"></rect><text fill="#e9d5ff" font-size="11" text-anchor="middle" x="63" y="100">⚡ activador</text><text fill="#9ca3af" font-size="9" text-anchor="middle" x="63" y="115">activa</text> <path d="M108 102 L132 102" marker-end="url(#m31arrow)" stroke="#c084fc" stroke-width="2"></path> <g filter="url(#m31soft2)"><rect fill="#2e1065" height="48" rx="10" stroke="#c084fc" stroke-width="2" width="86" x="134" y="78"></rect></g><text fill="#e9d5ff" font-size="11" text-anchor="middle" x="177" y="100">🧠 cerebro</text><text fill="#9ca3af" font-size="9" text-anchor="middle" x="177" y="115">decide</text> <path d="M222 102 L246 102" marker-end="url(#m31arrow)" stroke="#c084fc" stroke-width="2"></path> <rect fill="#1f1240" height="44" rx="10" stroke="#c084fc" stroke-width="2" width="86" x="248" y="80"></rect><text fill="#e9d5ff" font-size="11" text-anchor="middle" x="291" y="100">💾 memoria</text><text fill="#9ca3af" font-size="9" text-anchor="middle" x="291" y="115">+ 🧰 skills</text> <path d="M336 102 L360 102" marker-end="url(#m31arrow)" stroke="#697B93" stroke-width="2"></path> <rect fill="#1f1240" height="44" rx="10" stroke="#697B93" stroke-width="2" width="98" x="362" y="80"></rect><text fill="#697B93" font-size="11" text-anchor="middle" x="411" y="105">✅ resultado</text> <text fill="#9ca3af" font-size="11" text-anchor="middle" x="240" y="168">disparador → cerebro → memoria + skills → resultado</text> </svg> <figcaption class="text-xs text-neutral-500 mt-2 px-1">Siempre la misma secuencia: algo activa el proceso, el cerebro decide, recupera lo que recuerda y lo que sabe hacer, y entrega el resultado.</figcaption> </figure> <div class="bg-gradient-to-br from-purple-900/30 to-dark-800 rounded-xl border border-purple-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-purple-400 mb-4 flex items-center"><span class="mr-2">📖</span> Un ejemplo del día a día</h3> <p class="text-neutral-300 mb-3">Tú dices: <em>"Jarvis, resume los correos de hoy y mándamelos por WhatsApp"</em>:</p> <ul class="space-y-2 text-neutral-300 text-sm"> <li class="flex items-start gap-2"><span class="text-purple-400">1.</span><span><strong>Disparador:</strong> tu voz activa al asistente.</span></li> <li class="flex items-start gap-2"><span class="text-purple-400">2.</span><span><strong>Cerebro:</strong> entiende la solicitud y arma un plan.</span></li> <li class="flex items-start gap-2"><span class="text-purple-400">3.</span><span><strong>Memoria:</strong> recuerda qué cuentas de correo electrónico son tuyas y tu número.</span></li> <li class="flex items-start gap-2"><span class="text-purple-400">4.</span><span><strong>Skills:</strong> la skill de correo lee la bandeja de entrada; la de WhatsApp envía.</span></li> </ul> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Por qué esto importa</h3> <p class="text-neutral-300">Cuando algo salga mal, lo sabrás <strong>dónde mirar</strong>: ¿no se activó? Es el disparador. ¿Olvidó tu nombre? Es la memoria. ¿No pudo enviar el mensaje? Es la skill. Pensar por partes facilita la reparación.</p> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-arckhé-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Marcar como leído</span></button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-3-1#topico-4" id="topico-4"> <div class="flex items-start justify-between gap-4 mb-6"> <div class="flex items-center space-x-4"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">4</span> <h2 class="text-2xl font-bold">🏠 Local vs. nube: dónde vive Jarvis</h2> </div> <button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-arckhé-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">Tengo una duda</span></button> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m3-1-t4-p1">Tu Jarvis necesita «vivir» en algún lugar. Hay dos direcciones posibles: tu <strong class="text-purple-400">propia computadora</strong> (local) o <strong class="text-purple-400">servidores en internet</strong> (nube). Ninguno es correcto ni incorrecto: es una decisión con ventajas y desventajas, y la elección depende de lo que valores.</p> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6"> <h4 class="font-bold text-purple-400 mb-4">🏠 Local (en tu PC)</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Tus datos no salen de tu máquina</span></li> <li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Sin mensualidad de servidor</span></li> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Solo funciona con la PC encendida</span></li> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Tú te encargas de la configuración</span></li> </ul> </div> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6"> <h4 class="font-bold text-blue-400 mb-4">☁️ Nube (servidores)</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start gap-2"><span class="text-blue-400">✓</span><span>Funciona las 24 horas, incluso con la PC apagada</span></li> <li class="flex items-start gap-2"><span class="text-blue-400">✓</span><span>Accesible desde el celular, desde cualquier lugar</span></li> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Suele tener un costo mensual</span></li> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Tus datos pasan por terceros</span></li> </ul> </div> </div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-4 mb-6"> <h4 class="font-semibold text-purple-400 mb-3 text-sm">Cómo decidir (regla práctica)</h4> <div class="grid sm:grid-cols-2 gap-3 text-sm text-neutral-300"> <div class="bg-dark-700/50 rounded-lg p-3">📌 ¿Datos sensibles? Prefiere <strong>local</strong></div> <div class="bg-dark-700/50 rounded-lg p-3">📌 ¿Necesitas que funcione 24 h? Prefiere <strong>nube</strong></div> <div class="bg-dark-700/50 rounded-lg p-3">📌 ¿Empezando a probar? empieza <strong>local</strong></div> <div class="bg-dark-700/50 rounded-lg p-3">📌 Se puede <strong>mezclar</strong> los dos después</div> </div> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> No te trabes con esto ahora</h3> <p class="text-neutral-300">Para tu primer Jarvis, <strong>lo local es más sencillo y seguro</strong>: lo pruebas en tu propia computadora, sin costo y sin exponer nada. Pasar a la nube es una decisión para más adelante, cuando quieras que funcione por su cuenta.</p> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-arckhé-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Marcar como leído</span></button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-3-1#topico-5" id="topico-5"> <div class="flex items-start justify-between gap-4 mb-6"> <div class="flex items-center space-x-4"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">5</span> <h2 class="text-2xl font-bold">🔐 Privacidad y control</h2> </div> <button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-arckhé-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">Tengo una duda</span></button> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m3-1-t5-p1">Un asistente personal, por definición, se ocupa de <strong class="text-purple-400">cosas tuyas</strong> — correos, archivos, agenda. Por eso, antes de darle poder, decides qué <strong>puede ver</strong>, lo que puede <strong>guardar</strong> y lo que puede <strong>hacer sin preguntarte</strong>. El control no es desconfianza; es sentido común.</p> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m3-1-t5-p2">La buena noticia: tú siempre estás al mando. Jarvis es una herramienta que configuras, no un ser que decide por su cuenta. Tú defines los límites.</p> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-purple-900/20 rounded-xl border border-purple-500/30 p-6"> <h4 class="font-bold text-purple-400 mb-4">✓ Buenas prácticas</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Dale acceso solo a lo que necesita</span></li> <li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Pide confirmación para acciones importantes (borrar, enviar)</span></li> <li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Empieza con poco y amplía poco a poco</span></li> <li class="flex items-start gap-2"><span class="text-purple-400">✓</span><span>Descubre dónde queda guardada su memoria</span></li> </ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ Evita</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Dar acceso total a todo «para facilitar»</span></li> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Dejarlo actuar solo en cosas irreversibles</span></li> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Guardar contraseñas sueltas en su memoria</span></li> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Olvidar qué tiene permiso de hacer</span></li> </ul> </div> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> La regla de oro</h3> <p class="text-neutral-300">Trata a tu Jarvis como un <strong>asistente nuevo con confianza limitada</strong>: le das una llave a la vez, observas cómo la usa y solo entonces le das más. La confianza se gana — tanto entre personas como con la IA.</p> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-arckhé-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Marcar como leído</span></button> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-3-1#topico-6" id="topico-6"> <div class="flex items-start justify-between gap-4 mb-6"> <div class="flex items-center space-x-4"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-purple-500/20 text-purple-400 font-bold text-xl flex-shrink-0">6</span> <h2 class="text-2xl font-bold">📐 El plan de tu Jarvis: diseñar antes</h2> </div> <button aria-pressed="false" class="flex-shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-dark-700 border border-dark-600 text-neutral-300 hover:bg-dark-600 transition-colors text-sm" data-arckhé-doubt-toggle="" title="Marcar una duda en este tema" type="button"><span aria-hidden="true">?</span><span class="hidden sm:inline">Tengo una duda</span></button> </div> <p class="text-neutral-300 mb-6 leading-relaxed" data-arckhé-block="m3-1-t6-p1">La tentación es empezar a armarlo de inmediato. Pero, como buen director de orquesta, tú <strong class="text-purple-400">diseña antes de dirigir</strong>. Un plan de una página evita rehacer el trabajo y te da una dirección. Y diseñarlo es fácil: solo tienes que responder, con tus propias palabras, las cuatro piezas que ya conoces.</p> <figure class="rounded-2xl overflow-hidden border border-purple-500/30 mb-6"> <img alt="Diagrama de un Jarvis: un núcleo central de IA conectado por líneas de luz a cuatro bloques etiquetados como cerebro, memoria, skills y disparadores." class="w-full h-auto" loading="lazy" src="../../../curso/trilha3/assets/img/jarvis-arch.png"> <figcaption class="text-xs text-neutral-500 px-4 py-3 bg-dark-800">El esqueleto que vas a completar: el núcleo en el centro y las cuatro piezas alrededor —tu plan en forma de dibujo.</figcaption> </figure> <div class="bg-gradient-to-br from-purple-900/30 to-dark-800 rounded-xl border border-purple-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-purple-400 mb-4 flex items-center"><span class="mr-2">📝</span> Las 4 preguntas del plan</h3> <ul class="space-y-3 text-neutral-300"> <li class="flex items-start gap-2"><span class="text-purple-400 mt-0.5">🧠</span><span><strong>Cerebro:</strong> ¿cuál es la tarea principal que va a resolver por ti?</span></li> <li class="flex items-start gap-2"><span class="text-purple-400 mt-0.5">💾</span><span><strong>Memoria:</strong> ¿qué necesita saber sobre ti para hacerlo bien?</span></li> <li class="flex items-start gap-2"><span class="text-purple-400 mt-0.5">🧰</span><span><strong>Skills:</strong> ¿qué acciones concretas tiene que ejecutar?</span></li> <li class="flex items-start gap-2"><span class="text-purple-400 mt-0.5">⚡</span><span><strong>Disparador:</strong> ¿cómo y cuándo entra en acción?</span></li> </ul> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">🎯</span> Empieza en pequeño</h3> <p class="text-neutral-300">No intentes crear un Jarvis que lo haga todo. Elige <strong>una</strong> tarea que te consume tiempo cada semana y diseña el plan solo para ella. Un Jarvis pequeño que funciona vale más que uno grande que nunca sale del papel.</p> </div> <div class="ARCKHÉ-check mt-8 bg-dark-800 border border-dark-600 rounded-xl p-6" data-arckhé-check="modulo-3-1#q1"> <p class="font-medium mb-4">✋ Antes de seguir — ¿cuáles son las 4 piezas de un Jarvis?</p> <div class="ARCKHÉ-check-options space-y-2"> <button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-arckhé-check-option="0" type="button">A) Pantalla, teclado, mouse e internet.</button> <button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-arckhé-check-option="1" type="button">B) Cerebro (la IA), memoria (lo que recuerda), skills (lo que hace) y activadores (lo que lo activa).</button> <button class="block w-full text-left px-4 py-2 rounded-lg bg-dark-700 border border-dark-600 hover:bg-dark-600 transition-colors text-sm" data-arckhé-check-option="2" type="button">C) Local, nube, privacidad y plan.</button> </div> <div aria-live="polite" class="mt-4 text-sm" data-arckhé-check-feedback="" role="status"></div> </div> <div class="flex justify-start mt-8"> <button aria-pressed="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 hover:bg-purple-500/30 transition-colors" data-arckhé-read-toggle="" type="button"><span aria-hidden="true" class="ARCKHÉ-read-icon">○</span><span class="ARCKHÉ-read-label">Marcar como leído</span></button> </div> </section> <section class="mb-12"> <div class="bg-gradient-to-br from-purple-900/40 via-dark-800 to-dark-800 rounded-xl border border-purple-500/30 p-8"> <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">🎓</span> Resumen del módulo</h2> <div class="space-y-4 mb-8"> <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Jarvis es un asistente personal</strong><span class="text-neutral-400"> — te conoce, recuerda y ejecuta.</span></div></div> <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Son 4 piezas</strong><span class="text-neutral-400"> — cerebro, memoria, skills y activadores.</span></div></div> <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Siguen un orden</strong><span class="text-neutral-400"> — activador → cerebro → memoria + skills → resultado.</span></div></div> <div class="flex items-start space-x-3"><span class="text-purple-400 mt-1">✓</span><div><strong class="text-neutral-100">Local o en la nube, con la privacidad al mando</strong><span class="text-neutral-400"> — y un plan diseñado de antemano.</span></div></div> </div> <div class="bg-dark-800/50 rounded-lg p-4 mb-8"> <h3 class="font-semibold text-purple-400 mb-2">Siguiente módulo:</h3> <p class="text-neutral-300">3.2 — 🔭 OpenClaw, Hermes y sistemas agénticos: las herramientas listas para poner en marcha tu Jarvis y cuál elegir.</p> </div> <div class="flex flex-col sm:flex-row gap-4"> <a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="index.html">← Volver a la Ruta</a> <a class="flex-1 text-center px-6 py-3 bg-purple-600 text-white rounded-lg font-semibold hover:bg-purple-500 transition-colors" href="modulo-3-2.html">Siguiente: 3.2 OpenClaw, Hermes y sistemas agénticos →</a> </div> </div> </section> </main> </div> </div> <footer class="border-t border-dark-600 py-8 mt-8"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"> <p>🎼 El mundo después de Claude · Módulo 3.1 — <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">Arckhé</a> · 2026</p> </div> </footer> <script> function toggleTopic(button){
       var topicItem=button.closest('.topic-item');
       var explanation=topicItem.querySelector('.topic-explanation');
       var moduleCard=button.closest('.bg-dark-800')||document;
@@ -557,23 +107,16 @@
     })();
     function openModal(id){ var m=document.getElementById(id); if(m){ m.classList.remove('hidden'); document.body.style.overflow='hidden'; } }
     function closeModal(){ document.querySelectorAll('.modal').forEach(function(m){ m.classList.add('hidden'); }); document.body.style.overflow='auto'; }
-    document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeModal(); });
-  </script>
-<script src="../../../assets/learn.js"></script>
-<script>
-    if(window.ARCKHÉ&&typeof window.ARCKHÉ.init==='function'){ window.ARCKHÉ.init(); }
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeModal(); }); </script> <script src="../../../assets/learn.js"></script> <script> if(window.ARCKHÉ&&typeof window.ARCKHÉ.init==='function'){ window.ARCKHÉ.init(); }
     window.addEventListener('DOMContentLoaded', function () {
       if (window.ARCKHÉ && ARCKHÉ.registerCheck) {
         ARCKHÉ.registerCheck('modulo-3-1#q1', {
           answer: 1,
           explain: {
-            0: 'Nêo — isso é hardware de computador. As peças de um Jarvis sêo lógicas, nêo físicas.',
-            1: 'Isso! Cérebro, memória, skills e gatilhos sêo as quatro peças de qualquer Jarvis.',
-            2: 'Nêo — esses sêo temas que vimos (onde mora, segurança, plano), mas nêo sêo as quatro peças que o formam.'
+            0: 'Não — isso é hardware de computador. As peças de um Jarvis são lógicas, não físicas.',
+            1: 'Isso! Cérebro, memória, skills e gatilhos são as quatro peças de qualquer Jarvis.',
+            2: 'Não — esses são temas que vimos (onde mora, segurança, plano), mas não são as quatro peças que o formam.'
           }
         });
       }
-    });
-  </script>
-</body>
-</html>
+    }); </script> </body> </html> 
